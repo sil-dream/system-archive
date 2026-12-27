@@ -2215,6 +2215,50 @@ body:not(.server-admin) :is(#editPanel,#editToggle,#galleryQuick,#visitorMode,#c
 .sh-open .sh-song{display:block}#shCover{width:70%;max-width:265px;margin:10px auto 24px}
 }
 
+/* Home paging */
+#iphone17device .n-flip{position:absolute;z-index:74;bottom:54px;width:38px;height:46px;border:1px solid #d9efdf40;padding:0;border-radius:16px;background:#202922e8;color:#e2eee5;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;transition:background-color .15s,color .15s,transform .15s;box-shadow:0 4px 16px #0004}
+#iphone17device .n-prev{right:calc(100% + 7px)}
+#iphone17device .n-next{left:calc(100% + 7px)}
+#iphone17device .n-flip svg{height:21px;width:21px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:2}
+#iphone17device .n-next svg{transform:rotate(180deg)}
+#iphone17device .n-flip:hover,#iphone17device .n-flip:focus-visible{color:#111b0c;background:var(--accent,#b4fc4b)}
+#iphone17device .n-flip:active{transform:scale(.94)}
+.ios-device .n-pages{cursor:grab;user-select:none;-webkit-user-select:none}
+.ios-device .n-pages.n-dragging{scroll-snap-type:none;scroll-behavior:auto}
+.ios-device .n-pages.n-dragging,.ios-device .n-pages.n-dragging *{cursor:grabbing}
+@media(max-width:780px){
+ #iphone17device .n-flip{width:34px}
+ #iphone17device .n-prev{right:calc(100% + 4px)}
+ #iphone17device .n-next{left:calc(100% + 4px)}
+}
+@media(max-width:423px){
+ #iphone17device .n-flip{bottom:var(--n-dot-bottom,102px);transform:translateY(50%);width:39px;height:28px;border-radius:20px;background:#0a100dc7;color:#fff;box-shadow:none}
+ #iphone17device .n-prev{right:auto;left:23px}
+ #iphone17device .n-next{left:auto;right:23px}
+ #iphone17device .n-flip svg{width:17px;height:17px}
+}
+/* Themis authors */
+#iphone17device .tn-writer{display:grid;gap:5px;padding:11px 0 6px;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink)}
+#iphone17device .tn-writer .tn-who,#iphone17device .tn-writer .tn-privacy{display:flex;justify-content:space-between;gap:9px;align-items:center;min-width:0}
+#iphone17device .tn-options{display:flex;border-radius:11px;background:var(--fill);padding:3px;gap:2px;width:66%}
+#iphone17device .tn-options label{position:relative;display:block;flex:1;cursor:pointer;margin:0}
+#iphone17device .tn-options input[type=radio]{position:absolute;inset:0;opacity:0;appearance:none;cursor:pointer;width:100%;height:100%;margin:0;z-index:1}
+#iphone17device .tn-options span{display:block;text-align:center;padding:7px 3px;border-radius:8px;font-weight:600;color:var(--muted)}
+#iphone17device .tn-options input:checked+span{color:var(--red);background:var(--surface);box-shadow:0 1px 4px #0002}
+#iphone17device .tn-options input:focus-visible+span{outline:2px solid var(--red)}
+#iphone17device .tn-privacy label{display:flex;align-items:center;gap:7px;min-height:34px;font-size:13px;white-space:nowrap;flex:none;cursor:pointer;color:var(--ink);margin:0}
+#iphone17device .tn-writer .tn-privacy input[type=checkbox]{display:inline-block;appearance:auto;-webkit-appearance:checkbox;accent-color:var(--red);cursor:pointer;width:17px;height:17px;flex:none;padding:0;margin:0}
+#iphone17device .tn-byline{max-width:52%;color:var(--red);font-size:13px;font-weight:650;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#iphone17device .tn-namebox[hidden]{display:none!important}
+#iphone17device .tn-writer .tn-namebox input{padding:0 10px;width:100%;height:38px;background:var(--fill);color:var(--ink);font-size:16px;font-weight:400;border:0;border-radius:9px}
+#iphone17device .tn-responder{flex:none;border-top:1px solid var(--line);max-height:56%;overflow-y:auto}
+#iphone17device .tn-responder details{margin:0 14px}
+#iphone17device .tn-responder summary{padding:9px 0 6px;cursor:pointer;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+#iphone17device .tn-responder summary span{color:var(--red);font-weight:650}
+#iphone17device .tn-responder .tn-comment{padding-top:4px;border-top:none}
+#iphone17device .tn-reply .tn-author b{overflow-wrap:anywhere;min-width:0}
+#iphone17device .tn-meta .tn-name{max-width:45%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#iphone17device .tn-app .tn-author .tn-body{min-width:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -3952,6 +3996,7 @@ function shReloadLinks(){
 }
 
 function openApp(name){if(activeApp==='phone'&&name!=='phone'&&compatRecording?.state==='recording')compatRecording.stop();if(editing)setEditing(false);if(name==='settings'){setEditing(true);return}activeApp=name;$('#windowTitle').textContent=titleMap[name]||'SYSTEM / APPLICATION';const d=$('#appDialog');
+ if(name==='phone'&&iphone17.screen==='home')nativeUI.homePage=0;
  if(name==='chatlogs'){chatLogSearch='';chatLogEdit=null}
  if(name==='ooc'){oocQuery='';oocActiveType='all';oocEditingId=null;oocActiveCategory='all';oocLoaded=false}
  renderApp();if(!d.open)d.showModal();d.scrollTop=0;$('#windowBody').scrollTop=0;
@@ -4529,6 +4574,13 @@ const iosApps=[
 function iosClock(){return new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false})}
 function iosDate(){return new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'})}
 
+// Only the Calendar app and its live icon use the story year. Feb 29 maps to Feb 28.
+function calendarToday(deviceDate=iosVisualTime()){
+ const month=deviceDate.getMonth(),year=2035;
+ const day=Math.min(deviceDate.getDate(),new Date(year,month+1,0).getDate());
+ return new Date(year,month,day,12);
+}
+
 /* The home screen and Dock use the same, offline, scalable icon set.
    Each tile owns its gradients. No web fonts or hosted logos are needed. */
 const homeArtwork = (() => {
@@ -4566,7 +4618,7 @@ const homeArtwork = (() => {
   });
  }
  function make(id,dock){
-  const live=id==='calendar',now=live?iosVisualTime():null;
+  const live=id==='calendar',now=live?calendarToday():null;
   const p='sa-icon-'+(dock?'dock-':'grid-')+id+'-';
   const key=p+(live?now.getDay()+'-'+now.getDate():'');
   if(cache.has(key))return cache.get(key);
@@ -4886,7 +4938,7 @@ switch(app){case 'messages':return nMessages();case 'notes':return nNotes();case
 function phoneHTML(){
  const screen=iphone17.screen==='off'?'':iphone17.screen==='lock'?iosLock():iphone17.screen==='home'?iosHome():iosAppPanel();
  const mode=iosIslandMode();
- return `<div class="ios-showroom"><div class="ios-info"><div class="ios-eyebrow">SYSTEM / INTERACTIVE DEVICE 01</div><h2>YOUR<br>VIRTUAL<br><span>PHONE.</span></h2><p>잠금 해제하고 앱을 열어봐. 오른쪽 전원 버튼과 왼쪽 음량 버튼도 실제로 작동해.</p><div class="ios-mini-list"><span>전원 ON/OFF · 잠금 화면 복귀</span><span>음악 음량 조절 · 볼륨 표시</span><span>다이내믹 아일랜드 · 음악 · 전화 · 알림</span><span>메시지 · 메모 · 사진 · 음성 메모</span></div><div class="ios-legend">PHONE CONTROL / 전원 버튼을 누르면 화면이 꺼지고 다시 누르면 잠금 화면으로 복귀해. 음악·전화가 잠깐 펼쳐졌다 줄어들며, 캡슐을 누르면 재생·통화 컨트롤이 다시 열려.</div></div><div class="ios-housing"><div class="ios-device" id="iphone17device" data-wall="${safe(iphone17.wall)}"><button type="button" class="ios-hardware ios-power-button" data-ios-action="power" aria-label="전원 버튼: 화면 켜기 또는 끄기" title="전원 · 화면 켜기/끄기"></button><button type="button" class="ios-hardware ios-vol-up" data-ios-action="volume-up" aria-label="음량 올리기" title="음량 올리기"></button><button type="button" class="ios-hardware ios-vol-down" data-ios-action="volume-down" aria-label="음량 내리기" title="음량 내리기"></button><div class="ios-viewport"><div class="ios-wall"></div>${iosStatus()}<div class="ios-island ${iphone17.expanded?'is-open':''} is-${mode}" id="iphone17island" data-ios-action="expand-island" role="button" tabindex="0" aria-expanded="${iphone17.expanded}" aria-label="다이내믹 아일랜드 자세히 보기">${iosIslandInner()}</div>${screen}<button class="ios-home-bar" type="button" data-ios-action="home" aria-label="홈 화면으로 이동"></button><div class="ios-volume-hud" id="iphone17volume" aria-hidden="true"><span class="ios-hud-icon">${iosSvg('volume')}</span><span class="ios-hud-rail"><span class="ios-hud-fill" id="iphone17volumeFill"></span></span></div>${iphone17.screen==='off'?'<div class="ios-screen-off" aria-label="화면 꺼짐"></div>':''}</div></div></div><div class="ios-demo-controls"><div class="ios-demo-intro">DYNAMIC ISLAND / INTERACTION LAB</div><button type="button" data-ios-action="demo-music">♫ 음악 테스트</button><button type="button" data-ios-action="demo-call">☎ 전화 수신</button><button type="button" data-ios-action="demo-notification">▤ 알림</button><button type="button" data-ios-action="demo-timer">◷ 타이머</button><details><summary>다이내믹 크기 · 애니메이션 조절</summary><div class="ios-di-options"><label>기본 캡슐 <input type="range" min="104" max="138" step="2" data-di-setting="compact" value="${iphone17.diCompact}"><output data-di-output="compact">${iphone17.diCompact}px</output></label><label>확장 폭 <input type="range" min="256" max="308" step="2" data-di-setting="expanded" value="${iphone17.diExpanded}"><output data-di-output="expanded">${iphone17.diExpanded}px</output></label><label>변형 속도 <input type="range" min="240" max="850" step="10" data-di-setting="motion" value="${iphone17.diMotion}"><output data-di-output="motion">${iphone17.diMotion}ms</output></label></div></details></div></div>`;
+ return `<div class="ios-showroom"><div class="ios-info"><div class="ios-eyebrow">SYSTEM / INTERACTIVE DEVICE 01</div><h2>YOUR<br>VIRTUAL<br><span>PHONE.</span></h2><p>잠금 해제하고 앱을 열어봐. 오른쪽 전원 버튼과 왼쪽 음량 버튼도 실제로 작동해.</p><div class="ios-mini-list"><span>전원 ON/OFF · 잠금 화면 복귀</span><span>홈 화면 전환 · 양옆 버튼, 마우스 드래그, 휠</span><span>다이내믹 아일랜드 · 음악 · 전화 · 알림</span><span>메시지 · 메모 · 사진 · 음성 메모</span></div><div class="ios-legend">PHONE CONTROL / 전원 버튼을 누르면 화면이 꺼지고 다시 누르면 잠금 화면으로 복귀해. 음악·전화가 잠깐 펼쳐졌다 줄어들며, 캡슐을 누르면 재생·통화 컨트롤이 다시 열려.</div></div><div class="ios-housing"><div class="ios-device" id="iphone17device" data-wall="${safe(iphone17.wall)}"><button type="button" class="ios-hardware ios-power-button" data-ios-action="power" aria-label="전원 버튼: 화면 켜기 또는 끄기" title="전원 · 화면 켜기/끄기"></button><button type="button" class="ios-hardware ios-vol-up" data-ios-action="volume-up" aria-label="음량 올리기" title="음량 올리기"></button><button type="button" class="ios-hardware ios-vol-down" data-ios-action="volume-down" aria-label="음량 내리기" title="음량 내리기"></button><div class="ios-viewport"><div class="ios-wall"></div>${iosStatus()}<div class="ios-island ${iphone17.expanded?'is-open':''} is-${mode}" id="iphone17island" data-ios-action="expand-island" role="button" tabindex="0" aria-expanded="${iphone17.expanded}" aria-label="다이내믹 아일랜드 자세히 보기">${iosIslandInner()}</div>${screen}<button class="ios-home-bar" type="button" data-ios-action="home" aria-label="홈 화면으로 이동"></button><div class="ios-volume-hud" id="iphone17volume" aria-hidden="true"><span class="ios-hud-icon">${iosSvg('volume')}</span><span class="ios-hud-rail"><span class="ios-hud-fill" id="iphone17volumeFill"></span></span></div>${iphone17.screen==='off'?'<div class="ios-screen-off" aria-label="화면 꺼짐"></div>':''}</div></div></div><div class="ios-demo-controls"><div class="ios-demo-intro">DYNAMIC ISLAND / INTERACTION LAB</div><button type="button" data-ios-action="demo-music">♫ 음악 테스트</button><button type="button" data-ios-action="demo-call">☎ 전화 수신</button><button type="button" data-ios-action="demo-notification">▤ 알림</button><button type="button" data-ios-action="demo-timer">◷ 타이머</button><details><summary>다이내믹 크기 · 애니메이션 조절</summary><div class="ios-di-options"><label>기본 캡슐 <input type="range" min="104" max="138" step="2" data-di-setting="compact" value="${iphone17.diCompact}"><output data-di-output="compact">${iphone17.diCompact}px</output></label><label>확장 폭 <input type="range" min="256" max="308" step="2" data-di-setting="expanded" value="${iphone17.diExpanded}"><output data-di-output="expanded">${iphone17.diExpanded}px</output></label><label>변형 속도 <input type="range" min="240" max="850" step="10" data-di-setting="motion" value="${iphone17.diMotion}"><output data-di-output="motion">${iphone17.diMotion}ms</output></label></div></details></div></div>`;
 }
 function iphoneRender(){if(activeApp==='phone'){renderApp();iosApplyIslandOptions()}}
 function iphoneRefreshIsland(){const island=$('#iphone17island');if(!island)return;const mode=iosIslandMode();const open=iphone17.expanded&&mode!=='idle';const next='ios-island '+(open?'is-open ':'')+'is-'+mode;island.className=next;island.setAttribute('aria-expanded',String(open));island.setAttribute('aria-label',mode==='idle'?'다이내믹 아일랜드':mode==='music'?'음악 재생 정보':mode==='call'?'통화 정보':mode==='timer'?'타이머':'다이내믹 아일랜드 정보');iosApplyIslandOptions(island);island.innerHTML=iosIslandInner()}
@@ -4962,7 +5014,7 @@ function iphoneInteract(action,d){
  if(action==='stop-timer'){iphone17.timerEnd=0;clearInterval(iosTimerTicker);iphone17.expanded=false;iphoneRefreshIsland();return}
 
  if(iphone17.screen==='off')return;
- if(action==='unlock'){iphone17.screen='home';iphone17.expanded=false;iphoneRender();return}
+ if(action==='unlock'){nativeUI.homePage=0;iphone17.screen='home';iphone17.expanded=false;iphoneRender();return}
  if(action==='home'){iphone17.screen='home';iphone17.app='home';iphone17.expanded=false;iphoneRender();return}
  if(action==='lock'){iphone17.screen='lock';iphone17.expanded=false;iphoneRender();return}
  if(action==='open'){iphone17.screen='app';iphone17.app=d.iosApp||'messages';iphone17.expanded=false;iphone17.notification='';iphoneRender();return}
@@ -4997,6 +5049,7 @@ $('#windowBody').addEventListener('keydown',e=>{
 // Capture phase prevents the original full-page form handler from discarding phone-specific submissions.
 $('#windowBody').addEventListener('click',e=>{
  const t=e.target.closest('[data-ios-action]');if(!t)return;
+ if(e.detail&&t.closest('.n-pages[data-dragged]')){e.preventDefault();e.stopImmediatePropagation();return}
  e.preventDefault();e.stopImmediatePropagation();if(t.dataset.iosAction==='expand-island'&&iosLongPressTriggered){iosLongPressTriggered=false;return;}if(t.dataset.iosAction==='open'&&t.closest('.ios-home')){
    const r=t.getBoundingClientRect(),view=t.closest('.ios-viewport').getBoundingClientRect();
    if(view.width&&view.height)nativeUI.origin=`${r.left+r.width/2-view.left}px ${r.top+r.height/2-view.top}px`;
@@ -5304,7 +5357,7 @@ const SYSTEMClock = (()=>{
   for(const [selector,value] of Object.entries(values)){const el=document.querySelector(selector);if(el&&el.textContent!==value)el.textContent=value;}
   document.querySelectorAll('[data-ios-clock],[data-ios-large-clock]').forEach(el=>{if(el.textContent!==timeVirtual)el.textContent=timeVirtual});
   document.querySelectorAll('[data-ios-date]').forEach(el=>{if(el.textContent!==dtVirt)el.textContent=dtVirt});
-  homeArtwork.sync(v);
+  homeArtwork.sync(calendarToday(v));
   document.querySelectorAll('[data-time-real]').forEach(el=>{el.textContent=dtReal});
   document.querySelectorAll('[data-time-phone]').forEach(el=>{el.textContent=v.toLocaleString('ko-KR',{dateStyle:'full',timeStyle:'medium'})});
   document.querySelectorAll('[data-time-session]').forEach(el=>{el.textContent=formatDuration(sessionMs)});
@@ -6412,8 +6465,7 @@ function nSendMessage(form,image){
 
 
 
-/* Notes and linked copies. Save each source and its own memo in a single write.
-   Editing the copy in Notes makes it independent. Deleting it never deletes the source. */
+/* Notes and Calendar have independent editing and storage paths. */
 function entryStore(key,value){
  if(!phoneSession.author)return false;
  if(systemStorage.persistent)return nStore(key,value);
@@ -6427,25 +6479,18 @@ function entryStore(key,value){
 function entryWarning(){
  return systemStorage.persistent?'':'<div class="record-warning" role="status">브라우저 저장이 꺼져 있어요. 새로고침하면 작성한 내용이 사라져요.</div>';
 }
-function makeMemo(list,kind,item,text,edit){
- const id=kind+'-'+item.id;
- const found=list.find(x=>x.id===id);
- if(edit&&(!found||found.independent))return list;
- const memo={id,title:item.title,text,date:iosVisualTime().toLocaleString('ko-KR'),changed:Date.now()};
- return [...list.filter(x=>x.id!==id),memo];
-}
 function validCopies(list){
  return Array.isArray(list)&&list.every(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&typeof x.text==='string');
 }
-// Keep previous copies as regular notes without linking future edits/deletes to posts.
-const pastNotes=(()=>{
- const key='system.archive.phone.notes.detached.v1';
+// An empty saved list is intentional. Never restore a note the user deleted.
+// Only import old calendar copies the user actually rewrote in Notes.
+function detachedNotes(key,legacyKey,include){
  let list=[];
  try{
   const raw=systemStorage.getItem(key);
-  const source=raw===null?JSON.parse(systemStorage.getItem('system.archive.phone.themis.community.v1')||'{}').memos||[]:JSON.parse(raw);
-  if(validCopies(source)){
-   list=source;
+  const prior=raw===null?JSON.parse(systemStorage.getItem(legacyKey)||'{}')?.memos:JSON.parse(raw);
+  if(validCopies(prior)){
+   list=raw===null?prior.filter(include):prior;
    if(raw===null&&list.length)systemStorage.setItem(key,JSON.stringify(list));
   }
  }catch(_){}
@@ -6453,10 +6498,12 @@ const pastNotes=(()=>{
   const next=fn(list);if(!entryStore(key,next))return false;
   list=next;return true;
  }};
-})();
+}
+const pastNotes=detachedNotes('system.archive.phone.notes.detached.v1','system.archive.phone.themis.community.v1',()=>true);
+const editedNotes=detachedNotes('system.archive.phone.notes.edited.v1','system.archive.phone.calendar.v1',n=>n.independent===true);
 function memoList(){
  const group=(a,source)=>a.map(x=>({...x,source}));
- return [...group(content.notes,'notes'),...group(pastNotes.items(),'detached'),...group(phoneCalendar.memos(),'calendar'),
+ return [...group(content.notes,'notes'),...group(pastNotes.items(),'detached'),...group(editedNotes.items(),'edited'),
   ...group(phoneSession.author?[]:phoneSession.guest.notes,'temporary')].reverse()
  .sort((a,b)=>(Number(b.changed)||0)-(Number(a.changed)||0));
 }
@@ -6474,7 +6521,7 @@ function nNotes(){
   return nPanel(note?'메모':'새 메모',(writable?writeNotice():'')+form+remove,{style:'n-notes n-plain',back,right,big:false});
  }
  const saved=entries.map(n=>{
-  const source=n.source==='calendar'?'캘린더':n.source==='temporary'?'임시':'';
+  const source=n.source==='temporary'?'임시':'';
   const preview=String(n.text||'').trim().split('\n').filter(Boolean);
   if(preview[0]===n.title)preview.shift();
   return `<button type="button" class="bk-item" data-ios-action="edit-note" data-ios-id="${safe(n.id)}"><span class="bk-body"><strong>${safe(n.title||'새 메모')}</strong><small>${source?`<span class="memo-origin">${source}</span>`:''}${safe(n.date||'')}</small>${preview.length?`<small class="memo-line">${safe(preview.join(' · ').slice(0,100))}</small>`:''}</span></button>`;
@@ -6489,12 +6536,12 @@ function writeMemo(id,delta){
  if(!phoneSession.author&&(!delta||(entry&&entry.source!=='temporary')))return;
  const replace=list=>{
   if(!entry)return [...list,{id:nId(),...delta}];
-  return delta?list.map(n=>String(n.id)===String(id)?{...n,...delta,...(entry.source==='calendar'?{independent:true}:{})}:n):list.filter(n=>String(n.id)!==String(id));
+  return delta?list.map(n=>String(n.id)===String(id)?{...n,...delta}:n):list.filter(n=>String(n.id)!==String(id));
  };
  let ok;
  if(!phoneSession.author){phoneSession.guest.notes=replace(phoneSession.guest.notes);ok=true}
  else if(entry?.source==='detached')ok=pastNotes.change(replace);
- else if(entry?.source==='calendar')ok=phoneCalendar.changeMemo(replace);
+ else if(entry?.source==='edited')ok=editedNotes.change(replace);
  else{
   const notes=replace(content.notes);
   ok=nContent('notes',notes);
@@ -6550,10 +6597,10 @@ const phoneCalendar=(()=>{
  function read(){
   const raw=systemStorage.getItem(key);
   try{
-   const data=raw===null?{events:[],memos:[]}:JSON.parse(raw);
-   if(!Array.isArray(data.events)||!validCopies(data.memos)||!data.events.every(v=>v&&typeof v.id==='string'&&typeof v.title==='string'&&typeof v.text==='string'&&validDate(v.day)&&validTime(v.time)))throw Error();
+   const data=raw===null?{events:[]}:JSON.parse(raw);
+   if(!Array.isArray(data.events)||!data.events.every(v=>v&&typeof v.id==='string'&&typeof v.title==='string'&&typeof v.text==='string'&&validDate(v.day)&&validTime(v.time)))throw Error();
    return {data,raw};
-  }catch(e){return {data:{events:[],memos:[]},invalid:true,raw}}
+  }catch(e){return {data:{events:[]},invalid:true,raw}}
  }
  function commit(state,delta){
   if(state.invalid){nError('저장된 일정을 읽을 수 없어 원본을 보존했어요.');return false}
@@ -6562,7 +6609,7 @@ const phoneCalendar=(()=>{
  }
  function reset(){selected='';editId=null;draftDate='';snapshot=null;nativeUI.month=0}
  function focusDay(day){
-  const now=iosVisualTime();
+  const now=calendarToday();
   selected=day;nativeUI.month=(Number(day.slice(0,4))-now.getFullYear())*12+Number(day.slice(5,7))-1-now.getMonth();
  }
  function dateLabel(day){return Number(day.slice(5,7))+'월 '+Number(day.slice(-2))+'일'}
@@ -6573,14 +6620,14 @@ const phoneCalendar=(()=>{
    <div class="cal-block"><label>날짜<input aria-label="날짜" type="date" name="day" min="1000-01-01" max="9999-12-31" required value="${safe(old?.day||draftDate)}"></label>
    <label>시간<input type="time" aria-label="시간" name="time" value="${safe(old?.time)}" ${old?.time?'':'disabled'}></label>
    <label>하루 종일<input type="checkbox" role="switch" name="allDay" ${old?.time?'':'checked'}></label></div>
-   <div class="cal-block"><textarea name="text" rows="4" placeholder="메모" aria-label="일정 메모" maxlength="5000">${safe(old?.text)}</textarea></div>
+   <div class="cal-block"><textarea name="text" rows="4" placeholder="일정 메모" aria-label="일정 메모" maxlength="5000">${safe(old?.text)}</textarea></div>
    ${old?'<button type="button" class="cal-remove" data-cal="delete">일정 삭제</button>':''}
   </form>`;
   return nPanel(old?'일정 편집':'새 일정',entryWarning()+field,{big:false,style:'n-cal cal-compose',back:'data-cal="cancel"',right:'<button type="submit" class="n-btn" data-record-done form="calForm">완료</button>'});
  }
  function view(){
   if(editId!==null)return editor();
-  const now=iosVisualTime(),today=ymd(now);
+  const now=calendarToday(),today=ymd(now);
   const current=new Date(now.getFullYear(),now.getMonth()+nativeUI.month,1,12);
   const m=current.getMonth(),y=current.getFullYear(),num=new Date(y,m+1,0).getDate();
   const month=ymd(current).slice(0,7);
@@ -6625,7 +6672,7 @@ const phoneCalendar=(()=>{
     return close(selected);
    }
    case 'delete':
-    if(snapshot)archiveConfirm('일정을 삭제할까요? 메모 앱의 사본은 남아요.',()=>{
+    if(snapshot)archiveConfirm('일정을 삭제할까요?',()=>{
      if(commit(snapshot,{events:snapshot.data.events.filter(x=>x.id!==editId)}))close(selected);
     });
     return;
@@ -6651,11 +6698,9 @@ const phoneCalendar=(()=>{
   const edit=editId!=='new';
   const item={id:edit?editId:nId(),title:title||text.split('\n')[0].slice(0,80),text,day,time};
   const events=edit?snapshot.data.events.map(x=>x.id===editId?item:x):[...snapshot.data.events,item];
-  const memo=day.replaceAll('-','.')+'  '+(time||'하루 종일')+(text?'\n\n'+text:'');
-  const memos=makeMemo(snapshot.data.memos,'cal',item,memo,edit);
-  if(commit(snapshot,{events,memos}))close(day);
+  if(commit(snapshot,{events}))close(day);
  },true);
- return {view,reset,memos:()=>read().data.memos,changeMemo:fn=>{const db=read();return commit(db,{memos:fn(db.data.memos)})}};
+ return {view,reset};
 })();
 function nCalendar(){return phoneCalendar.view()}
 
@@ -6770,7 +6815,7 @@ document.addEventListener('click',e=>{
   case 'delete-note':{
    if(!phoneSession.author)return;
    const memo=memoList().find(m=>String(m.id)===d.id);
-   if(memo)archiveConfirm('‘'+(memo.title||'메모')+'’ 메모를 삭제할까요?'+(memo.source==='notes'?'':' 원본은 그대로 남아요.'),()=>writeMemo(d.id,null));
+   if(memo)archiveConfirm('‘'+(memo.title||'메모')+'’ 메모를 삭제할까요?'+(memo.source==='detached'?' 원본은 그대로 남아요.':''),()=>writeMemo(d.id,null));
    break;
   }
   case 'transaction':bkUI.page='transaction';iphoneRender();break;
@@ -6778,13 +6823,103 @@ document.addEventListener('click',e=>{
 },true);
 // Dock icons have a single home. Page controls support mouse and touch.
 function nHome(){
- const dock=['phone','messages','net','photos'],apps=iosApps.filter(([id])=>!dock.includes(id));
- const pages=[apps.slice(0,12),apps.slice(12)].filter(x=>x.length);
+ const dock=['phone','messages','net','photos'],pages=phoneHomeGroups(dock);
  const widget=`<button class="ios-home-widget" type="button" data-ios-action="open" data-ios-app="net"><small>THEMIS / SECURE INTRANET</small><div class="ios-widget-row"><strong>THEMIS NET</strong><span>SPECTER OPS<br>OPEN NETWORK ↗</span></div></button>`;
- return `<div class="ios-content ios-home n-home"><div class="n-pages">${pages.map((group,i)=>`<div class="n-page">${i?'':widget}<div class="ios-app-grid">${group.map(([id])=>iosIcon(id)).join('')}</div></div>`).join('')}</div>
+ return `<div class="ios-content ios-home n-home"><div class="n-pages">${pages.map((group,i)=>`<div class="n-page">${group.widget?widget:''}<div class="ios-app-grid">${group.apps.map(([id])=>iosIcon(id)).join('')}</div></div>`).join('')}</div>
  <div class="ios-home-bottom"><div class="n-dots">${pages.map((_,i)=>`<button type="button" aria-label="홈 화면 ${i+1}페이지" data-n-page="${i}" aria-pressed="${i===nativeUI.homePage}"></button>`).join('')}</div>
  <div class="ios-dock">${dock.map(id=>iosIcon(id,true)).join('')}</div></div></div>`;
 }
+// Page order is the same in Settings and on the device. The widget travels with its page.
+function phoneHomeGroups(dock){
+ const apps=iosApps.filter(([id])=>!dock.includes(id));
+ return [{apps:apps.slice(12),widget:false},{apps:apps.slice(0,12),widget:true}].filter(g=>g.apps.length);
+}
+function mountPhonePager(pages){
+ const device=pages.closest('.ios-device'), count=pages.children.length;
+ if(!device||count<2)return;
+ const clamp=i=>Math.max(0,Math.min(count-1,i));
+ const motion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+ const dots=[...device.querySelectorAll('[data-n-page]')];
+ function sync(){
+  if(!pages.clientWidth||!pages.isConnected)return;
+  const index=clamp(Math.round(pages.scrollLeft/pages.clientWidth));
+  nativeUI.homePage=index;
+  dots.forEach((d,j)=>d.setAttribute('aria-pressed',String(index===j)));
+ }
+ function move(i,instant=false){
+  if(!pages.clientWidth)return;
+  pages.scrollTo({left:clamp(i)*pages.clientWidth,behavior:instant?'instant':motion()});
+  if(instant)sync();
+ }
+ const step=dir=>move((nativeUI.homePage+dir+count)%count);
+ pages.addEventListener('scroll',sync,{passive:true});
+ if(pages.clientWidth)move(nativeUI.homePage,true);
+ else requestAnimationFrame(()=>{if(pages.isConnected)move(nativeUI.homePage,true)});
+ for(const dir of [-1,1]){
+  const el=document.createElement('button');
+  el.type='button';
+  el.className='n-flip '+(dir<0?'n-prev':'n-next');
+  el.title=dir<0?'이전 홈 화면':'다음 홈 화면';
+  el.setAttribute('aria-label',el.title);
+  el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>';
+  el.addEventListener('click',()=>step(dir));
+  device.appendChild(el);
+ }
+ device.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||!e.target.closest('.n-home,.n-flip'))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+ });
+ // Horizontal touch and trackpad gestures stay native. A vertical wheel only changes
+ // pages over a home grid that has nothing of its own to scroll.
+ let lastWheel=-Infinity;
+ pages.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.shiftKey||e.metaKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
+  const sheet=e.target.closest('.n-page');
+  if(sheet&&sheet.scrollHeight>sheet.clientHeight+1)return;
+  const amount=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?pages.clientWidth:1);
+  if(Math.abs(amount)<4)return;
+  e.preventDefault();
+  const now=performance.now(),idle=now-lastWheel;
+  lastWheel=now;
+  if(idle>320)step(Math.sign(amount));
+ },{passive:false});
+ let press=null;
+ pages.addEventListener('dragstart',e=>e.preventDefault());
+ pages.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||e.pointerType==='touch'||press)return;
+  delete pages.dataset.dragged;
+  press={id:e.pointerId,x:e.clientX,y:e.clientY,i:nativeUI.homePage,dragging:false};
+  // Capture on the pressed shortcut so a tap still opens it, even on its SVG.
+  press.owner=e.target.closest('button')||pages;
+  press.owner.setPointerCapture(e.pointerId);
+ });
+ pages.addEventListener('pointermove',e=>{
+  if(!press||e.pointerId!==press.id)return;
+  const dx=e.clientX-press.x,dy=e.clientY-press.y;
+  if(!press.dragging){
+   if(Math.abs(dx)<7&&Math.abs(dy)<7)return;
+   if(Math.abs(dy)>Math.abs(dx)){press=null;return}
+   press.dragging=true;
+   pages.dataset.dragged='yes';
+   pages.classList.add('n-dragging');
+  }
+  e.preventDefault();
+  pages.scrollLeft=press.i*pages.clientWidth-dx;
+ });
+ function end(e){
+  if(!press||e.pointerId!==press.id)return;
+  const p=press;press=null;
+  if(!p.dragging)return;
+  const dx=e.clientX-p.x;
+  let next=p.i;
+  if(e.type==='pointerup'&&Math.abs(dx)>=Math.min(45,pages.clientWidth*.14))next-=Math.sign(dx);
+  pages.classList.remove('n-dragging');
+  move(next);
+  setTimeout(()=>{if(!press)delete pages.dataset.dragged},400);
+ }
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])pages.addEventListener(type,end);
+}
+let pageWatcher;
 function nMounted(){
  deviceRecords.mount();
  if(nativeUI.origin){
@@ -6792,14 +6927,20 @@ function nMounted(){
   if(panel){panel.style.transformOrigin=nativeUI.origin;panel.classList.add('n-arrive')}
   nativeUI.origin='';
  }
+ pageWatcher?.disconnect();
  const pages=$('#iphone17device .n-pages');
  if(pages){
-  pages.scrollLeft=nativeUI.homePage*pages.clientWidth;
-  pages.addEventListener('scroll',()=>{
-   if(!pages.clientWidth)return;
-   nativeUI.homePage=Math.round(pages.scrollLeft/pages.clientWidth);
-   $$('[data-n-page]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.nPage)===nativeUI.homePage)));
-  },{passive:true});
+  mountPhonePager(pages);
+  const device=pages.closest('.ios-device'),dots=device.querySelector('.n-dots');
+  function align(){
+   const r=dots.getBoundingClientRect();
+   if(r.height)device.style.setProperty('--n-dot-bottom',(device.getBoundingClientRect().bottom-r.top-r.height/2-1)+'px');
+  }
+  align();
+  if(typeof ResizeObserver!=='undefined'){
+   pageWatcher=new ResizeObserver(align);
+   pageWatcher.observe(device);pageWatcher.observe(pages);
+  }
  }
  msgMedia.mount();
  nRefreshComposer();
@@ -7657,6 +7798,55 @@ const themis=(()=>{
  }
  const all=()=>session.data.requestRemoved?session.data.posts:session.data.posts.concat(request);
  const getPost=()=>all().find(p=>p.id===route.id);
+ // Ownership is independent of the displayed name and of permission to edit the archive.
+ // Legacy entries were all written anonymously on this phone.
+ const mine=p=>p?.writer!=='other';
+ const displayName=p=>p?.anonymous!==false?'익명':mine(p)?'이클립스':String(p.byline||'').trim()||'익명';
+ const isOp=(r,p)=>mine(r)?mine(p):!mine(p)&&r.anonymous===false&&p.anonymous===false&&!!r.byline&&r.byline===p.byline;
+ function authorFields(p){
+  const other=!mine(p),anon=p?.anonymous!==false;
+  return `<div class="tn-writer">
+    <div class="tn-who"><span>작성자</span><div class="tn-options" role="radiogroup" aria-label="작성자 선택">
+     <label><input type="radio" name="writer" value="geon"${other?'':' checked'}><span>백건</span></label>
+     <label><input type="radio" name="writer" value="other"${other?' checked':''}><span>타인</span></label></div></div>
+    <div class="tn-privacy"><label><input type="checkbox" name="anonymous"${anon?' checked':''}>익명으로 작성</label>
+    <span class="tn-byline" aria-live="polite">${safe(displayName(p))}</span></div>
+    <div class="tn-namebox"${other&&!anon?'':' hidden'}><input name="byline" maxlength="20" aria-label="타인 표시 이름" placeholder="이름 또는 코드네임" autocomplete="off" value="${safe(other?p?.byline:'')}"${other&&!anon?'':' disabled'}></div>
+   </div>`;
+ }
+ function signature(f){
+  const els=f.elements,writer=els.writer.value==='other'?'other':'geon',anonymous=els.anonymous.checked;
+  return {writer,anonymous,byline:writer==='other'&&!anonymous?els.byline.value.trim():''};
+ }
+ function checkAuthor(f,sign){
+  if(sign.writer==='other'&&!sign.anonymous){
+   const reserved=['이클립스','백건','eclipse','익명'].includes(sign.byline.replace(/\s/g,'').toLowerCase());
+   if(!goodText(sign.byline,20)||reserved){
+    nError(reserved?'타인의 이름이나 다른 코드네임을 입력해 주세요.':'타인의 이름이나 코드네임을 입력해 주세요.');
+    f.elements.byline.focus();return false;
+   }
+  }
+  return true;
+ }
+ function updateAuthor(e){
+  const field=e.target.closest?.('.tn-writer');if(!field)return;
+  const f=field.closest('form'),sign=signature(f),custom=sign.writer==='other'&&!sign.anonymous;
+  const label=custom&&!sign.byline?'이름 입력':displayName(sign);
+  field.querySelector('.tn-namebox').hidden=!custom;
+  f.elements.byline.disabled=!custom;
+  field.querySelector('.tn-byline').textContent=label;
+  if(f.dataset.tnForm==='reply'&&route?.page==='detail'){
+   route.signature={...sign,byline:f.elements.byline.value};
+   f.querySelector('summary span').textContent=label;
+  }
+ }
+ document.addEventListener('input',updateAuthor);
+ document.addEventListener('change',updateAuthor);
+ function replyEditor(){
+  return `<form class="tn-responder" data-tn-form="reply" novalidate>
+    <details><summary>댓글 작성자 · <span>${safe(displayName(route.signature))}</span></summary>${authorFields(route.signature)}</details>
+    <div class="tn-comment"><input aria-label="댓글 내용" name="body" maxlength="500" placeholder="댓글 남기기" required value="${safe(route.draft)}"><button type="submit" aria-label="댓글 등록">${icon('send')}</button></div></form>`;
+ }
  const comments=p=>session.data.replies.filter(r=>r.post===p.id);
  const isHidden=p=>matches(p.title)||matches(p.body);
  const stamp=t=>{
@@ -7677,7 +7867,7 @@ const themis=(()=>{
   const like=session.data.likes.includes(p.id),saved=session.data.saved.includes(p.id);
   const html=button('detail',`<span class="tn-row-title">${hidden?icon('filter')+'차단된 키워드가 포함된 글':safe(p.title)}${badge(p)}</span>
    ${hidden?'':`<span class="tn-preview">${p.fixed?'재요청 예정.':safe(p.body)}</span>`}
-   <span class="tn-meta">${showBoard?`<b>${board(p.board).name}</b>`:''}${p.at!=null?`<span>${stamp(p.at)}</span>`:''}<span>${p.temporary?'임시':'익명'}</span>
+   <span class="tn-meta">${showBoard?`<b>${board(p.board).name}</b>`:''}${p.at!=null?`<span>${stamp(p.at)}</span>`:''}<span class="tn-name">${safe(displayName(p))}${p.temporary?' · 임시':''}</span>
     <span class="tn-counts">${saved?icon('save'):''}<i>${icon('like')}${+like}</i><i>${icon('reply')}${count}</i></span></span>`,`class="tn-row" ${idAttr(p.id)}`);
   return phoneSession.author?removableRow(html,`data-tn="trash" ${idAttr(p.id)}`,(hidden?'게시글':p.title)+' 삭제'):html;
  }
@@ -7690,16 +7880,17 @@ const themis=(()=>{
  }
  function activity(){
   const {posts,replies}=session.data;
-  const links=[['mine','pencil','내가 쓴 글',posts.length],['commented','reply','댓글 단 글',new Set(replies.map(r=>r.post)).size],['reports','shield','최근 신고 · 삭제',reports.length+'건'],['blocked','filter','차단 키워드',blocked.length+'개']];
-  return `<div class="tn-links">${links.map(([k,s,t,count])=>button(k,`${icon(s)}<b>${t}</b><span>${count}</span>${icon('right')}`)).join('')}</div><div class="tn-section">${heading('내 건의 내역')}${session.data.requestRemoved?empty('건의 내역이 없어요.'):row(request,false)}</div>`;
+  const links=[['mine','pencil','내가 쓴 글',posts.filter(mine).length],['commented','reply','댓글 단 글',new Set(replies.filter(mine).map(r=>r.post)).size],['reports','shield','최근 신고 · 삭제',reports.length+'건'],['blocked','filter','차단 키워드',blocked.length+'개']];
+  return `<div class="tn-links">${links.map(([k,s,t,count])=>button(k,`${icon(s)}<b>${t}</b><span>${count}</span>${icon('right')}`)).join('')}</div><div class="tn-section">${heading('내 건의 내역')}${list(all().filter(p=>mine(p)&&p.board==='suggest'),'건의 내역이 없어요.',false)}</div>`;
  }
  function editor(p){
   const b=p?.board||route.board||boards[0].id;
   return `<form id="tnPost" class="tn-editor" data-tn-form="post" novalidate>
    <select name="board" aria-label="게시판">${boards.map(m=>`<option value="${m.id}"${m.id===b?' selected':''}>${m.name}</option>`).join('')}</select>
+   ${authorFields(p)}
    <input name="title" placeholder="제목" aria-label="제목" maxlength="80" required value="${safe(p?.title)}">
    <textarea name="body" rows="7" placeholder="내용을 입력하세요." aria-label="글 내용" maxlength="5000" required>${safe(p?.body)}</textarea>
-   <span class="tn-anon">${icon('lock')}익명으로 작성</span></form>`;
+   </form>`;
  }
  function detail(p){
   const {likes,saved}=session.data;
@@ -7707,14 +7898,14 @@ const themis=(()=>{
   const replies=comments(p);
   return `<div class="tn-detail">
     <div class="tn-author"><span class="tn-avatar">${icon('person')}</span>
-    <div class="tn-body"><b>익명</b>${p.at!=null?`<small>${stamp(p.at)}</small>`:''}</div>
+    <div class="tn-body"><b>${safe(displayName(p))}</b>${p.at!=null?`<small>${stamp(p.at)}</small>`:''}</div>
     ${p.fixed?badge(p):(phoneSession.author||p.temporary?button('edit','수정'):'')}${phoneSession.author?button('delete','삭제'):''}</div>
     <h3>${safe(p.title)}</h3><div class="tn-copy">${safe(p.body)}</div>
     <div class="tn-actions">
     ${button('like',icon('like')+'공감 '+Number(likes.includes(p.id)),`aria-pressed="${likes.includes(p.id)}"`)}
     ${button('save',icon('save')+'스크랩',`aria-pressed="${saved.includes(p.id)}"`)}
     <span>${icon('reply')} ${replies.length}</span></div></div>
-    ${replies.map(r=>`<div class="tn-reply"><div class="tn-author"><span class="tn-avatar">${icon('person')}</span><b>익명(글쓴이)</b><small>${stamp(r.at)}</small>${phoneSession.author?button('remove','삭제',idAttr(r.id)):''}</div><div class="tn-copy">${matches(r.body)&&!route.visible?.includes(r.id)?button('unhide','차단된 댓글 보기',idAttr(r.id)+' class="tn-text"'):safe(r.body)}</div></div>`).join('')}`;
+    ${replies.map(r=>`<div class="tn-reply"><div class="tn-author"><span class="tn-avatar">${icon('person')}</span><b>${safe(displayName(r))}${isOp(r,p)?' (글쓴이)':''}</b><small>${stamp(r.at)}</small>${phoneSession.author?button('remove','삭제',idAttr(r.id)):''}</div><div class="tn-copy">${matches(r.body)&&!route.visible?.includes(r.id)?button('unhide','차단된 댓글 보기',idAttr(r.id)+' class="tn-text"'):safe(r.body)}</div></div>`).join('')}`;
  }
  const tabs={boards:'게시판',saved:'스크랩',profile:'내 활동'};
  function view(){
@@ -7730,8 +7921,8 @@ const themis=(()=>{
    case 'boards':body=boardsPage();foot=compose();break;
    case 'saved':body=list(all().filter(p=>saved.includes(p.id)),'스크랩한 글이 없어요.');break;
    case 'profile':body=activity();break;
-   case 'mine':name='내가 쓴 글';body=list(posts,'작성한 글이 없어요.');break;
-   case 'commented':name='댓글 단 글';body=list(all().filter(p=>replies.some(r=>r.post===p.id)),'댓글을 단 글이 없어요.');break;
+   case 'mine':name='내가 쓴 글';body=list(posts.filter(mine),'작성한 글이 없어요.');break;
+   case 'commented':name='댓글 단 글';body=list(all().filter(p=>replies.some(r=>mine(r)&&r.post===p.id)),'댓글을 단 글이 없어요.');break;
    case 'blocked':name='차단 키워드';body=blocked.map(word=>`<div class="tn-record"><b>${word}</b><small>차단됨</small></div>`).join('');break;
    case 'reports':name='최근 신고 · 삭제';body=reports.map(title=>`<div class="tn-report">${title}<small>${icon('shield')}삭제 처리됨</small></div>`).join('');break;
    case 'board':{
@@ -7741,8 +7932,8 @@ const themis=(()=>{
    case 'search':{
     const q=route.q||'';
     name=route.board?board(route.board).name+' 검색':'글 검색';
-    lead=`<form class="tn-search" data-tn-form="find"><input aria-label="검색어" name="query" type="search" maxlength="80" value="${safe(q)}" placeholder="제목 또는 내용" required><button type="submit">검색</button></form>`;
-    body=q?list(all().filter(p=>(!route.board||route.board===p.board)&&(p.title+' '+p.body).toLowerCase().includes(q.toLowerCase())),'검색 결과가 없어요.'):'';break;
+    lead=`<form class="tn-search" data-tn-form="find"><input aria-label="검색어" name="query" type="search" maxlength="80" value="${safe(q)}" placeholder="제목, 내용, 표시 이름" required><button type="submit">검색</button></form>`;
+    body=q?list(all().filter(p=>(!route.board||route.board===p.board)&&(p.title+' '+p.body+' '+displayName(p)).toLowerCase().includes(q.toLowerCase())),'검색 결과가 없어요.'):'';break;
    }
    case 'write':case 'edit':{
     name=page==='edit'?'글 수정':'글 쓰기';
@@ -7753,7 +7944,7 @@ const themis=(()=>{
     const p=getPost();
     if(!p){name='게시글';body=empty('삭제된 글이에요.');break}
     name=board(p.board).name;body=detail(p);
-    if(!isHidden(p)||route.reveal)foot=`<form class="tn-comment" data-tn-form="reply"><input aria-label="익명 댓글" name="body" maxlength="500" placeholder="익명으로 댓글 남기기" required value="${safe(route.draft)}"><button type="submit" aria-label="댓글 등록">${icon('send')}</button></form>`;
+    if(!isHidden(p)||route.reveal)foot=replyEditor();
     break;
    }
   }
@@ -7800,7 +7991,8 @@ const themis=(()=>{
     const form=document.getElementById('tnPost');
     if(form&&(route.page==='write'||route.page==='edit')){
      const fd=new FormData(form);
-     const changed=fd.get('title')!==(p?.title||'')||fd.get('body')!==(p?.body||'')||(p&&fd.get('board')!==p.board);
+     const sig=signature(form);
+     const changed=sig.writer!==(mine(p)?'geon':'other')||sig.anonymous!==(p?.anonymous!==false)||sig.byline!==(p?.byline||'')||fd.get('title')!==(p?.title||'')||fd.get('body')!==(p?.body||'')||(p&&fd.get('board')!==p.board);
      if(changed&&!confirm('작성 중인 내용을 버리고 돌아갈까요?'))return;
     }
     back();break;
@@ -7846,7 +8038,8 @@ const themis=(()=>{
     if(!board(b)||!goodText(title,80)||!goodText(body,5000)){nError('게시판을 선택하고 제목과 내용을 입력해 주세요.');return}
     const edit=route.page==='edit';
     if(edit?(!p||p.fixed||(!phoneSession.author&&!p.temporary)):route.page!=='write')return;
-    const item={...(!phoneSession.author?{temporary:true}:{}),id:edit?p.id:nId(),board:b,title,body,at:edit?p.at:timeNow()};
+    const author=signature(f);if(!checkAuthor(f,author))return;
+    const item={...(!phoneSession.author?{temporary:true}:{}),id:edit?p.id:nId(),board:b,title,body,at:edit?p.at:timeNow(),...author};
     const posts=edit?data.posts.map(v=>v.id===item.id?item:v):[item,...data.posts];
     if(!save({...data,posts}))return;
     if(edit){
@@ -7862,8 +8055,10 @@ const themis=(()=>{
    case 'reply':{
     if(!p||route.page!=='detail')return;
     if(!goodText(body,500)){nError('댓글 내용을 입력해 주세요.');return}
-    if(save({...data,replies:data.replies.concat({id:nId(),post:p.id,body,at:timeNow(),...(!phoneSession.author?{temporary:true}:{})})})){
-     route.draft='';paint(Infinity);
+    const author=signature(f);
+    if(!checkAuthor(f,author)){f.querySelector('details').open=true;f.elements.byline.focus();return}
+    if(save({...data,replies:data.replies.concat({id:nId(),post:p.id,body,at:timeNow(),...author,...(!phoneSession.author?{temporary:true}:{})})})){
+     route.draft='';delete route.signature;paint(Infinity);
     }
     break;
    }
@@ -7887,7 +8082,7 @@ const wallStudio=(()=>{
  function mini(target,value){
   const tile=id=>`<i>${homeArtwork.make(id,dock.includes(id)).replaceAll('sa-icon-','wp-icon-')}</i>`;
   const clock=`<span class="wp-date" data-ios-date>${safe(iosDate())}</span><strong data-ios-large-clock>${safe(iosClock())}</strong><span class="wp-lamps"><i></i><i></i></span>`;
-  const grid=()=>`<span class="wp-widget">THEMIS NET</span><span class="wp-icons">${iosApps.filter(([k])=>!dock.includes(k)).slice(0,12).map(([k])=>tile(k)).join('')}</span><span class="wp-icons wp-dock">${dock.map(tile).join('')}</span>`;
+  const grid=()=>`<span class="wp-icons">${phoneHomeGroups(dock)[0].apps.map(([k])=>tile(k)).join('')}</span><span class="wp-icons wp-dock">${dock.map(tile).join('')}</span>`;
   return `<span class="wp-mini" style="background:${safe(background(value))}"><i class="wp-pill"></i>${target==='Lock'?clock:grid()}</span>`;
  }
  function panel(){
