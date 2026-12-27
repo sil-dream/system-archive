@@ -2259,6 +2259,38 @@ body:not(.server-admin) :is(#editPanel,#editToggle,#galleryQuick,#visitorMode,#c
 #iphone17device .tn-reply .tn-author b{overflow-wrap:anywhere;min-width:0}
 #iphone17device .tn-meta .tn-name{max-width:45%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #iphone17device .tn-app .tn-author .tn-body{min-width:0;overflow-wrap:anywhere}
+#deckFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#deckFields>div{min-width:0}#deckFields label{display:block;margin:7px 0}#deckFields input{max-width:100%;width:100%}#deckFields input[type=checkbox]{width:auto}
+#deckHint,.deckBadge{grid-column:1/-1;color:var(--accent);font:600 13px/1.6 system-ui}
+.deckBadge{display:block;border:1px solid #7ea64b75;width:fit-content;border-radius:5px;padding:5px 10px;margin:15px 0}
+#oocResult .deckBox{width:100%;height:100%;overflow:auto;overscroll-behavior:contain;padding:clamp(10px,2vw,24px);background:#080f0e;color:#eff5e9;font:15px/1.6 system-ui;overflow-wrap:anywhere}
+.deckBox>*{max-width:930px;margin:auto}
+.deckTop,.deckBar>div,.deckSeat,.deckFace,.deckMiddle,.deckHand,.deckLine{display:flex;align-items:center;gap:12px}
+.deckTop{justify-content:space-between;color:#c2ff77;flex-wrap:wrap;padding-bottom:10px}
+.deckTop strong{font-size:18px}.deckTop span{font-size:13px;color:#e8f0dc}
+.deckFelt{padding:clamp(12px,3vw,32px);background:radial-gradient(ellipse at 55% 42%,#18563f,#07261e 90%);border:1px solid #698970;border-radius:24px;box-shadow:inset 0 0 0 5px #10261f,inset 0 0 0 6px #adbc7754,inset 0 0 60px #001f15}
+.deckSeat{min-height:95px}.deckFace{width:29%;flex:none;gap:10px}.deckFace span{background:#091b15;border:1px solid #acc6a1;color:#d4f4bc;display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;font:bold 20px system-ui}
+#oocResult .deckFace img{object-fit:cover;width:100%;height:100%;background:transparent}
+.deckFace small,.deckLine strong,.deckBar small{font:600 11px/1.5 monospace;color:#bddeac;letter-spacing:.07em}.deckFace strong{display:block;font-size:17px}.talk .deckFace span{box-shadow:0 0 0 3px #b4fa5177;border-color:var(--accent)}
+.deckHand{flex-wrap:wrap;gap:6px;justify-content:center;flex:1;min-width:0}
+.deckHand i{display:flex;flex-direction:column;justify-content:space-between;width:clamp(43px,6vw,64px);aspect-ratio:.71;background:linear-gradient(145deg,#fff,#edece2);font:bold 19px/1 Georgia;color:#172326;border-radius:6px;padding:6px;box-shadow:0 4px 7px #00160f88}
+.deckHand i b{font-size:1.55em;align-self:flex-end}.deckHand .deckRed{color:#bb303d}
+.deckHand .deckBack{background:repeating-linear-gradient(45deg,#203e36 0 3px,#365948 3px 5px);border:2px solid #f6edc4;box-shadow:inset 0 0 0 3px #173729,0 3px 4px #09261d;align-items:center;justify-content:center;color:#e2ff94;font-size:26px}
+.deckMiddle{min-height:42px;color:#dcff91;text-align:center;justify-content:center;margin:8px 0;padding:8px 0;flex-wrap:wrap;border-block:1px solid #c1d69938}.deckMiddle .deckHand:empty,.deckMiddle b:empty{display:none}
+.deckLine{min-height:80px;padding:13px 6px;align-items:baseline}.deckLine strong{color:var(--accent);flex:none;max-width:32%;font-size:13px}.deckLine span{white-space:pre-line}.deckLine.inner span{color:#c2cbce;font-style:italic}
+.deckBar{border-block:1px solid #354a3e;padding:9px 0 15px}.deckBar input{width:100%;margin:0 0 12px;accent-color:var(--accent);cursor:pointer}
+.deckBar button{border:1px solid #45614d;border-radius:7px;color:#eef6e4;background:#15231e;padding:9px 15px;cursor:pointer;font:600 13px system-ui;min-height:38px}
+.deckBar button:disabled{opacity:.4}.deckBar [data-step=play]{color:#121e12;background:var(--accent);min-width:94px}
+.deckBar small{margin-left:auto}.deckBox summary{padding:13px 4px;cursor:pointer;font-size:13px;color:#b8cbb5}.deckBox details p{font-size:15px;line-height:1.95;white-space:pre-wrap;margin:0;padding:14px;background:#111e18}
+@media(max-width:620px){.deckBar>div{gap:4px;flex-wrap:wrap}.deckBar button{padding:7px;font-size:12px}.deckBar [data-step=play]{min-width:66px}.deckBar small{letter-spacing:0}.deckFace{flex-direction:column;gap:3px;width:23%;text-align:center}.deckFace span{width:36px;height:36px;font-size:15px}.deckFace strong{font-size:14px}.deckFace small{font-size:9px}.deckHand{gap:3px}.deckHand i{width:35px;padding:4px;font-size:15px}.deckLine{gap:8px;font-size:14px}.deckTop{gap:6px}.deckTop strong{font-size:15px}#deckFields{grid-template-columns:1fr}}
+.deckMiddle.deckWon{background:#d2ff8017;letter-spacing:.08em;border-color:#dbff9588;color:#dcff91}
+.deckFace span{overflow:hidden}.deckFace span img{min-height:0}
+@media(prefers-reduced-motion:no-preference){
+ .deckIn i:last-child,.deckIn>b{animation:deckDeal .32s ease-out both}
+ .deckFlip i{animation:deckTurn .4s ease-out both}
+ @keyframes deckDeal{from{opacity:.1;transform:translate(12px,-10px) rotate(8deg)}to{opacity:1;transform:none}}
+ @keyframes deckTurn{from{transform:perspective(350px) rotateY(88deg)}to{transform:perspective(350px) rotateY(0deg)}}
+}
 </style>
 </head>
 <body>
@@ -3802,6 +3834,146 @@ function writeDiary(){
  if(old)content.diary[content.diary.indexOf(old)]=record;else content.diary.push(record);
  shelf.diary=keyOf(record);saveContent();renderApp();
 }
+const deckGames={bj:'블랙잭',draw:'파이브카드 포커',holdem:'텍사스 홀덤',indian:'인디언 포커',bacc:'바카라',high:'하이카드',maid:'도둑잡기',one:'원카드'};
+function parseDeck(raw){
+ if(!raw||raw.length>180000)throw Error('카드게임 답변 한 편을 붙여넣어 주세요.');
+ const clean=v=>v.trim().replace(/^[*_`]+|[*_`]+$/g,'').trim();
+ const val=raw.replace(/\\(?=[*_\[\]<>|])/g,'').replace(/\\?\r?\n/g,'\n');
+ const link=val.match(/https:\/\/baetyong100\.github\.io\/trump-card\/(?:index\.html)?[?#]g=[^\s)\]>]+/i);
+ let body='',story='',m;
+ if(link&&!/게임\s*[:：]/.test(val)){
+  const p=new URLSearchParams(link[0].split(/[?#]/)[1]);
+  body='게임:'+p.get('g')+' / 딜러:'+(p.get('d')==='p'?'PC':'NPC')+' / NPC:'+(p.get('n')||'NPC')+' / PC:'+(p.get('p')||'PC')+' / 판돈:'+(p.get('b')||'')+' / '+(p.get('t')||'');
+  story=val.slice(link.index+link[0].length).replace(/^\)+/,'').trim();
+ }else{
+  m=val.match(/게임\s*[*_`]*\s*[:：]\s*[*_`]*([a-z]+|[가-힣 ]+)/i);
+  if(!m||/\(OOC\s*[:：][\s\S]*규칙/i.test(val.slice(0,m.index)))throw Error('요청문 대신 게임: 으로 시작하는 결과 기록을 붙여넣어 주세요.');
+  body=val.slice(m.index);
+  const end=body.match(/(?:[\/|\n])\s*[*_`]*끝(?=[.。\s*_`\])]|$)/);
+  if(end){story=body.slice(end.index+end[0].length).replace(/^[.。\s*`_\])]+/,'');body=body.slice(0,end.index)}
+  else {const br=body.search(/\n\s*\n/);if(br>0){story=body.slice(br).trim();body=body.slice(0,br)}}
+ }
+ const meta={},steps=[],keys='게임|딜러|뱅커|판돈|NPC|PC|승리|승자|결과|무승부|공용|지문|공개|[NP]\\s*(?:카드|말|대사|행동|속마음|진심|지문|공개|버림|뽑기|판돈|속임수|들킴|히트|스탠드|승리)';
+ const tags=new RegExp('(?:^|[/|\\n])\\s*[*_`]*('+keys+')[*_\x60]*\\s*(?:[:：]\\s*|(?=[/|\\n]|$))','gi');
+ const rows=[...body.matchAll(tags)];
+ if(rows.length>800)throw Error('한 판씩 나눠서 등록해 주세요.');
+ for(let i=0;i<rows.length;i++){
+  const k=rows[i][1].replace(/\s/g,'').toUpperCase(),v=clean(body.slice(rows[i].index+rows[i][0].length,rows[i+1]?.index??body.length));
+  if(['게임','딜러','뱅커','NPC','PC'].includes(k)||k==='판돈'&&!steps.length){meta[k]=v;continue}
+  const who=/^[NP]/.test(k)?k[0]:'',type=k.slice(who.length);
+  steps.push({who,type,v});
+ }
+ const game=Object.keys(deckGames).find(k=>k===meta.게임?.toLowerCase()||deckGames[k]===meta.게임);
+ if(!game)throw Error('게임 종류를 확인해 주세요. 예시  게임: bj / 딜러: NPC / …');
+ const names={N:meta.NPC||'NPC',P:meta.PC||'PC'},dealer=/^(p|pc)$/i.test(meta.딜러||meta.뱅커)||meta.딜러===names.P?'P':'N';
+ if(steps.some(s=>['공용','카드','버림','뽑기'].includes(s.type)&&deckCodes(s.v).length>54))throw Error('한 장면의 카드 수가 너무 많아요.');
+ if(!steps.some(s=>s.type==='카드'&&deckCodes(s.v).length)||!steps.some(s=>['승리','승자','결과','무승부'].includes(s.type)))throw Error('카드와 승패 기록이 모두 필요해요. 답변 끝까지 복사해 주세요.');
+ return {game,names,dealer,steps,pot:meta.판돈||'—',story:clean(story)};
+}
+function deckCodes(v){
+ return (v.toUpperCase().replace(/[♠♥♦♣]/g,c=>'SHDC'['♠♥♦♣'.indexOf(c)]).replace(/\uFE0F/g,'').match(/[SHDC]\s*(?:10|[2-9AJQK])|X/g)||[]).map(c=>c.replace(/\s/g,''));
+}
+function deckState(d,count){
+ const hands={N:[],P:[],T:[]},open=new Set(),score={P:0,N:0};let pot=d.pot,win='',last='',line='',badge='',speaker='';
+ const rank=c=>'23456789TJQKA'.indexOf(c.slice(1).replace('10','T'));
+ const remove=(a,c)=>{const i=a.indexOf(c);if(i!==-1)a.splice(i,1)};
+ for(const e of d.steps.slice(0,count)){
+  const {who:w,type:k,v}=e,h=hands[w||'T'],other=w==='N'?'P':'N',cards=deckCodes(v);
+  speaker=w;line=v;badge=k;
+  if(k==='카드'||k==='공용'){
+   if(d.game==='high'&&open.size===2){hands.P.length=hands.N.length=0;open.clear()}
+   h.push(...cards);line=k==='공용'?'공용 카드를 펼쳤다.':cards.length+'장을 받았다.';
+  }else if(k==='공개'){
+   const scored=open.size===2;
+   for(const s of w?[w]:['P','N'])open.add(s);
+   line='카드를 공개했다.';
+   if(d.game==='high'&&!scored&&open.size===2&&hands.N[0]&&hands.P[0]){
+    const cmp=rank(hands.P[0])-rank(hands.N[0]);if(cmp)score[cmp>0?'P':'N']++;
+    line=cmp?d.names[cmp>0?'P':'N']+'의 한 점.':'같은 숫자. 다시 한 번.';
+   }
+  }else if(k==='판돈'){pot+='  +  '+v;line='판돈을 더 걸었다.'}
+  else if(k==='뽑기'){for(const c of cards){remove(hands[other],c);h.push(c)}line='상대의 패에서 카드를 뽑았다.'}
+  else if(k==='버림'){for(const c of cards){remove(h,c);if(d.game==='one')hands.T=[c]}line=cards.length?cards.length+'장을 내려놓았다.':v}
+  else if(k==='속임수'){
+   if(/[>→]/.test(v)&&cards.length>=2){const i=h.indexOf(cards[0]);if(i>=0)h[i]=cards[1];line='몰래 카드를 바꿨다.'}
+  }else if(k==='들킴'){line=v||'속임수가 들켰다.'}
+  else if(['승리','승자','결과','무승부'].includes(k)){
+   const side=w||(/^(?:NPC|N)(?:$|\s|승|\()/i.test(v)?'N':/^(?:PC|P)(?:$|\s|승|\()/i.test(v)?'P':'');
+   win=/^(?:무|draw|tie|push|d$)/i.test(v)||k==='무승부'?'무승부':(d.names[side]||v)+' 승리';
+   line=win==='무승부'?'두 사람의 승부는 무승부로 끝났다.':win.replace(/ 승리$/,'')+'의 승리로 판이 끝났다.';badge='결과';speaker='';open.add('P');open.add('N');
+  }
+  last=k;
+ }
+ return {hands,open,pot,win,score,last,line,badge,speaker};
+}
+function deckForm(mode,item){
+ const area=$('#oocNewText');$('#deckFields')?.remove();area.oninput=null;
+ if(mode!=='cards')return;
+ $('#oocNewTitle').required=false;$('#oocNewTitle').placeholder='비워 두면 게임과 인물 이름으로 저장해요';
+ $('#oocTextLabel').textContent='카드게임 · 크랙 답변 전체';
+ area.placeholder='게임: bj / 딜러: NPC / 판돈: … / NPC: … / PC: … / … / 끝\n\n아래에 이어지는 역극 묘사도 함께 붙여넣어 주세요.';
+ const fields=document.createElement('div');fields.id='deckFields';
+ fields.innerHTML='<div id="deckHint" role="status"></div>'+['N','P'].map(w=>`<div><label>${w==='N'?'NPC':'PC'} 이름<input id="deckName${w}" maxlength="40" value="${safe(item?.names?.[w])}" placeholder="기록에서 자동 입력"></label><label>프로필 사진 · 선택<input id="deckPic${w}" type="file" accept="image/jpeg,image/png,image/webp"></label>${item?.['pic'+w]?'<label><input type="checkbox" id="deckDrop'+w+'"> 기존 사진 지우기</label>':''}</div>`).join('');
+ $('#oocTextGroup').after(fields);
+ function hint(){let txt='기록을 붙여넣으면 게임 종류와 두 사람의 이름을 확인할 수 있어요.';
+ try{const d=parseDeck(area.value);txt='♠ '+deckGames[d.game]+' · '+d.names.N+' × '+d.names.P+' · '+d.steps.length+'장면';for(const w of ['N','P'])$('#deckName'+w).placeholder=d.names[w]}
+ catch(e){if(area.value.trim())txt=e.message}
+ $('#deckHint').textContent=txt}
+ area.oninput=hint;hint();
+}
+function deckViewer(stage,entry,dlg){
+ const d=parseDeck(entry.text);Object.assign(d.names,entry.names||{});
+ const total=d.steps.length,box=document.createElement('article');box.className='deckBox';stage.append(box);
+ let n=0,timer=null,delay=2200,previous=0;
+ const label=deckGames[d.game];
+ box.innerHTML=`<div class="deckTop"><strong>♠　${label}</strong><span></span></div><div class="deckFelt"><div class="deckSeat"></div><div class="deckMiddle"></div><div class="deckSeat"></div></div><div class="deckLine" aria-live="polite"></div><div class="deckBar"><input type="range" aria-label="장면 이동" min="0" max="${total}" value="0"><div><button data-step="reset" title="처음으로">↺</button><button data-step="prev">이전</button><button data-step="play">▶ 재생</button><button data-step="next">다음</button><button data-step="speed">1×</button><small></small></div></div>${d.story?'<details><summary>역극 묘사</summary><p>'+safe(d.story)+'</p></details>':''}<details><summary>원본 기록 · 승패 포함</summary><p>${safe(entry.text)}</p></details>`;
+ const slider=box.querySelector('input'),play=box.querySelector('[data-step="play"]');
+ function stop(){clearTimeout(timer);timer=null;play.textContent=n===total?'↺ 다시':'▶ 재생'}
+ function tick(){if(n>=total||!dlg.open)return stop();play.textContent='Ⅱ 정지';timer=setTimeout(()=>{n++;paint();tick()},delay)}
+ function paint(){
+  const s=deckState(d,n);box.querySelector('.deckMiddle').className='deckMiddle'+(s.win?' deckWon':'');
+  function hand(w){
+   const codes=s.hands[w],shown=w==='T'||s.open.has(w)||['indian','one','maid'].includes(d.game);
+   const cards=codes.map((c,i)=>{
+    if(!shown&&!(d.game==='bj'&&(d.dealer!==w||i!==1)))return '<i class="deckBack" aria-label="덮인 카드">✧</i>';
+    const suit='♠♥♦♣'['SHDC'.indexOf(c[0])]||'★';
+    return `<i class="${'HD'.includes(c[0])?'deckRed':''}">${c==='X'?'JK':c.slice(1)}<b>${suit}</b></i>`;
+   }).join('');
+   return '<div class="deckHand">'+cards+'</div>';
+  }
+  box.querySelectorAll('.deckSeat').forEach((el,i)=>{
+   const w=i?'P':'N',pic=entry['pic'+w],name=d.names[w];
+   const face=/^data:image\/(png|jpeg|webp);base64,/.test(pic)?'<img alt="" src="'+safe(pic)+'">':safe(Array.from(name).at(-1));
+   const role=d.game==='high'?s.score[w]+'점':d.dealer===w?(d.game==='bacc'?'BANKER':'DEALER'):'PLAYER';
+   el.innerHTML=`<div class="deckFace"><span>${face}</span><div><small>${role}</small><strong>${safe(name)}</strong></div></div>${hand(w)}`;
+   el.classList.toggle('talk',s.speaker===w);
+  });
+  box.querySelector('.deckTop span').textContent='판돈　'+s.pot;
+  box.querySelector('.deckMiddle').innerHTML=hand('T')+'<b>'+safe(s.win||(!s.hands.T.length?'♠　♥　♦　♣':''))+'</b>';
+  const line=box.querySelector('.deckLine');line.classList.toggle('inner',['속마음','진심'].includes(s.last));
+  line.innerHTML='<strong>'+safe(n?[(d.names[s.speaker]||''),s.badge==='말'?'':s.badge].join(' '):'DEAL  /  00')+'</strong><span>'+safe(n?s.line:'재생을 누르면 첫 장면부터 시작해요.')+'</span>';
+  box.querySelector('.deckBar small').textContent=n+' / '+total;slider.value=n;
+  box.querySelector('[data-step="prev"]').disabled=!n;box.querySelector('[data-step="next"]').disabled=n===total;
+  if(n===previous+1&&['카드','공용','공개','버림','뽑기','승리','들킴','속임수','판돈'].includes(s.last)){
+   const seats=box.querySelectorAll('.deckSeat');
+   const target=s.speaker?seats[s.speaker==='N'?0:1].querySelector('.deckHand'):box.querySelector('.deckMiddle');
+   target.classList.add(s.last==='공개'?'deckFlip':'deckIn');
+   if(s.last==='공개'&&!s.speaker)for(const row of seats)row.querySelector('.deckHand').classList.add('deckFlip');
+  }
+  previous=n;
+  if(!timer||n===total)stop();
+ }
+ slider.oninput=()=>{stop();n=Number(slider.value);paint()};
+ box.onclick=e=>{
+  const b=e.target.closest('[data-step]');if(!b)return;
+  const a=b.dataset.step,running=!!timer;stop();
+  if(a==='speed'){delay=delay===2200?1100:delay===1100?4400:2200;b.textContent=2200/delay+'×';if(running)tick();return}
+  if(a==='play'){if(running)return;if(n===total)n=0;n++;paint();tick();return}
+  n=a==='reset'?0:Math.max(0,Math.min(total,n+(a==='next'?1:-1)));paint();
+ };
+ dlg.addEventListener('close',stop,{once:true});paint();
+}
+
 function shOOC(records){
  const entry=records.find(o=>o.id===oocSelected)||records[0];oocSelected=entry?.id||null;
  $('#oocItems').innerHTML=records.map(o=>shRow(o.id,'data-ooc-id',o.title,(oocCategories.find(c=>c.id===o.categoryId)?.name||'미분류')+' · '+(o.tag||o.kind.toUpperCase()),entry===o)).join('');
@@ -3809,7 +3981,7 @@ function shOOC(records){
  const detail=$('#oocRead');
  if(!entry){detail.innerHTML=empty('이 조건에 맞는 결과가 없어요.');return}
  detail.innerHTML=shMeta('ooc',records.indexOf(entry),records.length,entry.kind.toUpperCase())+`<h3>${safe(entry.title)}</h3><div class="sh-date">${safe(entry.date)}</div>`+
- (entry.kind==='text'?shText(entry.text):'')+`<button class="app-submit" data-open-result>${entry.kind==='text'?'전체 보기':'결과 열기'} ↗</button>`+
+ (entry.kind==='cards'?'<span class="deckBadge">'+safe(entry.tag)+' · '+safe(entry.names?.N)+' × '+safe(entry.names?.P)+'</span>':entry.kind==='text'?shText(entry.text):'')+`<button class="app-submit" data-open-result>${entry.kind==='cards'?'카드게임 재생':entry.kind==='text'?'전체 보기':'결과 열기'} ↗</button>`+
  (canWrite()?'<button class="app-secondary" data-open-result>수정·삭제 관리</button>':'')+shRelated(entry)+shNext(records,entry,'data-ooc-id');
 }
 function shChat(rows,r){
@@ -4082,7 +4254,7 @@ case 'diary':html=shTools()+'<div id="journalEditor"></div>'+shLayout('journalLi
 case 'music':html=shTools()+shLayout('songList','trackList');break;
 case 'ooc':html=`<section class="ooc-v21" aria-label="OOC 카테고리별 결과 아카이브">
 
- <div class="ooc-toolbar"><input type="search" id="oocSearch" placeholder="결과물·내용 검색" aria-label="OOC 결과 검색">${phoneSession.author?`<button type="button" class="app-submit" data-ooc="new">＋ OOC 원문</button><button type="button" class="app-submit" data-ooc="html">＋ HTML 붙여넣기</button><button type="button" class="app-submit" data-ooc="upload">＋ HTML·결과 파일</button><button type="button" class="app-secondary" data-ooc="url">＋ 결과 링크</button><button type="button" class="app-secondary" data-ooc="new-category">＋ 카테고리</button>`:''}</div>
+ <div class="ooc-toolbar"><input type="search" id="oocSearch" placeholder="결과물·내용 검색" aria-label="OOC 결과 검색">${phoneSession.author?`<button type="button" class="app-submit" data-ooc="new">＋ OOC 원문</button><button type="button" class="app-submit" data-ooc="cards">＋ 카드게임</button><button type="button" class="app-submit" data-ooc="html">＋ HTML 붙여넣기</button><button type="button" class="app-submit" data-ooc="upload">＋ HTML·결과 파일</button><button type="button" class="app-secondary" data-ooc="url">＋ 결과 링크</button><button type="button" class="app-secondary" data-ooc="new-category">＋ 카테고리</button>`:''}</div>
  ${phoneSession.author?`<div class="ooc-compose" id="oocComposer"><form class="app-form" id="oocLibraryForm"><label>제목<input id="oocNewTitle" maxlength="120" placeholder="예: 01 / 드림캐 맛집 탐방" required></label><label>카테고리<select id="oocNewCategory"></select></label><label id="oocTextGroup"><span id="oocTextLabel">OOC 원문 / 결과 텍스트</span><textarea id="oocNewText" placeholder="OOC 원문이나 챗봇의 출력 결과를 붙여넣어 줘."></textarea></label><label id="oocURLGroup" hidden>결과 페이지 주소<input id="oocNewURL" type="url" placeholder="https://example.com/my-result.html"></label><div class="ooc-actions"><button class="app-submit" type="submit">결과 저장</button><button class="app-secondary" type="button" data-ooc="cancel">취소</button></div></form></div>`:''}
  <div id="oocFeedback" role="status"></div><div id="oocCategories"></div>
  <div class="ooc-colhead"><span id="oocCount"></span><div id="oocFilters" class="ooc-typefilters"></div>${phoneSession.author?'<button class="app-secondary" data-ooc="manage-category">분류 편집</button>':''}</div>
@@ -4198,7 +4370,7 @@ function oocPaint(){if(activeApp!=='ooc')return;
  const cats=$('#oocCategories'),list=$('#oocItems'),filters=$('#oocFilters');if(!cats||!list||!filters)return;
  const cNames=[{id:'all',name:'전체 결과',fixed:true},...oocCategories];
  cats.innerHTML=cNames.map(c=>`<button type="button" class="ooc-category ${oocActiveCategory===c.id?'active':''}" data-ooc-cat="${safe(c.id)}"><span>▣ ${safe(c.name)}</span><small>${oocActiveCategory==='all'&&c.id==='all'?oocRecords.length:c.id==='all'?oocRecords.length:oocRecords.filter(r=>r.categoryId===c.id).length}</small></button>`).join('');
- filters.innerHTML=[['all','전체'],['text','원문'],['html','HTML'],['image','이미지'],['link','링크']].map(([k,n])=>`<button type="button" class="${oocActiveType===k?'active':''}" data-ooc-type="${k}">${n}</button>`).join('');
+ filters.innerHTML=[['all','전체'],['text','원문'],['cards','♠ 카드게임'],['html','HTML'],['image','이미지'],['link','링크']].map(([k,n])=>`<button type="button" class="${oocActiveType===k?'active':''}" data-ooc-type="${k}">${n}</button>`).join('');
  const records=oocVisible();$('#oocCount').textContent=String(records.length).padStart(2,'0');
  shOOC(records);
 
@@ -4247,7 +4419,7 @@ function oocOpenResult(item){
    <div class="ooc-info">${safe(cat)}${entry.date?' · '+safe(entry.date):''}</div>
    <div class="ooc-view-actions">
     ${html?button('phone','단말기로 보기')+button('large','크게 보기')+(original?'':button('interactive','인터랙티브 보기')):''}
-    ${entry.kind==='text'?button('copy','원문 복사'):''}${button('download','파일 저장')}
+    ${['cards','text'].includes(entry.kind)?button('copy','원문 복사'):''}${button('download','파일 저장')}
     ${phoneSession.author?button('edit','수정·분류 변경')+button('delete','삭제'):''}
    </div>
   </div>
@@ -4301,7 +4473,7 @@ function oocOpenResult(item){
   }
   if(!phoneSession.author)return;
   if(cmd==='edit'){
-   dismiss();oocCompose(['link','text','html'].includes(entry.kind)?entry.kind:'file',entry);return;
+   dismiss();oocCompose(['link','text','html','cards'].includes(entry.kind)?entry.kind:'file',entry);return;
   }
   if(cmd==='delete')archiveConfirm('선택한 OOC 결과물을 삭제할까요?',async()=>{
    if(!phoneSession.author||!dlg.open||b.disabled)return;
@@ -4322,7 +4494,7 @@ function oocOpenResult(item){
  document.body.appendChild(dlg);
  try{dlg.showModal()}catch(_){cleanup();oocTell('결과 창을 열지 못했어요. 브라우저를 확인해 주세요.');return}
  try{
-  if(html){
+  if(entry.kind==='cards'){deckViewer(stage,entry,dlg)}else if(html){
    frame=document.createElement('iframe');frame.title=entry.title||'OOC 문서';
    oocFrame(frame,entry,original);stage.append(frame);
    if(!original)tell('스크립트가 꺼져 있어요. 신뢰하는 HTML은 인터랙티브 보기로 열 수 있어요.');
@@ -4357,7 +4529,7 @@ function oocCompose(mode='text',item=null){oocMode=mode;oocEditingId=item?.id||n
  $('#oocNewURL').disabled=mode!=='link';
  $('#oocNewText').classList.toggle('ooc-code',mode==='html');
  $('#oocNewURL').value=item?.url||'';
- $('#oocTextGroup').hidden=!['text','html'].includes(mode);$('#oocURLGroup').hidden=mode!=='link';
+ $('#oocTextGroup').hidden=!['text','html','cards'].includes(mode);$('#oocURLGroup').hidden=mode!=='link';deckForm(mode,item);
  c.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function oocCloseCompose(){const c=$('#oocComposer');if(c)c.classList.remove('show');oocEditingId=null}
@@ -4370,6 +4542,7 @@ $('#windowBody').addEventListener('click',async e=>{
  const item=e.target.closest('[data-ooc-id]');if(item){oocSelected=item.dataset.oocId;oocPaint();const focusRow=$$('#oocItems [data-ooc-id]').find(it=>it.dataset.oocId===oocSelected);if(focusRow)oocOpenResult(focusRow);return}
  const b=e.target.closest('[data-ooc]');if(!b)return;const cmd=b.dataset.ooc;if(!phoneSession.author)return;
  if(cmd==='html'){oocCompose('html');return}
+ if(cmd==='cards'){oocCompose('cards');return}
  if(cmd==='new'){oocCompose('text');return}
  if(cmd==='url'){oocCompose('link');return}
  if(cmd==='upload'){$('#oocFileInput')?.click();return}
@@ -4398,12 +4571,33 @@ $('#windowBody').addEventListener('submit',async e=>{
  if(e.target.id!=='oocLibraryForm'||!phoneSession.author)return;e.preventDefault();
  let title=$('#oocNewTitle').value.trim();const cat=$('#oocNewCategory').value;
  const text=$('#oocNewText').value,url=$('#oocNewURL').value.trim();
+ let deck=null;
+ if(oocMode==='cards'){
+  try{deck=parseDeck(text)}catch(err){$('#deckHint').textContent=err.message;$('#oocNewText').focus();return}
+  for(const w of ['N','P'])deck.names[w]=($('#deckName'+w).value.trim()||deck.names[w]).slice(0,40);
+  if(!title)title=deckGames[deck.game]+' · '+deck.names.N+' × '+deck.names.P;
+ }
  if(!title&&oocMode==='html')title=text.match(/<title\b[^>]*>([^<]{1,250})<\/title>/i)?.[1].trim()||'OOC HTML';
  if(!title){oocTell('결과 제목을 적어 줘.');return}
  if(oocMode==='text'&&!text.trim()){toast('OOC 원문을 입력해 줘.');return}
  if(oocMode==='link'&&!/^https:\/\//i.test(url)){toast('https:// 로 시작하는 주소를 넣어 줘.');return}
  const old=oocRecords.find(r=>r.id===oocEditingId),item=old?{...old}:{id:oocId(),kind:oocMode,createdAt:Date.now()};
  item.title=title.slice(0,120);item.categoryId=cat||'uncat';item.date=new Date().toLocaleString('ko-KR');
+ if(deck){
+  item.text=text;item.names=deck.names;item.tag='♠ 카드게임 · '+deckGames[deck.game];
+  const form=e.target,submit=form.querySelector('[type=submit]'),origin=$('#deckFields');
+  if(submit.disabled)return;
+  submit.disabled=true;
+  try{
+   for(const w of ['N','P']){
+    const f=origin.querySelector('#deckPic'+w).files[0];
+    if(f)item['pic'+w]=await blobToDataUrl(await sanitizeSiteImage(f,320,.88));
+    else if(origin.querySelector('#deckDrop'+w)?.checked)delete item['pic'+w];
+   }
+  }catch(err){$('#deckHint').textContent='프로필 사진을 확인해 주세요.';return}
+  finally{submit.disabled=false}
+  if(!phoneSession.author||!origin.isConnected||!$('#oocComposer').classList.contains('show'))return;
+ }
  if(oocMode==='text')item.text=text;
  if(oocMode==='html'){
   if(item.html!==oocMarkup(text))delete item.verifiedAdvent;item.html=oocMarkup(text);
