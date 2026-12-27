@@ -2152,6 +2152,69 @@ body:not(.server-admin) :is(#editPanel,#editToggle,#galleryQuick,#visitorMode,#c
 #cloudInside[data-failed=true],#cloudStatus[data-failed=true]{background:#572512;color:#ffe5d6;border-color:#f1b396}
 @media(max-width:760px){.server-admin .top-actions .small-btn{padding:8px;font-size:11px}.server-admin #cloudStatus{padding:6px}.server-admin #appDialog .window-head #windowTitle{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 
+/* Reading room */
+#appDialog.sh-open{width:min(1150px,97vw);max-height:94vh;max-height:94dvh;background:#0a0e0c}
+#appDialog.sh-open .window-body{padding:0 clamp(12px,2.2vw,26px) 22px;max-height:calc(94vh - 61px);max-height:calc(94dvh - 61px);color:#eef4eb;line-height:1.65;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;--shline:#304035;--shdim:#abbba8}
+.sh-head{background:radial-gradient(circle,#283427 .7px,transparent 1px) 0 0/11px 11px;display:flex;position:relative;isolation:isolate;justify-content:space-between;padding:20px 0;overflow:hidden}
+.sh-head svg{position:absolute;right:0;top:0;height:100%;z-index:-1}
+.sh-head small,.sh-nav,.sh-meta,.sh-date,.sh-row small,.sh-song small,.sh-rel small{font:600 12px/1.6 ui-monospace,Consolas,monospace;color:var(--accent);letter-spacing:.04em}
+#windowBody .sh-head h2{font:850 clamp(36px,4.6vw,58px)/1.2 system-ui,sans-serif;letter-spacing:-.07em;margin:5px 0}
+.sh-head h2 span{color:var(--accent)}
+.sh-nav,.sh-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sh-nav{border-block:1px solid var(--shline);padding:8px 0}
+.sh-nav button{font:700 14px monospace;background:none;border:0;color:#cad6c9;padding:12px 22px}
+.sh-nav button[aria-current]{background:var(--accent);color:#121909}
+.sh-nav button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.sh-layout{display:grid;grid-template-columns:31% minmax(0,1fr);align-items:start;border-bottom:1px solid var(--shline)}
+.sh-index{position:sticky;top:0;max-height:62vh;overflow:auto;scrollbar-width:thin;scrollbar-color:#42543d #0a0e0c;padding:12px 12px 20px 0}
+.sh-open .sh-row{display:block;width:100%;padding:13px 12px 15px;border:none;border-bottom:1px solid var(--shline);font:600 15px/1.6 system-ui,sans-serif;color:#ecf1e7;background:none;text-align:left;letter-spacing:-.03em;overflow-wrap:anywhere}
+.sh-row small{display:block;margin-bottom:4px;font-size:11px;color:var(--shdim)}
+.sh-row.on,.sh-row:hover{background:#192615;box-shadow:inset 3px 0 var(--accent);color:var(--accent)}
+.sh-body{background:#0f1511;padding:clamp(20px,3.5vw,45px);border-left:1px solid var(--shline);min-height:420px;min-width:0;user-select:text}
+.sh-meta{display:flex;justify-content:space-between;gap:8px}
+.sh-meta span,.sh-date,.sh-rel{color:var(--shdim)}
+.sh-date{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--shline)}
+#windowBody .sh-body h3{color:#f2f5ee;font:750 clamp(24px,3vw,36px)/1.35 system-ui,sans-serif;letter-spacing:-.055em;margin:24px 0 10px}
+.sh-text,.sh-transcript{font:400 16px/1.95 system-ui,sans-serif;white-space:pre-wrap;margin:20px 0 27px;color:#e3ebe1}
+.sh-say{padding-left:14px;border-left:2px solid var(--ink);margin:14px 0}
+.sh-say b{font-size:13px;color:var(--ink)}.sh-say em{color:#aeb9ac;font-size:.94em;font-style:normal}
+.sh-transcript h4{font:600 13px/1.7 monospace;color:var(--shdim);margin:26px 0 20px}
+.sh-tools,.sh-open .logbook-toolbar,.sh-open .ooc-v21 .ooc-toolbar{margin:12px 0;display:flex;flex-wrap:wrap;gap:6px}
+.sh-tools input[type=search],.sh-select,#appDialog.sh-open #chatLogSearch,#appDialog.sh-open #oocSearch{background:#0a100c;min-width:0;flex:1 1 190px;padding:11px;font:14px system-ui;color:#eaf0e5;border:1px solid var(--shline)}
+.sh-select{display:none;width:100%;max-width:100%}
+.sh-next,.sh-rel button{display:block;margin:14px 0 0 auto;max-width:100%;text-align:right;color:var(--accent);border:0;background:none;font:600 13px/1.6 system-ui;padding:10px 0;overflow-wrap:anywhere}
+.sh-rel{border-top:1px solid var(--shline);padding-top:16px;margin-top:22px;font:12px monospace}
+.sh-rel button{color:#edf6e7;text-align:left;border-bottom:1px solid var(--shline);width:100%;margin:0;font-weight:500}
+.sh-rel small{margin-right:12px}
+.sh-open .ooc-v21{display:block}
+#appDialog.sh-open #oocCategories{display:flex;flex-wrap:nowrap;overflow:auto;max-height:none;gap:4px;padding:4px 0;scrollbar-width:thin}
+#oocCategories .ooc-category{flex:none;gap:10px;width:auto;white-space:nowrap;padding:7px 10px;font-size:13px}
+#appDialog.sh-open #oocFilters{padding:6px 0}
+.sh-open .sh-body .app-secondary,.sh-open .sh-body .app-submit{margin:3px}
+.sh-open .sh-song{display:grid;grid-template-columns:46% minmax(0,1fr);gap:6%;align-items:center;margin:26px 0}
+#shCover{background:repeating-radial-gradient(circle,#263224,#121a14 3px);aspect-ratio:1;display:grid;place-items:center;font:52px Georgia;color:var(--accent);box-shadow:0 14px 32px #0007}
+#shCover img,#coverPreview{width:100%;height:100%;object-fit:contain;background:#0a0e0c}
+#coverPreview{max-height:180px}
+.sh-song svg{display:block;color:var(--accent);width:100%;margin:15px 0}
+#windowBody .sh-song h3{margin-top:10px;font-size:clamp(22px,2.25vw,32px);word-break:normal}
+.sh-open .app-form{margin:10px 0}
+.sh-open #oocFeedback:empty{display:none}
+#shWarn{color:#fec594}
+#appDialog.sh-open #oocRead .app-submit{margin-top:16px}
+.sh-open .sh-player{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid var(--shline);background:#152015;padding:8px}
+.sh-player button{font:700 14px sans-serif;border:1px solid #3e553a;color:var(--accent);background:none;min-width:38px;height:36px}
+.sh-player input{min-width:55px;flex:1;accent-color:var(--accent)}
+.sh-player b{font-size:13px;max-width:42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:740px){
+#appDialog.sh-open{width:100%;max-width:none}
+.sh-nav{gap:1px}.sh-nav button{font-size:clamp(10px,3vw,13px);padding:13px 1px;flex:1;white-space:nowrap}
+.sh-head svg{right:-40px;opacity:.63;mask-image:linear-gradient(to right,transparent,#000 52%)}
+.sh-head small{font-size:10px}.sh-layout{display:block}.sh-index{display:none}.sh-select{display:block;margin:8px 0}
+.sh-body{min-height:0;padding:20px 14px;border-left:0}.sh-text,.sh-transcript{font-size:15px}.sh-meta{font-size:11px}
+.sh-tools input[type=search]{flex-basis:100%}.sh-player b{width:100%;max-width:none}
+.sh-open .sh-song{display:block}#shCover{width:70%;max-width:265px;margin:10px auto 24px}
+}
+
 </style>
 </head>
 <body>
@@ -2363,16 +2426,53 @@ async function connectArchive(api){
   const result=await storage.upload(path,blob,{contentType:'application/octet-stream',upsert:false,cacheControl:'0'});
   if(result.error)throw Error('업로드 실패 · 네트워크와 파일 용량을 확인해 주세요.');
  }
+  // Prepare all four collections in memory first. Their public pointer only changes after every media upload succeeds.
+ function addReview({music,logs,journal,ooc},content){
+  if(!ready||!admin||!author||busy||values.has('system.review.1'))throw Error('현재 저장 중이거나 이미 등록된 검토본이에요.');
+  const copy=new Map();
+  function table(k){const m=new Map(stores.get(k)||[]);copy.set(k,m);return m}
+  const songs=table('system-archive-local-music/tracks'),chat=table('system-archive-chat-records-v1/records');
+  const results=table('system-archive-ooc-library-v21/results'),categories=table('system-archive-ooc-library-v21/categories');
+  if(!categories.has('gy-story'))categories.set('gy-story',{id:'gy-story',name:'건윤 서사'});
+  for(const row of logs)if(!chat.has(row.id))chat.set(row.id,row);
+  for(const row of ooc)if(!results.has(row.id))results.set(row.id,row);
+  let id=Math.max(0,...songs.keys());
+  for(const row of music)if(![...songs.values()].some(r=>r.seed===row.seed))songs.set(++id,{...row,id});
+  const diary=content.diary.concat(journal.filter(row=>!content.diary.some(v=>v.id===row.id)));
+  const encoded=JSON.stringify({...content,diary});
+  for(const [key,m] of copy)stores.set(key,m);
+  values.set('system.archive.content',encoded);values.set('system.review.1','1');touch();return diary;
+ }
+
+ // Private journal objects are readable only by the owner and are never in the public object list.
+ let journalKey=initial.journalKey||null,privateRows=[];
+ async function readPrivate(){
+  if(!journalKey)return;
+  if(!/^media\/[a-f0-9-]{36}$/.test(journalKey))throw Error('비공개 일기 경로 오류');
+  const entries=JSON.parse(await (await download(journalKey)).text());
+  if(!Array.isArray(entries))throw Error('비공개 일기를 불러오지 못했어요.');
+  privateRows=entries;
+ }
+ if(admin)await readPrivate();
  function snapshot(){
   const blobs=new Map(),paths=new Set(),blobIds=new Map();
-  const json=JSON.stringify({version:1,values:[...values].filter(([k])=>!localOnly(k)),stores:[...stores].map(([k,m])=>[k,[...m]])},(k,v)=>{
+  const pub=new Map(values),key='system.archive.content';
+   const record=JSON.parse(pub.get(key)||'{}');
+   const journal=Array.isArray(record.diary)?record.diary.filter(r=>r.private):privateRows;
+   let nextKey=journalKey;
+   if(JSON.stringify(journal)!==JSON.stringify(privateRows)||(!journalKey&&journal.length)){
+    nextKey=journal.length?'media/'+crypto.randomUUID():null;
+    if(nextKey)blobs.set(nextKey,new Blob([JSON.stringify(journal)],{type:'application/octet-stream'}));
+   }
+   if(Array.isArray(record.diary)){record.diary=record.diary.filter(r=>!r.private);pub.set(key,JSON.stringify(record))}
+   const json=JSON.stringify({version:1,journalKey:nextKey,values:[...pub].filter(([k])=>!localOnly(k)),stores:[...stores].map(([k,m])=>[k,[...m]])},(k,v)=>{
    if(isRef(v))paths.add(v.__systemMedia);
    if(!(v instanceof Blob))return v;
    let path=known.get(v)||blobIds.get(v);
    if(!path){path='media/'+crypto.randomUUID();blobs.set(path,v);blobIds.set(v,path)}
    paths.add(path);return {__systemMedia:path,mime:v.type};
   });
-  return {json,paths,blobs};
+  return {json,paths,blobs,journal,nextKey};
  }
  async function flush(){
   if(busy||!admin||sent===change)return;
@@ -2391,6 +2491,8 @@ async function connectArchive(api){
    const {data,error}=await api.rpc('system_publish',{expected:live.rev,document:manifest,files:[...state.paths]});
    if(error||data!==live.rev+1)throw Error(error?.message?.includes('stale revision')?'다른 창에서 저장했어요. 입력을 복사한 뒤 새로고침해 주세요.':'서버 저장 실패 · 로그인 상태와 연결을 확인하고 다시 시도해 주세요.');
    const obsolete=[...activeFiles,live.manifest].filter(p=>p&&!state.paths.has(p));
+   if(journalKey&&state.nextKey!==journalKey)obsolete.push(journalKey);
+   journalKey=state.nextKey;privateRows=state.journal;
    live={rev:data,manifest};activeFiles=state.paths;sent=mark;
    tell('서버 저장 완료');
    if(obsolete.length)storage.remove(obsolete).catch(()=>{});
@@ -2429,7 +2531,7 @@ async function connectArchive(api){
     if(error)throw Error();
     const result=await verifyOwner();
     if(live.rev!==result.rev){out.textContent='새 기록이 있어요. 새로고침하고 다시 로그인해 주세요.';return}
-    admin=true;controller(true);auth.close();tell('관리자 · 연결됨');
+    await readPrivate();admin=true;controller(true);auth.close();tell('관리자 · 연결됨');
    }catch{out.textContent='로그인할 수 없어요. 관리자 계정과 비밀번호를 확인해 주세요.'}
    finally{by('ownerPass').value='';submit.disabled=false}
  };
@@ -2446,7 +2548,7 @@ async function connectArchive(api){
   if(res.error)throw Error('앨범 서버에 연결할 수 없어요.');return res.data;
  }
  const albumReady=await album(null,null)==='ready';
- return {album,albumReady,kv,db,unpack,toggle,get admin(){return admin},start(fn){controller=fn;ready=true;toggle(admin);
+ return {album,albumReady,kv,db,unpack,toggle,addReview,restoreDiary(diary){if(admin){const k='system.archive.content',old=JSON.parse(values.get(k)||'{}');values.set(k,JSON.stringify({...old,diary}))}},get synced(){return sent===change},get journal(){return admin?privateRows:[]},get admin(){return admin},start(fn){controller=fn;ready=true;toggle(admin);
  if(admin){controller(true);tell('관리자 · 연결됨')}
  if(loginProblem){by('loginMessage').textContent='관리자 권한이 확인되지 않았어요.';auth.showModal()}},flush};
 }
@@ -2659,7 +2761,7 @@ $('#designSlots').addEventListener('click',e=>{
 });
 
 const EMPTY_CONTENT={profileImages:{art:'',idcard:''},name:'YOUR CHARACTER',bio:'이곳에 캐릭터 설명을 입력하세요.',profileSubtitle:'',profileFields:[{label:'생일',value:''},{label:'나이',value:''},{label:'키',value:''},{label:'소속',value:''}],diary:[],messages:[],notes:[],social:[],ooc:[],pairs:[],pairArchive:[]};
-let content=clone(EMPTY_CONTENT);try{const stored=JSON.parse(systemStorage.getItem('system.archive.content')||'{}');content=deepMerge(EMPTY_CONTENT,stored);for(const k of ['messages','notes','profileFields','pairArchive'])if(Array.isArray(stored?.[k]))content[k]=stored[k]}catch(e){};
+let content=clone(EMPTY_CONTENT);try{const stored=JSON.parse(systemStorage.getItem('system.archive.content')||'{}');content=deepMerge(EMPTY_CONTENT,stored);for(const k of ['messages','notes','profileFields','pairArchive','diary'])if(Array.isArray(stored?.[k]))content[k]=stored[k]}catch(e){};
 let artImage='';try{artImage=systemStorage.getItem('system.archive.art')||''}catch(e){}
 let idCardImage='';try{idCardImage=systemStorage.getItem('system.archive.idcard')||''}catch(e){}
 let activeLayer='orbit',editing=false,activeApp='',profileEditing=false,phoneTab='home',frameTime=0,lastTime=0,dotBuffer=document.createElement('canvas');
@@ -3585,6 +3687,270 @@ document.addEventListener('keydown',e=>{if(!$('#galleryViewer').open)return;if(e
 
 // -------------------- INTERACTIVE APPS --------------------
 const titleMap={idcard:'OC / ID CARD',characters:'CHARACTER / PROFILE',relationships:'PAIR ARCHIVE / PROMPTS + IMAGES',gallery:'GALLERY / MEDIA',phone:'SMARTPHONE / HOME',diary:'DIARY / JOURNAL',music:'MUSIC / PLAYER',ooc:'OOC / CATEGORIZED RESULTS',chatlogs:'CHAT LOGS / ORIGINAL CONVERSATIONS',social:'SOCIAL / POSTS'};
+// Four views share navigation and a consistent reading pane. Media stay in the existing server stores.
+const shelves={ooc:'OOC LOG',chatlogs:'CHAT LOG',diary:'DIARY',music:'MUSIC'};
+const shelf={music:null,diary:null,query:'',target:null,diaryEdit:null,coverURL:'',revision:0};
+const canWrite=()=>cloud.admin&&phoneSession.author;
+const pad2=n=>String(n).padStart(2,'0');
+const keyOf=item=>String(item.id);
+function shHeadWrapper(){return shelfHead()+'<div id="shelfPlayer" class="sh-player" hidden></div>'}
+function shelfHead(){
+ return `<div class="sh-head"><div><small>ECLIPSE　 ×　 COSMOS</small><h2>건윤 기록집<span>.</span></h2></div><svg viewBox="0 0 368 196" aria-hidden="true" fill="none" stroke="#778b68"><defs><pattern id="r" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(37)"><path d="M1 0V5" stroke="#b9f94c" stroke-width="2"/></pattern></defs>
+<g transform="translate(218 98)"><path transform="rotate(0)" d="M0 -73v7"/><path transform="rotate(5)" d="M0 -73v3"/><path transform="rotate(10)" d="M0 -73v3"/><path transform="rotate(15)" d="M0 -73v7"/><path transform="rotate(20)" d="M0 -73v3"/><path transform="rotate(25)" d="M0 -73v3"/><path transform="rotate(30)" d="M0 -73v7"/><path transform="rotate(35)" d="M0 -73v3"/><path transform="rotate(40)" d="M0 -73v3"/><path transform="rotate(45)" d="M0 -73v7"/><path transform="rotate(50)" d="M0 -73v3"/><path transform="rotate(55)" d="M0 -73v3"/><path transform="rotate(60)" d="M0 -73v7"/><path transform="rotate(65)" d="M0 -73v3"/><path transform="rotate(70)" d="M0 -73v3"/><path transform="rotate(75)" d="M0 -73v7"/><path transform="rotate(80)" d="M0 -73v3"/><path transform="rotate(85)" d="M0 -73v3"/><path transform="rotate(90)" d="M0 -73v7"/><path transform="rotate(95)" d="M0 -73v3"/><path transform="rotate(100)" d="M0 -73v3"/><path transform="rotate(105)" d="M0 -73v7"/><path transform="rotate(110)" d="M0 -73v3"/><path transform="rotate(115)" d="M0 -73v3"/><path transform="rotate(120)" d="M0 -73v7"/><path transform="rotate(125)" d="M0 -73v3"/><path transform="rotate(130)" d="M0 -73v3"/><path transform="rotate(135)" d="M0 -73v7"/><path transform="rotate(140)" d="M0 -73v3"/><path transform="rotate(145)" d="M0 -73v3"/><path transform="rotate(150)" d="M0 -73v7"/><path transform="rotate(155)" d="M0 -73v3"/><path transform="rotate(160)" d="M0 -73v3"/><path transform="rotate(165)" d="M0 -73v7"/><path transform="rotate(170)" d="M0 -73v3"/><path transform="rotate(175)" d="M0 -73v3"/><path transform="rotate(180)" d="M0 -73v7"/><path transform="rotate(185)" d="M0 -73v3"/><path transform="rotate(190)" d="M0 -73v3"/><path transform="rotate(195)" d="M0 -73v7"/><path transform="rotate(200)" d="M0 -73v3"/><path transform="rotate(205)" d="M0 -73v3"/><path transform="rotate(210)" d="M0 -73v7"/><path transform="rotate(215)" d="M0 -73v3"/><path transform="rotate(220)" d="M0 -73v3"/><path transform="rotate(225)" d="M0 -73v7"/><path transform="rotate(230)" d="M0 -73v3"/><path transform="rotate(235)" d="M0 -73v3"/><path transform="rotate(240)" d="M0 -73v7"/><path transform="rotate(245)" d="M0 -73v3"/><path transform="rotate(250)" d="M0 -73v3"/><path transform="rotate(255)" d="M0 -73v7"/><path transform="rotate(260)" d="M0 -73v3"/><path transform="rotate(265)" d="M0 -73v3"/><path transform="rotate(270)" d="M0 -73v7"/><path transform="rotate(275)" d="M0 -73v3"/><path transform="rotate(280)" d="M0 -73v3"/><path transform="rotate(285)" d="M0 -73v7"/><path transform="rotate(290)" d="M0 -73v3"/><path transform="rotate(295)" d="M0 -73v3"/><path transform="rotate(300)" d="M0 -73v7"/><path transform="rotate(305)" d="M0 -73v3"/><path transform="rotate(310)" d="M0 -73v3"/><path transform="rotate(315)" d="M0 -73v7"/><path transform="rotate(320)" d="M0 -73v3"/><path transform="rotate(325)" d="M0 -73v3"/><path transform="rotate(330)" d="M0 -73v7"/><path transform="rotate(335)" d="M0 -73v3"/><path transform="rotate(340)" d="M0 -73v3"/><path transform="rotate(345)" d="M0 -73v7"/><path transform="rotate(350)" d="M0 -73v3"/><path transform="rotate(355)" d="M0 -73v3"/><path d="M-205 0H150M0 -98V98" opacity=".5" stroke-dasharray="2 5"/><circle r="59" fill="url(#r)" stroke="#bcf56a"/><circle cx="24" cy="-7" r="54" fill="#0a0e0c"/><ellipse rx="146" ry="28" transform="rotate(-21)" stroke="#b9f94c"/><ellipse rx="120" ry="41" transform="rotate(25)"/><path d="M35 -43Q36 -13 68 -12Q36 -11 35 22Q34 -11 2 -12Q34 -13 35 -43" fill="#b9f94c" stroke="none"/><circle cx="-117" cy="57" r="5" fill="#b9f94c"/><path stroke="#b9f94c" d="M-130 -50h16m-8 -8v16M92 33h12m-6 -6v12"/></g></svg></div>
+ <div class="sh-nav">${Object.entries(shelves).map(([id,label])=>`<button data-shelf="${id}" ${activeApp===id?'aria-current="page"':''}>${label}</button>`).join('')}</div>`;
+}
+function shRow(id,attr,title,date,on){
+ return `<button type="button" class="sh-row ${on?'on':''}" ${attr}="${safe(id)}" ${on?'aria-current="true"':''}><small>${safe(date)}</small>${safe(title)}</button>`;
+}
+function shLayout(list,detail,items){
+ return `<div class="sh-layout"><div id="${list}" class="sh-index"></div><select aria-label="목록에서 선택" class="sh-select" id="shSelect"></select><div class="sh-body" id="${detail}"></div></div>`;
+}
+function selectRows(items,selected,attr){
+ const s=$('#shSelect');if(!s)return;
+ s.disabled=!items.length;s.innerHTML=items.map((r,i)=>`<option value="${i}" ${keyOf(r)===String(selected)?'selected':''}>${pad2(i+1)}　${safe(r.title||r.name)}</option>`).join('');
+ s.onchange=()=>$$('#windowBody .sh-index ['+attr+']')[Number(s.value)]?.click();
+}
+function shMeta(k,i,total,tag){
+ return `<div class="sh-meta"><b>${shelves[k]}　/　${pad2(i+1)} — ${pad2(total)}</b><span>${safe(tag||'')}</span></div>`;
+}
+function shText(raw,chat=false){
+ if(!chat)return `<div class="sh-text">${safe(raw)}</div>`;
+ return `<div class="sh-transcript">${String(raw).split('\n').map(line=>{
+  const m=line.match(/^(백건|백윤|린쉬한) \| (.*)$/);
+  if(!m)return /^\d\d:\d\d\s*\//.test(line)?`<h4>${safe(line)}</h4>`:`<div>${safe(line)||'<br>'}</div>`;
+  return `<div class="sh-say" style="--ink:${m[1]==='백건'?'#9ec6ff':m[1]==='백윤'?'#f7d58a':'#bed7b1'}"><b>${m[1]}</b><div>${safe(m[2]).replace(/\*([^*]+)\*/g,'<em>$1</em>')}</div></div>`;
+ }).join('')}</div>`;
+}
+function shRelated(entry){
+ const links=entry?.links||[];
+ const refs=links.map(id=>[...oocRecords,...chatLogList,...content.diary].find(o=>o.id===id)).filter(Boolean);
+ return refs.length?`<div class="sh-rel">관련 기록${refs.map(r=>`<button data-related="${safe(r.id)}"><small>${shelves[r.shelf]||''}</small>${safe(r.title)}　↗</button>`).join('')}</div>`:'';
+}
+function shNext(rows,item,attr){
+ if(rows.length<2)return '';
+ const i=(rows.indexOf(item)+1)%rows.length,r=rows[i];
+ return `<button class="sh-next" ${attr}="${safe(r.id)}">${i?'다음':'처음으로'}　/　${safe(r.title||r.name)}　→</button>`;
+}
+function shTools(){
+ return `<div class="sh-tools"><input type="search" id="shSearch" placeholder="${activeApp==='music'?'곡명·이름':'제목·내용'} 검색" aria-label="검색">
+ ${!canWrite()?'':activeApp==='music'?`<button type="button" class="app-submit" data-action="upload-audio">＋ 음원 등록</button>${systemStorage.getItem('system.review.1')?'':'<button class="app-secondary" id="reviewImport">검토본 일괄 등록</button><input id="reviewFile" type="file" accept=".html" hidden>'}`:'<button class="app-submit" data-journal="new">＋ 일기 작성</button>'}</div>`;
+}
+function shDiary(){
+ const nav=$('#journalList'),pane=$('#journalDetail');if(!nav||!pane)return;
+ const items=content.diary.slice().reverse().filter(r=>(canWrite()||!r.private)&&[r.title,r.text,r.date].join(' ').toLowerCase().includes(shelf.query));
+ const r=items.find(x=>keyOf(x)===shelf.diary)||items[0];
+ shelf.diary=r?keyOf(r):null;
+ nav.innerHTML=items.map(o=>shRow(o.id,'data-jid',o.title,o.date+(o.private?' · 비공개':''),r===o)).join('');
+ selectRows(items,shelf.diary,'data-jid');
+ pane.innerHTML=!r?empty(shelf.query?'검색 결과가 없어요.':'등록된 일기가 없어요.'):shMeta('diary',items.indexOf(r),items.length,r.private?'비공개':r.tag||'')+`<h3>${safe(r.title)}</h3><div class="sh-date">${safe(r.date)}</div>`+shText(r.text)+
+ (canWrite()?'<div class="sh-tools"><button class="app-secondary" data-journal="edit">수정</button><button class="app-secondary" data-journal="delete">삭제</button></div>':'')+shRelated(r)+shNext(items,r,'data-jid');
+}
+function journalForm(r){
+ shelf.diaryEdit=r?.id??null;
+ $('#journalEditor').innerHTML=`<form id="diaryForm" class="app-form">${inputHTML('diaryTitle','일기 제목',r?.title||'','오늘의 기록')}${textareaHTML('diaryText','내용',r?.text||'','오늘의 이야기')}<label class="check-line"><input id="diaryPrivate" type="checkbox" ${!r||r.private?'checked':''}> 비공개로 기록</label><div class="sh-tools"><button class="app-submit">저장</button><button type="button" class="app-secondary" data-journal="cancel">취소</button></div></form>`;
+ $('#diaryTitle').focus();
+}
+function writeDiary(){
+ const text=$('#diaryText').value.trim();if(!canWrite()||!text)return toast('일기 내용을 적어 줘.');
+ const old=content.diary.find(o=>o.id===shelf.diaryEdit),priv=$('#diaryPrivate').checked;
+ if(!priv&&(!old||old.private)&&!confirm('이 일기를 방문자에게 공개할까요?'))return;
+ const record={...old,id:old?.id??crypto.randomUUID(),title:$('#diaryTitle').value.trim()||'제목 없음',text,private:priv,date:old?.date||new Date().toLocaleString('ko-KR')};
+ if(old)content.diary[content.diary.indexOf(old)]=record;else content.diary.push(record);
+ shelf.diary=keyOf(record);saveContent();renderApp();
+}
+function shOOC(records){
+ const entry=records.find(o=>o.id===oocSelected)||records[0];oocSelected=entry?.id||null;
+ $('#oocItems').innerHTML=records.map(o=>shRow(o.id,'data-ooc-id',o.title,(oocCategories.find(c=>c.id===o.categoryId)?.name||'미분류')+' · '+(o.tag||o.kind.toUpperCase()),entry===o)).join('');
+ selectRows(records,oocSelected,'data-ooc-id');
+ const detail=$('#oocRead');
+ if(!entry){detail.innerHTML=empty('이 조건에 맞는 결과가 없어요.');return}
+ detail.innerHTML=shMeta('ooc',records.indexOf(entry),records.length,entry.kind.toUpperCase())+`<h3>${safe(entry.title)}</h3><div class="sh-date">${safe(entry.date)}</div>`+
+ (entry.kind==='text'?shText(entry.text):'')+`<button class="app-submit" data-open-result>${entry.kind==='text'?'전체 보기':'결과 열기'} ↗</button>`+
+ (canWrite()?'<button class="app-secondary" data-open-result>수정·삭제 관리</button>':'')+shRelated(entry)+shNext(records,entry,'data-ooc-id');
+}
+function shChat(rows,r){
+ selectRows(rows,chatLogSelected,'data-chat-id');
+ $('#chatLogFolders').innerHTML=rows.map(o=>shRow(o.id,'data-chat-id',o.title,o.savedAt,r===o)).join('');
+ const pane=$('#chatLogDetail');
+ if(!r){pane.innerHTML=empty('표시할 채팅 기록이 없어요.');return}
+ pane.innerHTML=shMeta('chatlogs',rows.indexOf(r),rows.length,r.tag||'')+`<h3>${safe(r.title)}</h3><div class="sh-date">${safe(r.savedAt)}</div><div id="chatLogBody">${shText(r.text,true)}</div><div class="sh-tools"><button class="app-submit" data-chat-log="copy">원문 복사</button><button class="app-secondary" data-chat-log="download">TXT 저장</button>${canWrite()?'<button class="app-secondary" data-chat-log="edit">수정</button><button class="app-secondary" data-chat-log="delete">삭제</button>':''}</div>`+shRelated(r)+shNext(rows,r,'data-chat-id');
+}
+// Cover images are sanitized and saved independently. Replacing a cover keeps the audio reference unchanged.
+async function showSleeve(song){
+ const el=$('#shCover'),rev=++shelf.revision;
+ if(shelf.coverURL){URL.revokeObjectURL(shelf.coverURL);shelf.coverURL=''}
+ if(!song?.cover||!el)return;
+ try{
+  const blob=await cloud.unpack(song.cover);
+  if(rev!==shelf.revision||!el.isConnected)return;
+  const img=new Image();img.alt=song.name+' 커버';img.src=shelf.coverURL=URL.createObjectURL(blob);
+  el.textContent='';el.append(img);
+ }catch{if(el.isConnected)el.textContent='커버 로드 실패'}
+}
+function shMusic(){
+ const list=$('#songList'),pane=$('#trackList');if(!list||!pane)return;
+ const rows=tracks.filter(t=>[t.name,t.artist].join(' ').toLowerCase().includes(shelf.query));
+ const song=rows.find(t=>keyOf(t)===shelf.music)||rows.find(t=>t===tracks[trackIndex])||rows[0];
+ shelf.music=song?keyOf(song):null;
+ list.innerHTML=rows.map(t=>shRow(t.id,'data-song',t.name,[tracks[trackIndex]===t&&!player.paused?'▶':pad2(tracks.indexOf(t)+1),t.artist,t.duration].filter(Boolean).join('　/　'),song===t)).join('');
+ selectRows(rows,shelf.music,'data-song');
+ if(!song){pane.innerHTML=empty(shelf.query?'검색 결과가 없어요.':'등록된 음원이 없어요.');showSleeve(null);return}
+ const current=tracks[trackIndex]===song;
+ pane.innerHTML=shMeta('music',rows.indexOf(song),rows.length,song.duration||'')+`<div class="sh-song"><div id="shCover">♫</div><div><small>${safe(song.artist||'SYSTEM MUSIC')}</small><h3>${safe(song.name)}</h3>
+ ${song.wave&&/^[M0-9 v.]+$/.test(song.wave)?`<svg viewBox="0 0 376 64" aria-hidden="true"><path stroke="currentColor" stroke-width="2.2" d="${song.wave}"/></svg>`:''}
+ <button id="shPlay" class="app-submit" data-play-id="${song.id}">${current&&!player.paused?'Ⅱ 일시정지':'▶ 재생'}</button></div></div>
+ <div id="shManage">${canWrite()?`<div class="sh-tools"><button class="app-secondary" data-songedit>곡 정보 수정</button><button class="app-secondary" data-coveredit>커버 ${song.cover?'변경':'등록'}</button><button class="app-secondary" data-song-delete="${song.id}">곡 삭제</button></div>`:''}</div>`+shNext(rows,song,'data-song');
+ showSleeve(song);
+}
+function shEditor(song,cover){
+ const box=$('#shManage');
+ box.innerHTML=`<form class="app-form" id="songForm" data-key="${song.id}">${cover?'<label>새 커버 이미지<input id="coverPick" type="file" accept="image/jpeg,image/webp,image/png" required></label><img hidden id="coverPreview" alt="새 커버 미리보기">':inputHTML('shName','곡명',song.name)+inputHTML('shArtist','이름',song.artist||'')}<div class="sh-tools"><button class="app-submit">저장</button><button type="button" class="app-secondary" data-songcancel>취소</button></div><div id="shWarn" role="status"></div></form>`;
+ const form=$('#songForm'),pick=$('#coverPick');
+ let clean=null;
+ if(cover)pick.onchange=async()=>{
+  const file=pick.files[0];clean=null;$('#coverPreview').hidden=true;if(!file)return;
+  const warn=$('#shWarn');warn.textContent='사진 처리 중…';
+  try{const blob=await sanitizeSiteImage(file,1200,.92),url=await blobToDataUrl(blob);
+   if(!form.isConnected||file!==pick.files[0])return;
+   clean=blob;$('#coverPreview').src=url;$('#coverPreview').hidden=false;warn.textContent='';
+  }catch(e){warn.textContent=e.message||'이미지를 읽지 못했어요.'}
+ };
+ form.onsubmit=async e=>{
+  e.preventDefault();e.stopPropagation();
+  const warn=$('#shWarn'),submit=$('button',form);
+  if(!canWrite()||!tracks.includes(song)||submit.disabled)return;
+  if(cover&&!clean){warn.textContent='새 사진을 선택하고 미리보기를 확인해 주세요.';return}
+  const patch=cover?{cover:clean}:{name:$('#shName').value.trim(),artist:$('#shArtist').value.trim()};
+  if(!cover&&!patch.name){warn.textContent='곡명을 적어 주세요.';return}
+  submit.disabled=true;
+  try{await dbTx('readwrite',s=>s.put({...song,...patch}));Object.assign(song,patch);
+   if(tracks[trackIndex]===song)$('#musicNowTitle').textContent=song.name;
+   if(activeApp==='music')shMusic();await cloud.flush();
+  }catch{warn.textContent='저장에 실패했어요. 다시 시도해 주세요.';submit.disabled=false}
+ };
+ box.scrollIntoView({block:'nearest'});
+}
+// Import only the approved preview. Nothing from this file is evaluated, and no changes are made before validation.
+function decodeReview(data,type){
+ const raw=atob(data),out=new Uint8Array(raw.length);
+ for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);
+ // The eight reviewed files have one ID3v2.4 block (including embedded original artwork).
+ if(type==='audio/mpeg'){
+  if(data.length<16||raw.slice(0,3)!=='ID3'||out[3]!==4||out[5]!==0)throw Error('검토본 음원 형식을 확인해 주세요.');
+  const start=10+((out[6]<<21)|(out[7]<<14)|(out[8]<<7)|out[9]);
+  if(out[start]!==255||out[start+1]!==251)throw Error('음원을 읽을 수 없어요.');
+  return new Blob([out.subarray(start)],{type});
+ }
+ return new Blob([out],{type});
+}
+async function prepareReview(file){
+ if(file.size!==60979821)throw Error('음원 8곡을 포함한 SYSTEM_GeonYun_Preview.html을 선택해 주세요.');
+ const buf=await file.arrayBuffer();
+ const hex=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),x=>x.toString(16).padStart(2,'0')).join('');
+ if(hex!=='1fbc3487ea46e4e48af415ff92489ee73ba6a4de875252ae7910e833436ae854')throw Error('검토한 파일과 달라요. 원본 파일을 선택해 주세요.');
+ const doc=new DOMParser().parseFromString(new TextDecoder().decode(buf),'text/html');
+ const music=[],ooc=[],logs=[],journal=[],time=Date.now();
+ for(const node of $$('article',doc)){
+  const title=$('h2',node).textContent;
+  const [date,tag]=$('.sub',node).textContent.split('·').map(s=>s.trim());
+  const links=$$('footer a',node).map(a=>'gy-'+a.getAttribute('href').slice(1));
+  const common={id:'gy-'+node.id,title,tag,links,date};
+  const children=Array.from($('.copy',node).children);
+  const text=children.map(b=>{
+   if(!b.matches('.say'))return b.textContent;
+   const body=Array.from($('p',b).childNodes).map(k=>k.nodeName==='EM'?'*'+k.textContent+'*':k.textContent).join('');
+   return $('b',b).textContent+' | '+body;
+  }).join(node.dataset.kind==='CHAT'?'\n':'\n\n');
+  switch(node.dataset.kind){
+   case 'MUSIC':{
+    const img=$('img',node).getAttribute('src').split(',')[1];
+    const cover=await sanitizeSiteImage(decodeReview(img,'image/jpeg'),1200,.93);
+    music.push({seed:common.id,name:title,artist:date,duration:$('.meta span:last-child',node).textContent,created:time,cover,
+     wave:$('svg path',node).getAttribute('d'),blob:decodeReview($('#mp'+music.length,doc).textContent,'audio/mpeg')});break;
+   }
+   case 'CHAT':logs.push({...common,shelf:'chatlogs',savedAt:date,text,updatedAt:time-logs.length,createdAt:time-logs.length});break;
+   case 'DIARY':journal.unshift({...common,shelf:'diary',private:false,text});break;
+   case 'OOC':ooc.push({...common,shelf:'ooc',createdAt:time-ooc.length,categoryId:'gy-story',...(node.id==='advent'?
+    {kind:'html',verifiedAdvent:true,html:aegis7Decode($('#winterData',doc).textContent),date:'12.01 — 12.24',tag:'어드벤트 캘린더'}:{kind:'text',text})});break;
+  }
+ }
+ if(music.length!==8||logs.length!==23||journal.length!==14||ooc.length!==10)throw Error('검토본에 빠진 항목이 있어요.');
+ return {music,logs,journal,ooc};
+}
+let importing=false;
+async function importReview(file){
+ if(!canWrite()||!file||importing||systemStorage.getItem('system.review.1'))return;
+ importing=true;
+ const b=$('#reviewImport');b.disabled=true;b.textContent='파일 확인 중…';
+ try{
+  const prepared=await prepareReview(file);
+  if(!canWrite()||!confirm('OOC 10건, 채팅 로그 23건, 다이어리 14건과 음원 8곡을 기존 자료에 추가해 공개할까요? 방문자가 파일을 저장할 수 있어요.'))return;
+  b.textContent='등록 중…';
+  const merged=cloud.addReview(prepared,content);
+  content.diary=merged;
+  await cloud.flush();
+  await reloadTracks();await chatLogReload();await oocRefresh();
+  if(activeApp==='music')renderApp();
+  if(cloud.synced)toast('검토본 등록을 완료했어요.');
+ }catch(e){alert(e.message||'검토본을 읽지 못했어요.')}
+ finally{importing=false;if(b.isConnected){b.disabled=false;b.textContent='검토본 일괄 등록'}}
+}
+function shPaint(){
+ if(activeApp==='diary')shDiary();
+ if(activeApp==='music')shMusic();
+}
+$('#windowBody').addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t||!Object.hasOwnProperty.call(shelves,activeApp))return;
+ const d=t.dataset;
+ if(d.shelf){openApp(d.shelf);return}
+ if(d.related){
+  const r=[...oocRecords,...chatLogList,...content.diary].find(o=>o.id===d.related);
+  if(r){if(r.shelf==='chatlogs')chatLogSelected=r.id;else if(r.shelf==='ooc')oocSelected=r.id;else shelf.diary=r.id;openApp(r.shelf)}return;
+ }
+ if(d.jid||d.song){if(d.jid)shelf.diary=d.jid;else shelf.music=d.song;shPaint();$('.sh-body')?.scrollIntoView({block:'nearest'});return}
+ if('openResult' in d){const item=$$('#oocItems [data-ooc-id]').find(o=>o.dataset.oocId===oocSelected);if(item)oocOpenResult(item);return}
+ if('playId' in d){const i=tracks.findIndex(o=>keyOf(o)===d.playId);if(i>=0)i===trackIndex&&currentSongUrl?togglePlay():playTrack(i);return}
+ if(!canWrite())return;
+ if(t.id==='reviewImport')$('#reviewFile').click();
+ if('songcancel' in d)shMusic();
+ if('songedit' in d||'coveredit' in d){const song=tracks.find(o=>keyOf(o)===shelf.music);if(song)shEditor(song,'coveredit' in d)}
+ if(d.journal){
+  const item=content.diary.find(r=>keyOf(r)===shelf.diary);
+  if(d.journal==='new')journalForm(null);
+  if(d.journal==='edit'&&item)journalForm(item);
+  if(d.journal==='cancel')$('#journalEditor').innerHTML='';
+  if(d.journal==='delete'&&item&&confirm('선택한 일기를 삭제할까요?')){
+   content.diary=content.diary.filter(r=>r!==item);saveContent();renderApp();
+  }
+ }
+});
+$('#windowBody').addEventListener('input',e=>{if(e.target.id==='shSearch'){shelf.query=e.target.value.trim().toLowerCase();shPaint()}});
+$('#windowBody').addEventListener('change',e=>{if(e.target.id==='reviewFile'){const file=e.target.files[0];e.target.value='';importReview(file)}});
+$('#appDialog').addEventListener('close',()=>showSleeve(null));
+function shPlayer(){
+ const box=$('#shelfPlayer');if(!box)return;
+ const song=tracks[trackIndex];box.hidden=!song||!currentSongUrl;
+ if(box.hidden)return;
+ if(!box.querySelector('b')){
+  box.innerHTML='<b></b><button aria-label="이전 곡">⏮</button><button aria-label="재생 또는 일시정지"></button><button aria-label="다음 곡">⏭</button><input type="range" min="0" max="100" step=".1" value="0" aria-label="재생 위치">';
+  $$('button',box).forEach((b,i)=>b.onclick=()=>$('#'+['prevSong','playSong','nextSong'][i]).click());
+  $('input',box).oninput=e=>{if(Number.isFinite(player.duration))player.currentTime=player.duration*Number(e.target.value)/100};
+ }
+ $('b',box).textContent=song.name;
+ $$('button',box)[1].textContent=player.paused?'▶':'Ⅱ';
+ const b=$('#shPlay');if(b)b.textContent=b.dataset.playId===keyOf(song)&&!player.paused?'Ⅱ 일시정지':'▶ 재생';
+}
+function shReloadLinks(){
+ const tab=activeApp;
+ if(!['chatlogs','diary','ooc'].includes(tab))return;
+ Promise.all([tab==='ooc'?Promise.resolve():oocDBGet('results').then(r=>{if(activeApp===tab)oocRecords=r}),tab==='chatlogs'?Promise.resolve():chatLogTransaction('readonly',s=>s.getAll()).then(r=>{if(activeApp===tab)chatLogList=r})]).then(()=>{
+  if(activeApp!==tab)return;
+  if(tab==='diary')shDiary();
+  if(tab==='chatlogs')chatLogRender();
+  if(tab==='ooc'&&oocLoaded)oocPaint();
+ }).catch(()=>toast('관련 기록을 읽지 못했어요.'));
+}
+
 function openApp(name){if(activeApp==='phone'&&name!=='phone'&&compatRecording?.state==='recording')compatRecording.stop();if(editing)setEditing(false);if(name==='settings'){setEditing(true);return}activeApp=name;$('#windowTitle').textContent=titleMap[name]||'SYSTEM / APPLICATION';const d=$('#appDialog');
  if(name==='chatlogs'){chatLogSearch='';chatLogEdit=null}
  if(name==='ooc'){oocQuery='';oocActiveType='all';oocEditingId=null;oocActiveCategory='all';oocLoaded=false}
@@ -3651,8 +4017,11 @@ function characterProfileHTML(){
 }
 
 function renderApp(){if(activeApp!=='relationships')pairReleaseDisplayURLs();if(activeApp!=='gallery'){galleryReleaseThumbURLs();if($('#galleryViewer')?.open)galleryViewerClose();}const host=$('#windowBody');let html='';const heading=(name,desc)=>`<p class="app-lead">SYSTEM.APP / ${safe(desc)}</p><h2>${name}</h2>`;
+const libraryView=!!shelves[activeApp];
+$('#appDialog').classList.toggle('sh-open',libraryView);
+shelf.query='';if(activeApp!=='music')showSleeve(null);
 switch(activeApp){
-case 'idcard':html=heading('OC <em>ID CARD.</em>','PERSONAL IDENTIFICATION')+`<div class="id-card-app"><div class="id-card-view">${idCardImage?`<img src="${idCardImage}" alt="등록한 OC 사원증 또는 학생증 전체 보기">`:'<div class="empty">아직 등록된 사원증·학생증이 없어.</div>'}</div>${phoneSession.author?`<p class="app-lead">내 OC의 사원증이나 학생증 이미지를 등록해봐. 이미지는 잘리지 않고 전체가 보여.</p><div class="btn-row"><button class="app-submit" type="button" data-action="upload-idcard">＋ 사원증/학생증 등록·교체</button><button class="app-secondary" type="button" data-action="delete-idcard">이미지 삭제</button></div><p class="app-lead">등록한 이미지는 메타데이터 제거 후 서버에 저장돼. 프로필·갤러리 대표 이미지와는 별개야.</p>`:''}</div>`;break;
+case 'idcard' :html=heading('OC <em>ID CARD.</em>','PERSONAL IDENTIFICATION')+`<div class="id-card-app"><div class="id-card-view">${idCardImage?`<img src="${idCardImage}" alt="등록한 OC 사원증 또는 학생증 전체 보기">`:'<div class="empty">아직 등록된 사원증·학생증이 없어.</div>'}</div>${phoneSession.author?`<p class="app-lead">내 OC의 사원증이나 학생증 이미지를 등록해봐. 이미지는 잘리지 않고 전체가 보여.</p><div class="btn-row"><button class="app-submit" type="button" data-action="upload-idcard">＋ 사원증/학생증 등록·교체</button><button class="app-secondary" type="button" data-action="delete-idcard">이미지 삭제</button></div><p class="app-lead">등록한 이미지는 메타데이터 제거 후 서버에 저장돼. 프로필·갤러리 대표 이미지와는 별개야.</p>`:''}</div>`;break;
 case 'characters':html=characterProfileHTML();break;
 case 'relationships':html=heading('PAIR <em>ARCHIVE.</em>','002 / PROMPTS + IMAGES')+duo.view();queueMicrotask(()=>{if(activeApp==='relationships')duo.hydrate()});break;
 case 'gallery':html=`<section class="gallery-v20" aria-label="전체 이미지 갤러리">
@@ -3664,29 +4033,29 @@ case 'gallery':html=`<section class="gallery-v20" aria-label="전체 이미지 �
  <p class="gallery-help">사진을 누르면 크게 볼 수 있고 좌우로 넘길 수 있어. 캐릭터 프로필 사진·사원증과는 별도의 갤러리야. 등록된 사진은 방문자에게 공개돼.</p>
  </section>`;queueMicrotask(()=>{if(activeApp==='gallery')galleryReload()});break;
 case 'phone':html=phoneHTML();break;
-case 'diary':html=heading('PERSONAL <em>DIARY.</em>','005 / CHRONICLE ENTRIES')+`${phoneSession.author?`<form class="app-form" id="diaryForm">${inputHTML('diaryTitle','일기 제목','','오늘의 기록')}${textareaHTML('diaryText','내용','','무슨 일이 있었나요?')}<label class="check-line"><input type="checkbox" id="diaryPrivate" checked> 비공개로 기록</label><button class="app-submit" type="submit">일기 저장 ＋</button></form>`:''}`+(content.diary.length?`<div class="data-list">${content.diary.slice().reverse().map(o=>`<div class="data-item"><div class="rowline"><strong>${safe(o.title)}</strong>${phoneSession.author?`<button class="del-btn" data-delete="diary" data-id="${o.id}">삭제</button>`:''}</div><div class="meta">${safe(o.date)} / ${o.private?'PRIVATE':'PUBLIC'}</div><div>${safe(o.text)}</div></div>`).join('')}</div>`:empty(phoneSession.author?'등록된 일기가 없어. 직접 작성할 수 있어.':'등록된 일기가 없어요.'));break;
-case 'music':html=heading('NOW <em>PLAYING.</em>','006 / USER UPLOADED AUDIO')+`<p class="app-lead">${phoneSession.author?'등록한 음원은 방문자도 들을 수 있어. ':''}음악은 다른 앱 창으로 이동해도 계속 재생돼.</p><div class="btn-row">${phoneSession.author?`<button class="app-submit" data-action="upload-audio">＋ MP3 / WAV / M4A 등록</button>`:''}<button class="app-secondary" data-action="toggle-music">▶ 재생 / 일시정지</button></div><div id="trackList" style="margin-top:20px">${empty('저장된 곡을 불러오는 중...')}</div>`;setTimeout(renderTrackList,0);break;
+case 'diary':html=shTools()+'<div id="journalEditor"></div>'+shLayout('journalList','journalDetail');break;
+case 'music':html=shTools()+shLayout('songList','trackList');break;
 case 'ooc':html=`<section class="ooc-v21" aria-label="OOC 카테고리별 결과 아카이브">
- <div class="ooc-header"><div class="ooc-kicker">SYSTEM.APP / 007 / CATEGORIZED OOC LIBRARY</div><h2>OOC <em>RESULTS.</em></h2><p class="ooc-intro">OOC 원문과 출력 결과물을 카테고리별로 모아 볼 수 있어.</p></div>
+
  <div class="ooc-toolbar"><input type="search" id="oocSearch" placeholder="결과물·내용 검색" aria-label="OOC 결과 검색">${phoneSession.author?`<button type="button" class="app-submit" data-ooc="new">＋ OOC 원문</button><button type="button" class="app-submit" data-ooc="html">＋ HTML 붙여넣기</button><button type="button" class="app-submit" data-ooc="upload">＋ HTML·결과 파일</button><button type="button" class="app-secondary" data-ooc="url">＋ 결과 링크</button><button type="button" class="app-secondary" data-ooc="new-category">＋ 카테고리</button>`:''}</div>
  ${phoneSession.author?`<div class="ooc-compose" id="oocComposer"><form class="app-form" id="oocLibraryForm"><label>제목<input id="oocNewTitle" maxlength="120" placeholder="예: 01 / 드림캐 맛집 탐방" required></label><label>카테고리<select id="oocNewCategory"></select></label><label id="oocTextGroup"><span id="oocTextLabel">OOC 원문 / 결과 텍스트</span><textarea id="oocNewText" placeholder="OOC 원문이나 챗봇의 출력 결과를 붙여넣어 줘."></textarea></label><label id="oocURLGroup" hidden>결과 페이지 주소<input id="oocNewURL" type="url" placeholder="https://example.com/my-result.html"></label><div class="ooc-actions"><button class="app-submit" type="submit">결과 저장</button><button class="app-secondary" type="button" data-ooc="cancel">취소</button></div></form></div>`:''}
- <div id="oocFeedback" role="status"></div><div class="ooc-shell">
- <section class="ooc-col"><div class="ooc-colhead"><span>01 / CATEGORIES</span>${phoneSession.author?`<button type="button" class="app-secondary" data-ooc="manage-category" style="padding:5px 7px">편집</button>`:''}</div><div class="ooc-categories" id="oocCategories">불러오는 중…</div></section>
- <section class="ooc-col"><div class="ooc-colhead"><span>02 / RESULTS</span><span id="oocCount">00</span></div><div class="ooc-typefilters" id="oocFilters"></div><div class="ooc-items" id="oocItems">불러오는 중…</div></section>
- </div><p class="ooc-hint">HTML은 기본적으로 제한된 미리보기로 열려. 신뢰하는 파일에 한해서만 스크립트를 허용할 수 있어. 업로드한 이미지의 메타데이터는 재인코딩 과정에서 제거돼. 저장된 기록은 방문자에게 공개돼.</p>
+ <div id="oocFeedback" role="status"></div><div id="oocCategories"></div>
+ <div class="ooc-colhead"><span id="oocCount"></span><div id="oocFilters" class="ooc-typefilters"></div>${phoneSession.author?'<button class="app-secondary" data-ooc="manage-category">분류 편집</button>':''}</div>
+ ${shLayout('oocItems','oocRead')}<p class="ooc-hint">HTML은 기본적으로 제한된 미리보기로 열려. 신뢰하는 파일에 한해서만 스크립트를 허용할 수 있어. 업로드한 이미지의 메타데이터는 재인코딩 과정에서 제거돼. 저장된 기록은 방문자에게 공개돼.</p>
  ${phoneSession.author?`<input id="oocFileInput" type="file" accept=".html,.htm,.txt,.md,.json,.png,.jpg,.jpeg,.webp,.gif,text/html,text/plain,image/*" multiple hidden>`:''}
  </section>`;queueMicrotask(()=>{if(activeApp==='ooc')oocInitialize()});break;
 
-case 'chatlogs':html=`<div class="logbook-titleline"><div><p class="app-lead">SYSTEM.APP / ORIGINAL CONVERSATION RECORDS</p><h2>CHAT <em>LOGS.</em></h2><div class="logbook-description">기존 캐릭터 채팅의 원문을 수정 없이 보관하는 기록함. OOC 로그와 별도로 저장돼.</div></div><span class="logbook-meta">ARCHIVE / 008</span></div>
+case 'chatlogs':html=`<span id="chatLogCount" hidden></span>
  <div class="logbook-toolbar"><input id="chatLogSearch" type="search" placeholder="폴더·내용 검색" aria-label="기존 채팅 로그 검색">${phoneSession.author?`<button class="app-submit" type="button" data-chat-log="new">＋ 채팅 로그 등록</button><button class="app-secondary" type="button" data-chat-log="upload">파일 불러오기</button>`:''}</div>
  ${phoneSession.author?`<div class="logbook-compose" id="chatLogComposer" hidden><form class="app-form" id="chatLogForm"><label>폴더 제목<input id="chatLogTitle" maxlength="120" placeholder="예: 01 / 처음 만난 날" required></label><label>채팅 로그 원문<textarea id="chatLogText" placeholder="기존 채팅 내용을 그대로 붙여넣어 줘." required></textarea></label><div class="logbook-actions"><button class="app-submit" type="submit">기록 저장</button><button class="app-secondary" type="button" data-chat-log="cancel">취소</button></div></form></div>`:''}
- <div class="logbook-shell"><div class="logbook-sidebar"><div class="logbook-sidebar-head"><span>FOLDERS / CHAT HISTORY</span><span id="chatLogCount">00</span></div><div class="logbook-folders" id="chatLogFolders">불러오는 중...</div></div><div class="logbook-detail" id="chatLogDetail"><div class="empty">왼쪽 폴더를 선택하거나 새 채팅 로그를 등록해 봐.</div></div></div>
+ ${shLayout('chatLogFolders','chatLogDetail')}
  <p class="logbook-note">TXT · MD · LOG · JSON · HTML 파일 불러오기 가능. 저장한 대화는 방문자에게 공개돼.</p>
  ${phoneSession.author?`<input type="file" id="chatLogFiles" accept=".txt,.md,.log,.json,.html,text/plain,application/json,text/html" multiple hidden>`:''}`;
  queueMicrotask(()=>{if(activeApp==='chatlogs')initChatLogView()});break;
 case 'social':html=heading('SOCIAL <em>FEED.</em>','INSTAGRAM-LIKE FEED / SIMPLE DEMO')+`<form class="app-form" id="socialForm">${textareaHTML('socialText','새 게시물','','글을 입력하세요')}<button class="app-submit" type="submit">게시물 추가 ＋</button></form>`+(content.social.length?`<div class="data-list">${content.social.slice().reverse().map(o=>`<div class="data-item"><div class="rowline"><strong>POST / ${safe(content.name)}</strong><button class="del-btn" data-delete="social" data-id="${o.id}">삭제</button></div><div class="meta">${safe(o.date)}</div><div>${safe(o.text)}</div></div>`).join('')}</div>`:empty('아직 게시물이 없어.'));break;
 default:html=empty('준비 중인 앱이야.');}
-host.innerHTML=html;
+host.innerHTML=libraryView?shHeadWrapper()+html:html;
+if(libraryView){shPaint();shPlayer();shReloadLinks()}
 syncReadOnly(host);phoneSession.header();
 if(activeApp==='phone')nMounted();
 }
@@ -3714,7 +4083,7 @@ $('#windowBody').addEventListener('click',e=>{
 $('#windowBody').addEventListener('submit',e=>{e.preventDefault();const form=e.target,id=form.id,now=new Date().toLocaleString('ko-KR');if(!phoneSession.author||id==='chatLogForm'||id==='oocLibraryForm')return;const uid=()=>Date.now()+Math.random().toString(16).slice(2);
 
 if(id==='characterProfileForm')return profileStudio.save(form);
-if(id==='diaryForm'){const title=$('#diaryTitle').value.trim(),text=$('#diaryText').value.trim();if(!text)return toast('일기 내용을 적어 줘.');content.diary.push({id:uid(),title:title||'제목 없음',text,private:$('#diaryPrivate').checked,date:now})}
+if(id==='diaryForm')return writeDiary();
 if(id==='oocForm'){const title=$('#oocTitle').value.trim(),text=$('#oocText').value.trim();if(!text)return toast('로그 내용을 붙여넣어 줘.');content.ooc.push({id:uid(),title:title||'로그',text,date:now})}
 if(id==='socialForm'){const text=$('#socialText').value.trim();if(!text)return toast('게시물 내용을 적어 줘.');content.social.push({id:uid(),text,date:now})}
 if(id==='messageForm'){const text=$('#messageText').value.trim();if(!text)return toast('메시지를 입력해 줘.');content.messages.push({id:uid(),mine:$('#messageSide').value==='persona',text,date:now})}
@@ -3765,7 +4134,7 @@ async function oocSeed(){let cats=await oocDBGet('categories');if(!cats.length){
 async function oocInitialize(){if(oocBusy)return;oocBusy=true;
  try{await oocSeed();oocCategories=await oocDBGet('categories');oocRecords=await oocDBGet('results');oocRecords.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
  if(!oocRecords.some(x=>x.id===oocSelected))oocSelected=null;
- if(!oocLoaded&&!oocSelected&&oocRecords.some(x=>x.id===AEGIS7_OOC_ID)){oocSelected=AEGIS7_OOC_ID;oocActiveCategory=AEGIS7_OOC_CATEGORY;}
+ if(!oocLoaded&&!oocSelected&&oocRecords.length===1&&oocRecords.some(x=>x.id===AEGIS7_OOC_ID)){oocSelected=AEGIS7_OOC_ID;oocActiveCategory=AEGIS7_OOC_CATEGORY;}
  if(!oocLoaded&&!oocSelected&&oocRecords.length){oocSelected=oocRecords[0].id;oocActiveCategory='all'}
  oocLoaded=true;oocPaint();}
  catch(err){
@@ -3786,7 +4155,7 @@ function oocPaint(){if(activeApp!=='ooc')return;
  cats.innerHTML=cNames.map(c=>`<button type="button" class="ooc-category ${oocActiveCategory===c.id?'active':''}" data-ooc-cat="${safe(c.id)}"><span>▣ ${safe(c.name)}</span><small>${oocActiveCategory==='all'&&c.id==='all'?oocRecords.length:c.id==='all'?oocRecords.length:oocRecords.filter(r=>r.categoryId===c.id).length}</small></button>`).join('');
  filters.innerHTML=[['all','전체'],['text','원문'],['html','HTML'],['image','이미지'],['link','링크']].map(([k,n])=>`<button type="button" class="${oocActiveType===k?'active':''}" data-ooc-type="${k}">${n}</button>`).join('');
  const records=oocVisible();$('#oocCount').textContent=String(records.length).padStart(2,'0');
- list.innerHTML=records.length?records.map(r=>`<button type="button" class="ooc-item ${oocSelected===r.id?'active':''}" aria-haspopup="dialog" data-ooc-id="${safe(r.id)}"><b>${r.kind==='html'?'▣':r.kind==='image'?'▧':r.kind==='link'?'↗':'≡'} ${safe(r.title)}</b><small>${safe(oocCategories.find(c=>c.id===r.categoryId)?.name||'미분류')} / ${r.kind.toUpperCase()} · ${safe(r.date||'')}</small></button>`).join(''):'<div class="ooc-empty">이 카테고리에 결과물이 없어.</div>';
+ shOOC(records);
 
 }
 function oocTell(text){const el=$('#oocFeedback');if(el){el.textContent=text;if(/실패|주세요/.test(text))el.scrollIntoView({block:'nearest'})}else toast(text)}
@@ -3803,7 +4172,7 @@ function oocReveal(){
 function oocMarkup(text){
  const s=text.trim(),m=s.match(/^```(?:html)?[ \t]*\r?\n([\s\S]*?)\r?\n```$/i);return (m?m[1]:s).trim();
 }
-const bundledOOC=r=>r.id===AEGIS7_OOC_ID&&r.html===aegis7Source();
+const bundledOOC=r=>(r.id===AEGIS7_OOC_ID&&r.html===aegis7Source())||(r.id==='gy-advent'&&r.verifiedAdvent===true);
 function oocTrust(fn){archiveConfirm('신뢰하는 HTML인가요? 이 파일의 스크립트를 분리된 화면에서 실행해요.',fn,'실행')}
 function oocFrame(frame,r,interactive){
  frame.setAttribute('sandbox',interactive?'allow-scripts':'');
@@ -3953,7 +4322,7 @@ $('#windowBody').addEventListener('click',async e=>{
  if(activeApp!=='ooc')return;
  const cat=e.target.closest('[data-ooc-cat]');if(cat){oocActiveCategory=cat.dataset.oocCat;oocSelected=null;oocPaint();return}
  const filt=e.target.closest('[data-ooc-type]');if(filt){oocActiveType=filt.dataset.oocType;oocSelected=null;oocPaint();return}
- const item=e.target.closest('[data-ooc-id]');if(item){oocOpenResult(item);return}
+ const item=e.target.closest('[data-ooc-id]');if(item){oocSelected=item.dataset.oocId;oocPaint();const focusRow=$$('#oocItems [data-ooc-id]').find(it=>it.dataset.oocId===oocSelected);if(focusRow)oocOpenResult(focusRow);return}
  const b=e.target.closest('[data-ooc]');if(!b)return;const cmd=b.dataset.ooc;if(!phoneSession.author)return;
  if(cmd==='html'){oocCompose('html');return}
  if(cmd==='new'){oocCompose('text');return}
@@ -3992,7 +4361,7 @@ $('#windowBody').addEventListener('submit',async e=>{
  item.title=title.slice(0,120);item.categoryId=cat||'uncat';item.date=new Date().toLocaleString('ko-KR');
  if(oocMode==='text')item.text=text;
  if(oocMode==='html'){
-  item.html=oocMarkup(text);
+  if(item.html!==oocMarkup(text))delete item.verifiedAdvent;item.html=oocMarkup(text);
   if(!item.html)return oocTell('HTML을 붙여넣어 주세요.');
   if(new Blob([item.html]).size>12*1024*1024)return oocTell('HTML은 12MB까지 등록할 수 있어요.');
  }
@@ -4071,10 +4440,7 @@ function chatLogRender(){
  const q=chatLogSearch.toLocaleLowerCase();
  const shown=q?chatLogList.filter(it=>((it.title||'')+' '+(it.text||'')).toLocaleLowerCase().includes(q)):chatLogList;
  if(shown.length&&!shown.some(it=>it.id===chatLogSelected))chatLogSelected=shown[0].id;
- folders.innerHTML=shown.length?shown.map((it,i)=>`<button type="button" class="logbook-folder ${chatLogSelected===it.id?'active':''}" data-chat-id="${safe(it.id)}"><strong>▣ ${safe(it.title||'제목 없음')}</strong><small>${safe(it.savedAt||'')} / ${Number(it.text?.length||0).toLocaleString()} CHARS</small></button>`).join(''):`<div class="empty">${q?'검색 결과가 없어.':'아직 저장한 채팅 로그가 없어.'}</div>`;
- const entry=shown.find(x=>x.id===chatLogSelected);
- if(!entry){detail.innerHTML=empty(chatLogList.length?'폴더를 선택하면 원본 채팅 로그가 열려.':'아직 등록된 채팅 로그가 없어요.');return}
- detail.innerHTML=`<div class="logbook-meta">CHAT RECORD / ORIGINAL TEXT</div><h3 style="margin:0;color:#eef8e5;overflow-wrap:anywhere;font:700 19px/1.5 'Malgun Gothic',sans-serif">${safe(entry.title)}</h3><div class="logbook-meta">${safe(entry.savedAt||'')}</div><div class="logbook-body" id="chatLogBody">${safe(entry.text)}</div><div class="logbook-actions"><button type="button" class="app-submit" data-chat-log="copy">▣ 원문 복사</button>${phoneSession.author?`<button type="button" class="app-secondary" data-chat-log="edit">✎ 수정</button>`:''}<button type="button" class="app-secondary" data-chat-log="download">↓ TXT 저장</button>${phoneSession.author?`<button type="button" class="app-secondary" data-chat-log="delete">삭제</button>`:''}</div>`;
+ shChat(shown,shown.find(x=>x.id===chatLogSelected));
 }
 async function initChatLogView(){if(chatLogLoading)return;chatLogLoading=true;try{await chatLogReload()}finally{chatLogLoading=false}}
 function chatLogComposer(show=true,item=null){const host=$('#chatLogComposer');if(!host)return;host.hidden=!show;chatLogEdit=item?.id||null;
@@ -4100,7 +4466,7 @@ $('#windowBody').addEventListener('submit',async e=>{
  e.preventDefault();const title=$('#chatLogTitle').value.trim(),text=$('#chatLogText').value;
  if(!title||!text.trim()){toast('폴더 이름과 채팅 내용을 입력해 줘.');return}
  const old=chatLogList.find(x=>x.id===chatLogEdit),id=old?.id||('chat-'+Date.now()+'-'+Math.random().toString(36).slice(2));
- const item={id,title,text,updatedAt:Date.now(),savedAt:new Date().toLocaleString('ko-KR'),createdAt:old?.createdAt||Date.now()};
+ const item={...old,id,title,text,updatedAt:Date.now(),savedAt:new Date().toLocaleString('ko-KR'),createdAt:old?.createdAt||Date.now()};
  try{await chatLogTransaction('readwrite',s=>s.put(item));chatLogSelected=id;chatLogComposer(false);await chatLogReload();toast('채팅 로그를 저장했어.')}catch(err){toast('저장하지 못했어. 저장 공간이나 브라우저 설정을 확인해 줘.');console.warn(err)}
 });
 $('#windowBody').addEventListener('change',async e=>{
@@ -4129,16 +4495,17 @@ let musicDB=null,tracks=[],trackIndex=-1,currentSongUrl='';
 function openMusicDB(){return new Promise((resolve,reject)=>{if(!indexedDB)return reject(Error('IndexedDB unavailable'));const req=indexedDB.open('system-archive-local-music',1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('tracks'))db.createObjectStore('tracks',{keyPath:'id',autoIncrement:true})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 function dbTx(mode,fn){if(!musicDB)return Promise.reject(Error('No database'));return new Promise((resolve,reject)=>{const transaction=musicDB.transaction('tracks',mode),store=transaction.objectStore('tracks');const req=fn(store);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 async function reloadTracks(){if(!musicDB)return;try{tracks=await dbTx('readonly',s=>s.getAll());tracks.sort((a,b)=>a.id-b.id);if(activeApp==='music')renderTrackList()}catch(e){}}
-async function importTracks(files){if(!musicDB)return toast('브라우저의 오프라인 음악 저장소를 사용할 수 없어.');let added=0;for(const file of files){if(!file.type.startsWith('audio/')&&!/\.(mp3|m4a|wav|ogg|flac)$/i.test(file.name))continue;try{await dbTx('readwrite',s=>s.add({name:file.name.replace(/\.[^.]+$/,''),blob:file,created:Date.now()}));added++}catch(e){toast('음악 저장 공간이 부족하거나 파일 형식이 지원되지 않아.');break}}await reloadTracks();toast(`${added}곡을 브라우저에 등록했어.`)}
+async function importTracks(files){if(!canWrite())return;if(!musicDB)return toast('브라우저의 오프라인 음악 저장소를 사용할 수 없어.');let added=0;for(const file of files){if(!file.type.startsWith('audio/')&&!/\.(mp3|m4a|wav|ogg|flac)$/i.test(file.name))continue;try{await dbTx('readwrite',s=>s.add({name:file.name.replace(/\.[^.]+$/,''),blob:file,created:Date.now()}));added++}catch(e){toast('음악 저장 공간이 부족하거나 파일 형식이 지원되지 않아.');break}}await reloadTracks();toast(`${added}곡을 추가했어. 서버 저장 상태를 확인해 줘.`)}
 $('#audioFiles').addEventListener('change',async e=>{await importTracks([...e.target.files]);e.target.value=''});
 const player=$('#musicAudio');player.volume=.75;
-function renderTrackList(){if(activeApp!=='music')return;const box=$('#trackList');if(!box)return;box.innerHTML=tracks.length?`<div class="app-lead">${tracks.length} TRACKS / MUSIC LIBRARY</div>${tracks.map((s,i)=>`<div class="audio-row"><button data-track-index="${i}">${i===trackIndex?'▶ ':'♫ '}${safe(s.name)}</button><div><small>AUDIO</small><button class="del-btn" data-song-delete="${s.id}">삭제</button></div></div>`).join('')}`:empty('아직 등록된 음원이 없어. 위 버튼에서 MP3 등 오디오 파일을 추가해 줘.')}
-$('#windowBody').addEventListener('click',async e=>{const item=e.target.closest('[data-track-index]');if(item){playTrack(Number(item.dataset.trackIndex));return}const del=e.target.closest('[data-song-delete]');if(del){if(!phoneSession.author||!confirm('이 곡을 삭제할까요?'))return;const id=Number(del.dataset.songDelete);try{await dbTx('readwrite',s=>s.delete(id));if(tracks[trackIndex]?.id===id){player.pause();trackIndex=-1;$('#musicFooter').classList.remove('active')}await reloadTracks();toast('음원을 삭제했어.')}catch(e){toast('삭제 실패')}return}});
-async function playTrack(index){if(index<0||index>=tracks.length)return;trackIndex=index;const song=tracks[index];let audio;
+function renderTrackList(){if(activeApp==='music'&&!$('#songForm'))shMusic();shPlayer()}
+$('#windowBody').addEventListener('click',async e=>{const item=e.target.closest('[data-track-index]');if(item){playTrack(Number(item.dataset.trackIndex));return}const del=e.target.closest('[data-song-delete]');if(del){if(!phoneSession.author||!confirm('이 곡을 삭제할까요?'))return;const id=Number(del.dataset.songDelete);try{await dbTx('readwrite',s=>s.delete(id));if(tracks[trackIndex]?.id===id){player.pause();player.removeAttribute('src');if(currentSongUrl)URL.revokeObjectURL(currentSongUrl);currentSongUrl='';trackIndex=-1;$('#musicFooter').classList.remove('active')}else if(tracks.findIndex(t=>t.id===id)<trackIndex)trackIndex--;await reloadTracks();if(trackIndex>=0)$('#musicNowSub').textContent='TRACK '+(trackIndex+1)+' / '+tracks.length;toast('음원을 삭제했어.')}catch(e){toast('삭제 실패')}return}});
+let playRequest=0;async function playTrack(index){if(index<0||index>=tracks.length)return;const ticket=++playRequest;const song=tracks[index];let audio;
 try{audio=await cloud.unpack(song.blob)}catch(_){toast('음원을 불러오지 못했어요.');return}
-if(trackIndex!==index||tracks[index]!==song)return;
-if(currentSongUrl)URL.revokeObjectURL(currentSongUrl);currentSongUrl=URL.createObjectURL(audio);player.src=currentSongUrl;initAudioAnalysis();try{await player.play();iosAnnounceMusic()}catch(e){toast('재생하려면 ▶ 버튼을 한 번 눌러 줘.')}$('#musicFooter').classList.add('active');$('#musicNowTitle').textContent=song.name;$('#musicNowSub').textContent=`TRACK ${index+1} / ${tracks.length}`;updatePlayButton();renderTrackList()}
-function updatePlayButton(){$('#playSong').textContent=player.paused?'▶':'❚❚'}
+if(ticket!==playRequest||tracks[index]!==song)return;trackIndex=index;
+shelf.music=keyOf(song);
+if(currentSongUrl)URL.revokeObjectURL(currentSongUrl);currentSongUrl=URL.createObjectURL(audio);player.src=currentSongUrl;initAudioAnalysis();try{await player.play();iosAnnounceMusic()}catch(e){toast('재생하려면 ▶ 버튼을 한 번 눌러 줘.')}if(ticket!==playRequest||tracks[trackIndex]!==song)return;$('#musicFooter').classList.add('active');$('#musicNowTitle').textContent=song.name;$('#musicNowSub').textContent=`TRACK ${index+1} / ${tracks.length}`;updatePlayButton();renderTrackList()}
+function updatePlayButton(){shPlayer();$('#playSong').textContent=player.paused?'▶':'❚❚'}
 function togglePlay(){if(trackIndex<0){if(tracks.length)playTrack(0);else{openApp('music');toast('먼저 음원 파일을 등록해 줘.')}return}if(player.paused){initAudioAnalysis();player.play().catch(()=>toast('재생에 실패했어.'))}else player.pause()}
 $('#playSong').addEventListener('click',togglePlay);$('#nextSong').addEventListener('click',()=>{if(tracks.length)playTrack((Math.max(0,trackIndex)+1)%tracks.length)});$('#prevSong').addEventListener('click',()=>{if(tracks.length)playTrack((Math.max(0,trackIndex)-1+tracks.length)%tracks.length)});$('#musicOpen').addEventListener('click',()=>openApp('music'));$('#musicVolume').addEventListener('input',e=>player.volume=Number(e.target.value));$('#musicSeek').addEventListener('input',e=>{if(Number.isFinite(player.duration))player.currentTime=Number(e.target.value)/100*player.duration});$('#windowBody').addEventListener('input',e=>{const kind=e.target.dataset?.diSetting;if(!kind)return;const n=Number(e.target.value);if(kind==='compact')iphone17.diCompact=n;if(kind==='expanded')iphone17.diExpanded=n;if(kind==='motion')iphone17.diMotion=n;const out=$('[data-di-output="'+kind+'"]');if(out)out.textContent=n+(kind==='motion'?'ms':'px');iosApplyIslandOptions()},true);
 $('#windowBody').addEventListener('pointerdown',e=>{if(e.target.closest('.ios-di-options'))e.stopPropagation()},false);
@@ -4148,7 +4515,7 @@ $('#windowBody').addEventListener('pointerdown',e=>{const viewport=e.target.clos
 $('#windowBody').addEventListener('pointerup',e=>{if(!iosSwipeStart||iosSwipeStart.id!==e.pointerId)return;const st=iosSwipeStart;iosSwipeStart=null;if(st.y-e.clientY>39&&Math.abs(st.x-e.clientX)<95&&Date.now()-st.time<900){iphoneInteract(iphone17.screen==='lock'?'unlock':'home',{})}},true);
 $('#windowBody').addEventListener('pointercancel',()=>{iosSwipeStart=null},true);
 
-player.addEventListener('timeupdate',()=>{if(Number.isFinite(player.duration))$('#musicSeek').value=player.currentTime/player.duration*100||0});player.addEventListener('play',updatePlayButton);player.addEventListener('pause',updatePlayButton);player.addEventListener('ended',()=>{if(tracks.length)playTrack((trackIndex+1)%tracks.length)});
+player.addEventListener('timeupdate',()=>{const seek=$('#shelfPlayer input');if(seek&&Number.isFinite(player.duration))seek.value=player.currentTime/player.duration*100||0;if(Number.isFinite(player.duration))$('#musicSeek').value=player.currentTime/player.duration*100||0});player.addEventListener('play',updatePlayButton);player.addEventListener('pause',updatePlayButton);player.addEventListener('ended',()=>{if(tracks.length)playTrack((trackIndex+1)%tracks.length)});
 openMusicDB().then(db=>{musicDB=db;reloadTracks()}).catch(()=>{});
 // --------- Original virtual smartphone interface ---------
 // Prototype functionality: device navigation, local logs, messages, notes,
@@ -4509,7 +4876,7 @@ function iosIslandInner(){
 function iosCallTime(){if(iphone17.call!=='active')return '00:00';const s=Math.max(0,Math.floor((Date.now()-iphone17.callStarted)/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function iosLock(){return `<div class="ios-content ios-lock"><div class="ios-lock-date" data-ios-date>${safe(iosDate())}</div><div class="ios-lock-time" data-ios-large-clock>${iosClock()}</div><div class="ios-lock-notices"><button class="ios-notice" data-ios-action="unlock"><span class="emblem">✳</span><span><b>WELCOME TO YOUR ARCHIVE</b><small>잠금 해제해서 이야기를 확인하세요</small></span></button>${iphone17.notification?`<button class="ios-notice" data-ios-action="expand-island"><span class="emblem">●</span><span><b>새로운 알림</b><small>${safe(iphone17.notification)}</small></span></button>`:''}</div><div class="ios-lock-spacer"></div><div class="ios-lock-bottom"><button type="button" data-ios-action="demo-notification" aria-label="알림 보기">☼</button><button type="button" data-ios-action="demo-call" aria-label="가상 전화 테스트">☎</button></div><button type="button" class="ios-unlock" data-ios-action="unlock">⌃ 위로 밀어서 잠금 해제</button></div>`}
 function iosHome(){return nHome()}
-function iosDiaryScreen(){return `<p class="ios-subtitle">MY PERSONAL JOURNAL</p><div class="ios-list">${content.diary.length?content.diary.slice().reverse().map(o=>`<div class="ios-listrow"><button class="ios-destructive" style="float:right" data-ios-action="delete" data-ios-kind="diary" data-ios-id="${safe(o.id)}">삭제</button><strong>${safe(o.title)}</strong><small>${safe(o.date||'')} · ${o.private?'비공개':'공개'}</small><p>${safe(o.text)}</p></div>`).join(''):'<div class="ios-empty">일기를 등록해 봐.</div>'}</div><form class="ios-form" data-ios-form="diary"><input name="title" maxlength="100" placeholder="오늘의 제목"><textarea name="text" required placeholder="오늘은 어떤 일이 있었을까?"></textarea><label style="font-size:11px;display:flex;gap:6px;align-items:center;color:#666"><input style="width:auto" type="checkbox" name="private" checked> 비공개 일기</label><button class="ios-primary" type="submit">일기 저장 +</button></form>`}
+function iosDiaryScreen(){return `<p class="ios-subtitle">MY PERSONAL JOURNAL</p><div class="ios-list">${content.diary.some(d=>!d.private||phoneSession.author)?content.diary.filter(d=>!d.private||phoneSession.author).reverse().map(o=>`<div class="ios-listrow"><button class="ios-destructive" style="float:right" data-ios-action="delete" data-ios-kind="diary" data-ios-id="${safe(o.id)}">삭제</button><strong>${safe(o.title)}</strong><small>${safe(o.date||'')} · ${o.private?'비공개':'공개'}</small><p>${safe(o.text)}</p></div>`).join(''):'<div class="ios-empty">일기를 등록해 봐.</div>'}</div><form class="ios-form" data-ios-form="diary"><input name="title" maxlength="100" placeholder="오늘의 제목"><textarea name="text" required placeholder="오늘은 어떤 일이 있었을까?"></textarea><label style="font-size:11px;display:flex;gap:6px;align-items:center;color:#666"><input style="width:auto" type="checkbox" name="private" checked> 비공개 일기</label><button class="ios-primary" type="submit">일기 저장 +</button></form>`}
 
 function iosAppPanel(){let body='',app=iphone17.app;
 switch(app){case 'messages':return nMessages();case 'notes':return nNotes();case 'social':body=iosSocialScreen();break;case 'diary':body=iosDiaryScreen();break;case 'photos':body=iosPhotoScreen();break;case 'music':body=iosMusicScreen();break;case 'calendar':return nCalendar();case 'phone':return nPhone();case 'settings':body=iosSettingsScreen();break;default:body='<div class="ios-empty">아직 준비 중인 앱이야.</div>'}
@@ -5053,7 +5420,7 @@ function compatSearchEntries(q){
  };
  for(const n of (content.notes||[]))add('notes','메모',n.title,n.text);
  for(const m of (content.messages||[]))add('messages','메시지',m.mine?'PERSONA':'CHARACTER',m.text);
- for(const d of (content.diary||[]))add('diary','일기',d.title,d.text);
+ for(const d of (content.diary||[]))if(!d.private||phoneSession.author)add('diary','일기',d.title,d.text);
  for(const p of (igData.posts||[]))add('social','Instagram',p.caption||'게시물',p.text||'');
  for(const p of (content.ooc||[]))add('ooc','OOC',p.title||'OOC 로그',p.text||'');
  for(const w of compatWallet)add('wallet','지갑',w.place,String(w.amount));
@@ -7787,7 +8154,16 @@ const deviceRecords=(()=>{
 })();
 
 
+ let gotJournal=false;
+ function saveJournalInMemory(){
+  // Only update this in-memory view. It is merged on the next authorized save.
+  cloud.restoreDiary(content.diary);
+ }
  cloud.start(enabled=>{
+  if(enabled&&!gotJournal){gotJournal=true;
+   for(const r of cloud.journal)if(!content.diary.some(d=>d.id===r.id))content.diary.push(r);
+   if(content.diary.some(d=>d.private))saveJournalInMemory();
+  }
   setEditing(false);phoneSession.switchView(enabled);
   if($('#appDialog').open)renderApp();
  });
