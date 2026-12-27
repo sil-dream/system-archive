@@ -2291,6 +2291,14 @@ body:not(.server-admin) :is(#editPanel,#editToggle,#galleryQuick,#visitorMode,#c
  @keyframes deckDeal{from{opacity:.1;transform:translate(12px,-10px) rotate(8deg)}to{opacity:1;transform:none}}
  @keyframes deckTurn{from{transform:perspective(350px) rotateY(88deg)}to{transform:perspective(350px) rotateY(0deg)}}
 }
+/* Keep mobile placement and tap targets independent of the artwork dimensions. */
+@media(max-width:760px){
+ .poster .layer > canvas{
+  position:absolute;inset:0;margin:auto;
+  width:min(100%,var(--mobile-fit-width,100%));
+  height:auto;aspect-ratio:var(--art-ratio,auto);
+ }
+}
 </style>
 </head>
 <body>
@@ -2891,6 +2899,13 @@ function applyConfig(){
  Object.entries(cfg.layers).forEach(([key,p])=>{
   const el=$('#layer-'+key);if(!el)return;
   el.style.left=p.x+'%';el.style.top=p.y+'%';el.style.width=p.w+'%';el.style.height=p.h+'%';
+  // Use the proportions of this saved layer on the 1440 × 915 desktop poster.
+  const art=el.querySelector('canvas'),mobile=cfg.mobileLayers?.[key];
+  if(art&&mobile){
+   const ratio=p.w>0&&p.h>0?(1440*p.w)/(915*p.h):art.width/art.height;
+   art.style.setProperty('--art-ratio',String(ratio));
+   art.style.setProperty('--mobile-fit-width',(mobile.h*ratio)+'px');
+  }
   el.style.transform=`rotate(${p.rotation||0}deg)`;el.style.opacity=p.opacity??1;el.style.zIndex=p.z??7;
   el.style.display=p.visible?'':'none';if(key==='portrait')el.dataset.app='characters';else if(p.app&&p.app!=='none')el.dataset.app=p.app;else el.removeAttribute('data-app');
  });
@@ -3293,7 +3308,8 @@ function renderInspector(){
   range('불투명도',`layers.${activeLayer}.opacity`,0,1,.05,'')+
   colorField('이 오브젝트만의 색상',`layers.${activeLayer}.color`);
  if(activeLayer==='portrait')html+='<p class="panel-note">사진을 클릭하면 캐릭터 프로필이 열려. 사원증 원본 보기와 정보 편집은 프로필 화면에서 사용할 수 있어.</p>';else html+=selectField('클릭 시 열릴 앱','layers.'+activeLayer+'.app',[['none','없음'],['characters','캐릭터'],['relationships','커플'],['gallery','갤러리'],['phone','아이폰'],['diary','일기'],['music','음악'],['ooc','OOC'],['chatlogs','기존 채팅 로그']]);
- html+='<div class="subsection-title">모바일 개별 배치 (PC와 독립)</div>';
+ html+='<div class="subsection-title">모바일 개별 배치</div>';
+ if(activeLayer!=='portrait')html+='<p class="panel-note">위치는 모바일에서 따로 정해요. 그림은 아래 가로·세로 범위 안에서 PC 비율을 유지해요.</p>';
  html+=range('모바일 가로 위치','mobileLayers.'+activeLayer+'.x',0,100,.5,'%')+
  range('모바일 세로 위치','mobileLayers.'+activeLayer+'.y',0,1550,5,'px')+
  range('모바일 가로 크기','mobileLayers.'+activeLayer+'.w',5,100,.5,'%')+
