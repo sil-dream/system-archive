@@ -2500,6 +2500,134 @@ body:not(.server-admin) :is(#editPanel,#editToggle,#galleryQuick,#visitorMode,#c
 #iphone17device .ios-viewport:has(.ios-island:is(.is-notice,.is-charging)) .ios-status{height:38px}
 #iphone17device .vx26-ytmeta strong{word-break:keep-all;text-wrap:balance}
 </style>
+<style>
+/* Compact phone controls. Inherit the phone's light and dark palettes. */
+#iphone17device .hs-app,#iphone17device .n-messages{--hs-bg:#f2f2f7;--hs-card:#fff;--hs-red:#ea3630;--hs-green:#30c759;--tint:#0075ed;font-weight:400;letter-spacing:-.023em}
+#iphone17device[data-appearance=dark] :is(.hs-app,.n-messages){--hs-bg:#000;--hs-card:#1c1c1e;--hs-red:#ff655e;--tint:#429fff}
+#iphone17device .hs-app .n-scroll,#iphone17device .n-messages .n-scroll{scrollbar-width:none}
+.hs-btn,.hs-tabs button,.hs-albums button{display:flex;align-items:center;justify-content:center;color:inherit;min-width:0;font:inherit;border:none;background:none;margin:0;padding:0;text-align:inherit;line-height:1.35}
+.n-app .hs-link{min-height:38px;min-width:36px;padding:4px 6px;font-size:14px;color:var(--tint);font-weight:550}
+.hs-app .n-title,.n-messages .n-title{font-weight:750}
+.hs-app .hs-tabs{display:flex;align-items:stretch;flex:none;gap:4px;margin:5px 12px 0;padding:3px;background:var(--surface);box-shadow:0 2px 15px #0002,0 0 0 1px var(--line);border-radius:28px}
+.hs-tabs button{flex:1;flex-direction:column;gap:2px;border-radius:24px;font-size:10px!important;font-weight:600!important;min-height:43px}
+.hs-tabs [aria-pressed=true]{background:var(--fill);color:var(--tint)}
+.hs-tabs [aria-pressed=true] svg{stroke-width:2.25}
+.hs-seg{display:flex;border-radius:11px;background:var(--fill);margin:0 15px 6px;padding:2px}
+.hs-seg button{flex:1;font-size:12px!important;height:28px;border-radius:9px;font-weight:550!important}
+.hs-seg .on{background:var(--surface);box-shadow:0 1px 3px #0002}
+.hs-calls .hs-row{display:flex;gap:9px;width:calc(100% - 28px);min-height:62px;text-align:left;margin:0 14px;padding:7px 0;position:relative}
+.hs-row:after{content:"";position:absolute;inset:auto 0 0 51px;height:1px;background:var(--line);transform:scaleY(.65)}
+#iphone17device .hs-row .n-face{flex:none;width:42px;height:42px;font-size:17px}
+.n-app img.hs-face{border-radius:50%;object-fit:cover}
+.hs-row .hs-row-body{display:grid;flex:1;min-width:0;font-size:15px}
+.hs-row-body>*{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hs-row-body small:empty{display:none}
+.hs-row time,.hs-row small{color:var(--muted);font-size:12px;letter-spacing:-.025em}
+.hs-row time{max-width:32%;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.hs-row small svg{display:inline-block;vertical-align:middle;width:13px;height:13px;margin-right:2px}
+.hs-row>svg{color:var(--tint);flex:none}
+.hs-missed{color:var(--hs-red)}
+.hs-who{text-align:center;display:grid;justify-items:center;padding:15px 13px}
+#iphone17device .hs-who .n-face{height:88px;width:88px;font-size:32px}
+.hs-who h2{font-size:25px;letter-spacing:-.04em;margin:8px 0 18px}
+.hs-who>div{display:flex;gap:6px;width:100%}
+.hs-who button{flex:1;flex-direction:column;gap:4px;background:var(--hs-card);color:var(--tint);font-size:12px!important;border-radius:14px;min-height:60px}
+.hs-info,.hs-form>div,.hs-form .hs-red,.hs-albums{background:var(--hs-card);border-radius:16px;overflow:hidden;margin:0 12px 14px;font-size:14px}
+.hs-info{display:grid;gap:8px;padding:16px;white-space:pre-wrap;line-height:1.5}
+.hs-info p{margin:4px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.hs-editor .n-bar{margin-bottom:9px}
+.hs-editor .n-bar [form]{font-weight:650}
+.hs-form label{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:47px;margin-left:14px;padding:8px 13px 8px 0;font-size:13px}
+.hs-form label+label,.hs-form .hs-file+label{border-top:1px solid var(--line)}
+.hs-form .hs-stack{display:grid;grid-template-columns:100%}
+#iphone17device .hs-form input:not([type=checkbox]),#iphone17device .hs-form select,#iphone17device .hs-form textarea{background:transparent;color:var(--ink);border:none;flex:1 1 0;padding:6px 1px;width:100%;min-width:0;outline:none;text-align:right;font:inherit;line-height:1.55;border-radius:0}
+#iphone17device .hs-form select{color:var(--tint)}
+#iphone17device .hs-form select option{background:var(--surface)}
+#iphone17device .hs-form textarea{text-align:left;display:block;resize:vertical;font-size:14px;min-height:82px}
+.hs-form label:focus-within{box-shadow:inset 0 -1px var(--tint)}
+.hs-form input[type=checkbox]{appearance:none;position:relative;background:var(--fill);border:0;width:44px;height:26px;flex:none;border-radius:20px;cursor:pointer}
+.hs-form input[type=checkbox]:checked{background:var(--hs-green)}
+.hs-form input[type=checkbox]:before{content:"";position:absolute;left:2px;top:2px;width:22px;height:22px;background:white;box-shadow:0 1px 4px #0003;border-radius:100%}
+.hs-form input[type=checkbox]:checked:before{left:20px}
+.hs-form .hs-file{padding-top:8px;text-align:center}
+.hs-form .hs-file img{width:100%;max-height:158px;object-fit:contain;display:block}
+.hs-form .hs-file label:first-of-type{position:relative;justify-content:center;color:var(--tint);cursor:pointer}
+.hs-file input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.hs-form p{color:var(--muted);font-size:12px;line-height:1.5;margin:8px 19px 15px}
+.hs-form .hs-red{color:var(--hs-red);height:45px;width:calc(100% - 24px)}
+.hs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.hs-grid button{position:relative;aspect-ratio:1;overflow:hidden;background:var(--fill)}
+.hs-grid img,.hs-strip img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.hs-grid svg,.hs-grid small{position:absolute;bottom:5px;left:6px;color:white;fill:white;filter:drop-shadow(0 1px 2px #0008);width:15px;height:15px;font-size:10px}
+.hs-grid small{left:auto;right:10px}
+.hs-empty{display:grid;justify-items:center;gap:12px;margin-top:30%;color:var(--muted);font-size:16px}
+.hs-empty svg{width:45px;height:45px;opacity:.6;stroke-width:1.4}
+.hs-albums{background:var(--fill)}
+.hs-albums button{width:100%;min-height:50px;gap:10px;font-size:14px!important;padding:0 12px!important}
+.hs-albums button+button{border-top:1px solid var(--line)}
+.hs-albums svg{color:var(--tint)}
+.hs-albums button span{margin-left:auto;color:var(--muted);font-size:11px}
+.hs-shot{display:flex;height:100%;flex-direction:column}
+.hs-shot .hs-hero{display:block;min-height:80px;flex:1;touch-action:pan-y;background:var(--surface);overflow:hidden}
+.hs-shot .hs-full{display:block;width:100%;height:100%;object-fit:contain}
+.hs-caption{display:grid;flex:none;gap:3px;text-align:center;font-size:13px;padding:10px 16px;white-space:pre-wrap;max-height:27%;overflow:auto}
+.hs-caption small{color:var(--muted)}
+.hs-strip,.hs-photo-actions{display:flex;align-items:center;justify-content:center;gap:3px;flex:none}
+.hs-strip button{position:relative;width:9%;aspect-ratio:3/4;overflow:hidden;border-radius:3px}
+.hs-strip button.active{width:13%;margin-inline:4px}
+.hs-photo-actions{justify-content:space-around;padding:2px 14px}
+.hs-spacer{width:36px}
+.hs-on svg{fill:var(--tint);color:var(--tint)}
+.n-messages .n-pinned{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+#iphone17device .n-pinned .n-pin-preview{max-width:90%;left:auto;right:-5px;top:1px;box-shadow:0 0 0 1.5px var(--surface);border-radius:14px 14px 14px 3px}
+.n-pinned b,.n-contact b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.n-messages .n-bar{z-index:3;pointer-events:none}
+.n-messages .n-bar button{pointer-events:auto}
+.n-messages .n-face{font-weight:500}
+.n-app.n-messages .n-contact{display:grid;justify-items:center;justify-content:stretch;margin:-34px 34% 0;gap:4px;min-width:0;position:relative;z-index:2;padding:0 0 7px}
+#iphone17device .n-contact .n-face{width:45px;height:45px}
+.n-app.n-messages .n-contact b{background:var(--fill);padding:3px 9px;border-radius:20px;font-size:12px}
+.n-messages .n-history{padding:6px 12px 12px;gap:4px}
+.n-messages .n-bubble{border-radius:17px;line-height:1.4;padding:7px 11px}
+.n-messages .n-bubble:before{content:"";position:absolute;left:-5px;bottom:0;background:inherit;width:14px;height:14px;clip-path:polygon(38% 4%,100% 100%,0 100%,24% 82%,36% 56%)}
+.n-messages .n-mine .n-bubble:before{left:auto;right:-5px;transform:scaleX(-1)}
+.n-messages .n-line:has(+.n-line.n-mine).n-mine .n-bubble:before,.n-messages .n-line:has(+.n-line:not(.n-mine)):not(.n-mine) .n-bubble:before{display:none}
+.n-messages .hs-stamp{color:var(--muted);font-size:10px;display:block;text-align:center;margin-top:5px}
+.n-line[data-hs-line]{cursor:pointer}
+.n-line[data-hs-line]:hover .n-bubble{box-shadow:0 0 0 2px var(--line)}
+@media(pointer:coarse){#iphone17device .hs-form :is(input,textarea,select){font-size:16px!important}}
+
+@supports not (aspect-ratio:1/1){
+ .ios-showroom #iphone17device.ios-device{height:696px!important}
+ .hs-grid button{height:96px}
+ .hs-strip button{height:38px}
+ @media(max-width:780px){.ios-showroom #iphone17device.ios-device{height:min(696px,calc(100vh - 94px))!important;width:min(330px,calc(100vw - 35px))!important}}
+}
+#iphone17device .hs-tabs button{display:flex;flex:1;flex-direction:column;gap:3px}
+#iphone17device .hs-tabs button[aria-pressed=true]{background:var(--fill);color:var(--tint)}
+#iphone17device .hs-tabs button svg{margin:auto auto 0}
+#iphone17device .hs-tabs button{padding:3px 0 4px}
+#iphone17device .hs-albums button{justify-content:flex-start}
+@supports not (inset:0){
+ #iphone17device .n-app,#iphone17device .hs-grid img,#iphone17device .hs-strip img,.hs-file input[type=file]{top:0;bottom:0;left:0;right:0}
+ #iphone17device .n-app .n-search input,#iphone17device .n-app .n-entry textarea{background:transparent;border:0;font:inherit;font-size:14px;line-height:20px;padding:7px 0;margin:0;min-width:0;color:var(--ink);flex:1;outline:0;max-width:100%}
+}
+.hs-attachment-edit{background:none;border:0;font:500 12px/1.5 system-ui;color:var(--tint);padding:5px 10px}
+.hs-app .hs-form input[type=checkbox]{-webkit-appearance:none}
+#iphone17device .n-app.hs-photos .n-title{letter-spacing:-.045em}
+#iphone17device .hs-photos .hs-grid button{min-height:0;min-width:0}
+.hs-app,.n-messages{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo",Arial,sans-serif!important}
+#iphone17device .hs-app .n-scroll,#iphone17device .n-messages .n-scroll{overflow-x:hidden}
+#iphone17device .hs-form .hs-file input[type=file]{padding:0;height:100%;width:100%}
+.hs-photo-actions .hs-link{min-width:42px;min-height:40px}
+.hs-editor .hs-form :is(textarea,input,select){box-sizing:border-box}
+@supports not (inset:0){
+ .hs-row .n-face,.n-thread .n-face{margin-right:9px}
+ .hs-row>svg{margin-left:8px}
+ .hs-albums button svg{margin-right:10px}
+ .n-app .hs-row:after{left:51px;bottom:0;right:0}
+}
+</style>
 </head>
 <body>
 <noscript><div class="safari-noscript"><div><strong>SYSTEM ARCHIVE</strong><p>이 화면에서는 HTML 스크립트 실행이 차단되어 있어요.</p><p>아이폰의 파일 미리보기 대신 Safari에서 실제 웹사이트 주소(https://)로 열면 정상 작동합니다.</p></div></div></noscript>
@@ -5622,7 +5750,7 @@ function iosIslandInner(){
  }
  if(mode==='call'){
    const incoming=iphone17.call==='incoming';
-   return `<div class="ios-island-call"><div class="ios-call-top"><span class="ios-call-avatar">${iosSvg('phone')}</span><span class="ios-track-label"><small>${incoming?'수신 전화':`통화 중 · ${iosCallTime()}`}</small><strong>${safe(content.name||'CHARACTER')}</strong></span><span class="ios-call-tag">${incoming?'CELLULAR':'CONNECTED'}</span></div><div class="ios-island-actions"><button class="ios-call-action decline" type="button" data-ios-action="${incoming?'decline':'hangup'}" aria-label="${incoming?'거절':'통화 종료'}">${iosSvg('phone')}</button>${incoming?`<button class="ios-call-action accept" type="button" data-ios-action="accept" aria-label="전화 받기">${iosSvg('phone')}</button>`:''}</div></div>`;
+   return `<div class="ios-island-call"><div class="ios-call-top"><span class="ios-call-avatar">${iosSvg('phone')}</span><span class="ios-track-label"><small>${incoming?'수신 전화':`통화 중 · ${iosCallTime()}`}</small><strong>${safe(iphone17.caller||content.name||'CHARACTER')}</strong></span><span class="ios-call-tag">${incoming?'CELLULAR':'CONNECTED'}</span></div><div class="ios-island-actions"><button class="ios-call-action decline" type="button" data-ios-action="${incoming?'decline':'hangup'}" aria-label="${incoming?'거절':'통화 종료'}">${iosSvg('phone')}</button>${incoming?`<button class="ios-call-action accept" type="button" data-ios-action="accept" aria-label="전화 받기">${iosSvg('phone')}</button>`:''}</div></div>`;
  }
  if(mode==='timer')return `<div class="ios-di-expanded-timer"><div class="ios-di-expanded-timer-top"><span class="ios-di-art timer">◷</span><span class="ios-track-label"><strong>타이머</strong><small>남은 시간</small></span><span class="ios-di-clock" data-di-timer>${iosTimerText()}</span></div><div class="ios-di-timer-actions"><button data-ios-action="stop-timer">타이머 종료</button></div></div>`;
  if(mode==='notice')return `<div class="ios-island-notice"><span class="ios-note-icon">${iosSvg('message')}</span><span class="ios-track-label"><small>메시지 · 지금</small><strong>${safe(iphone17.notification)}</strong></span><button type="button" class="ios-note-open" data-ios-action="open" data-ios-app="messages" aria-label="메시지 열기">›</button></div>`;
@@ -5724,7 +5852,7 @@ function iphoneInteract(action,d){
  if(action==='expand-island'){const mode=iosIslandMode();if(mode==='idle')return;if(mode==='music'){iosCancelMusicIntro();iphone17.expanded=!iphone17.expanded;iosMusicManuallyOpen=iphone17.expanded;iphoneRefreshIsland();return}if(mode==='call'){iosCancelCallIntro();iphone17.expanded=!iphone17.expanded;iphoneRefreshIsland();return}if(iphone17.expanded){iphone17.expanded=false;iphoneRefreshIsland();return}if(mode==='notice'){bkReset();nativeUI.query='';nativeUI.pending=null;iphone17.screen='app';iphone17.app='messages';iphone17.expanded=false;iphone17.notification='';iphoneRender();return}iphone17.expanded=true;iphoneRefreshIsland();return}
  if(action==='dismiss'){iphone17.notification='';iphone17.expanded=false;iphoneRefreshIsland();return}
  if(action==='demo-notification'){iphoneNotice('새로운 메시지가 도착했어');return}
- if(action==='demo-call'){iphone17.call='incoming';iphone17.notification='';iosAnnounceCall();return}
+ if(action==='demo-call'){iphone17.caller=d.caller||'';iphone17.call='incoming';iphone17.notification='';iosAnnounceCall();return}
  if(action==='accept'){iosCancelCallIntro();iphone17.call='active';iphone17.callStarted=Date.now();iphone17.expanded=false;iphoneRefreshIsland();return}
  if(action==='decline'||action==='hangup'){iosCancelCallIntro();iphone17.call='idle';iphone17.expanded=false;iphoneRefreshIsland();return}
  if(action==='play-pause'){if(iphone17.demoMusic&&!tracks.length){iosCancelMusicIntro();iosMusicManuallyOpen=true;iphone17.demoPaused=!iphone17.demoPaused;iphone17.expanded=true;iphoneRefreshIsland();return}iosCancelMusicIntro();iosMusicManuallyOpen=true;togglePlay();setTimeout(()=>{iphoneRefreshIsland();if(activeApp==='phone'&&iphone17.screen==='app'&&iphone17.app==='music')iphoneRender()},80);return}
@@ -6135,7 +6263,7 @@ window.addEventListener('system:scheduled-event',e=>{
    if(typeof iphoneNotice==='function')iphoneNotice(msg);
    if(activeApp!=='phone')toast('◷ '+msg);
  }else if(evt.type==='incoming-call'){
-   iphone17.call='incoming';iphone17.notification='';iphone17.expanded=true;
+   iphone17.caller='';iphone17.call='incoming';iphone17.notification='';iphone17.expanded=true;
    if(activeApp==='phone')iphoneRefreshIsland();else toast('☎ 캐릭터에게 전화가 왔어. PHONE을 열어봐.');
  }
 });
@@ -6198,7 +6326,7 @@ async function compatGalleryReload(){
   compatGalleryItems.forEach(p=>{if(p.thumb instanceof Blob)compatGalleryURLS.set(p.id,URL.createObjectURL(p.thumb))});
   compatGalleryError='';
  }catch(e){compatGalleryError='사진 보관함을 열 수 없어. 사이트를 브라우저의 실제 주소로 접속해 봐.'}
- if(activeApp==='phone'&&iphone17.app==='photos'&&iphone17.screen==='app')iphoneRender();
+ if(activeApp==='phone'&&iphone17.app==='photos'&&iphone17.screen==='app'&&!$('#hsForm')&&!$('#hsPicker')?.files?.length&&!bkUI.page&&!$('.hs-app')?.inert)iphoneRender();
 }
 const compatBasePhoto=iosPhotoScreen;
 iosPhotoScreen=function(){
@@ -6264,13 +6392,13 @@ async function compatVoiceReload(){
 // Replace only the app PANEL for three added apps; all original apps keep their existing functions.
 
 const compatPreviousPhoneHTML=phoneHTML;
-phoneHTML=function(){return compatPreviousPhoneHTML()+`<input id="compatGalleryPicker" type="file" accept="image/*" multiple hidden><input id="compatVoicePicker" type="file" accept="audio/*" multiple hidden>`;};
+phoneHTML=function(){return compatPreviousPhoneHTML()+`<input id="compatVoicePicker" type="file" accept="audio/*" multiple hidden>`;};
 
 const compatPreviousInteract=iphoneInteract;
 iphoneInteract=function(action,d){
  if(action==='open'&&d.iosApp==='photos'){iosUI.photoIndex=null;compatGalleryResetFull();compatGalleryReload()}
  if(action==='open'&&d.iosApp==='voice')compatVoiceReload();
- if(action==='upload-photos'){document.querySelector('#compatGalleryPicker')?.click();return}
+ if(action==='upload-photos'){document.querySelector('#hsPicker')?.click();return}
  if(action==='photos-back'&&compatGalleryViewId){compatGalleryResetFull();iphoneRender();return}
  return compatPreviousInteract(action,d);
 };
@@ -6280,7 +6408,7 @@ document.addEventListener('click',async e=>{
  const btn=e.target.closest?.('[data-compat-action]');if(!btn)return;
  e.preventDefault();e.stopImmediatePropagation();
  const action=btn.dataset.compatAction,id=btn.dataset.compatId;
- if(action==='gallery-upload'){document.getElementById('compatGalleryPicker')?.click();return}
+ if(action==='gallery-upload'){document.getElementById('hsPicker')?.click();return}
  if(action==='gallery-refresh'){compatGalleryReload();return}
  if(action==='gallery-open-full'){openApp('gallery');return}
  if(action==='gallery-view'){await compatGalleryView(id);return}
@@ -6322,11 +6450,7 @@ document.addEventListener('input',e=>{
  const host=document.getElementById('compatSearchResults');if(host)host.innerHTML=compatSearchResultsHTML(input.value);
 },true);
 document.addEventListener('change',async e=>{
- const input=e.target;if(input.id==='compatGalleryPicker'){
-  const files=[...input.files];input.value='';let ok=0;bkUI.tab='recent';
-  for(const file of files){try{await galleryInsertFile(file);ok++}catch(err){console.warn('사진 저장 실패',err)}}
-  await compatGalleryReload();if(ok<files.length)nError('일부 사진을 저장하지 못했어요. 저장 공간과 파일 형식을 확인해 주세요.');else toast(`${ok}/${files.length}장 저장했어. 업로드 이미지는 메타데이터를 제거했어.`);return;
- }
+ const input=e.target;
  if(input.id==='compatVoicePicker'){
   const files=[...input.files];input.value='';let ok=0;
   for(const file of files){if(!file.type.startsWith('audio/'))continue;try{await compatVoiceStore('readwrite',store=>store.put({id:String(Date.now())+Math.random().toString(36).slice(2),name:file.name,createdAt:Date.now(),blob:file}));ok++}catch(err){console.warn('음성 업로드 실패',err)}}
@@ -6411,7 +6535,7 @@ const phoneSession=(()=>{
   if(!app||app==='net')guest.community=null;
  }
  function switchView(enabled){
-  wallStudio.reset();deviceRecords.reset();
+  handset.reset();wallStudio.reset();deviceRecords.reset();
   author=cloud.toggle(enabled);previewThread='';picking=false;
   document.body.classList.toggle('author-preview',author);
   $('#visitorMode').hidden=!author;
@@ -6705,7 +6829,7 @@ const msgMedia=(()=>{
  },true);
  function place(form,item,side){
   const boxes=[...form.querySelectorAll('.sms-chunk')];
-  const box=boxes.includes(cursor)?cursor:boxes.at(-1);
+  const box=boxes.includes(cursor)?cursor:boxes[boxes.length-1];
   let pos=box===cursor?box.selectionEnd:box.value.length;
   // Keep newly appended photos inside an imported talk block.
   const end=box.value.search(/^[ \t]*\**<<\s*끝\s*>>\**\)?[ \t]*$/m);
@@ -6982,7 +7106,7 @@ const smsShow=(()=>{
  }
  function edit(t){
   if(!phoneSession.author||!t)return;
-  stop();revision=read().raw;editing=t.id;msgMedia.clearScript(t.play);iphoneRender();
+  handset.closeEdit();stop();revision=read().raw;editing=t.id;msgMedia.clearScript(t.play);iphoneRender();
  }
  function save(t,text,preview=false){
   if(!phoneSession.author)return;
@@ -7052,13 +7176,14 @@ const smsShow=(()=>{
   }
  },true);
  $('#appDialog').addEventListener('close',leave);
- return {merge,edit,editor,html,controls,leave,mount,parse,editing:id=>editing===id};
+ return {merge,edit,editor,html,controls,leave,mount,parse,read,key,editing:id=>editing===id};
 })();
 
 function nThreads(){
  const threads=new Map(bkData.chats.map((chat,i)=>['bk'+i,{
   id:'bk'+i,name:chat.title,sub:chat.sub,note:chat.note,items:chat.messages.map(([who,text])=>({mine:who==='백건',who,text,original:true}))
  }]));
+ handset.seed(threads);
  for(const msg of phoneSession.author?content.messages:content.messages.concat(phoneSession.guest.messages)){
   if(!msg||typeof msg!=='object')continue;
   const id=String(msg.thread||'legacy');
@@ -7068,30 +7193,20 @@ function nThreads(){
  }
  smsShow.merge(threads);
  if(nativeUI.pending&&!threads.has(nativeUI.pending.id))threads.set(nativeUI.pending.id,nativeUI.pending);
+ handset.decorate(threads);
  return threads;
 }
 function nPreview(thread){
  const last=thread.items[thread.items.length-1];
- return last?String(last.text||(last.image?.gif?'GIF':last.image?'사진':'')):thread.id==='bk2'?'강아지 스티커':'';
+ return last?String(last.text||(last.image?.gif?'GIF':last.image?'사진':'')):thread.preview||'';
 }
 function nMatches(t,q){
  return !q||[t.name,t.sub,t.note,...t.items.map(m=>m.text)].some(v=>v&&String(v).toLocaleLowerCase().includes(q));
 }
-function nMessageList(){
- const query=nativeUI.query.trim().toLocaleLowerCase(),dict=nThreads(),pinned=dict.get('bk0');
- const pin=nMatches(pinned,query)?`<div class="n-pinned"><button type="button" data-n-thread="bk0" aria-label="고정된 대화, 의장, ${safe(nPreview(pinned))}">${nAvatar(pinned.name,pinned.id)}<span class="n-pin-preview">${safe(nPreview(pinned))}</span><b>의장</b></button></div>`:'';
- const rows=[...dict.values()].filter(t=>t!==pinned&&nMatches(t,query)).sort((a,b)=>(b.last?.stamp||0)-(a.last?.stamp||0)).map(t=>{
-  const isMuted=t.id==='bk1',unread=t.id==='bk2'&&!t.last;
-  const date=t.last?.displayTime||'';
-  return `<button class="n-thread" type="button" data-n-thread="${safe(t.id)}">
-   <span class="n-flag" aria-hidden="true">${unread?'<i></i>':''}</span>${nAvatar(t.name,t.id)}
-   <span class="n-preview"><span><b>${safe(t.name)}</b>${isMuted?`<span aria-label="알림 꺼짐" title="알림 꺼짐">${nSvg('mute')}</span>`:''}<time>${safe(date)}</time><i>›</i></span>
-   <small>${unread?'안 읽음 87 · ':''}${safe(nPreview(t))}</small></span></button>`
- }).join('');
- return pin+rows||'<p class="n-caption">검색 결과 없음</p>';
-}
+function nMessageList(){return handset.inbox(nThreads())}
 function nMessages(){
  const chat=bkUI.page==='chat'?nThreads().get(bkUI.kind):null;
+ if(canWrite()&&chat&&handset.inEditor())return handset.messageForm(chat);
  if(phoneSession.author&&chat&&smsShow.editing(chat.id))return smsShow.editor(chat);
  if(bkUI.page==='chat'&&chat)return nChat(chat);
  if(bkUI.page==='compose'){
@@ -7104,29 +7219,31 @@ function nMessages(){
 function nContacts(){
  const map=nThreads(),q=nativeUI.target.trim().toLocaleLowerCase();
  const people=[...map.values()];
- for(const name of ['청소부','담배'])if(!people.some(t=>t.name===name))people.push({name,id:''});
- return people.filter(t=>t.name.toLocaleLowerCase().includes(q)).map(t=>`<button class="n-person" type="button" data-n-recipient="${safe(t.name)}">${nAvatar(t.name,t.id)}<span>${safe(t.name)}</span></button>`).join('');
+ for(const name of handset.names())if(!people.some(t=>t.name===name))people.push({name,id:''});
+ return people.filter(t=>t.name.toLocaleLowerCase().includes(q)).map(t=>`<button class="n-person" type="button" data-n-recipient="${safe(t.name)}">${handset.face(t.name,t.id)}<span>${safe(t.name)}</span></button>`).join('');
 }
 function nRow(msg,chat){
+ const index=chat.items.indexOf(msg),edit=canWrite()&&index>=0;
  const who=msg.who||(msg.mine?'나':chat.name);
- return `<div class="n-line ${msg.mine?'n-mine':''}">${(!msg.mine&&chat.id==='bk1')||chat.id==='legacy'?`<small>${safe(chat.id==='legacy'?(msg.mine?'PERSONA':'CHARACTER'):who)}</small>`:''}
- ${msgMedia.tile(msg.image)}${msg.image&&!msg.text?'':`<div class="n-bubble" ${msg.date?`title="${safe(msg.date)}"`:''}>${safe(msg.text)}${msg.original&&String(msg.text).includes('🤍')?'<span class="n-heart" aria-label="하트 공감">♥</span>':''}</div>`}</div>`;
+ return `${msg.displayTime&&!msg.scripted?'<small class="hs-stamp">'+safe(msg.displayTime)+'</small>':''}<div class="n-line ${msg.mine?'n-mine':''}" ${edit?'tabindex="0" data-hs-line="'+index+'"':''}>${(!msg.mine&&(chat.id==='bk1'||(msg.who&&!msg.original&&msg.who!==chat.name)))||chat.id==='legacy'?`<small>${safe(chat.id==='legacy'?(msg.mine?'PERSONA':'CHARACTER'):who)}</small>`:''}
+ ${msgMedia.tile(msg.image)}${edit&&msg.image?'<button type="button" class="hs-attachment-edit">사진 메시지 편집</button>':''}${msg.image&&!msg.text?'':`<div class="n-bubble" ${msg.date?`title="${safe(msg.date)}"`:''}>${safe(msg.text)}${msg.original&&String(msg.text).includes('🤍')?'<span class="n-heart" aria-label="하트 공감">♥</span>':''}</div>`}</div>`;
 }
 function nChat(chat){
  const side=nativeUI.side.get(chat.id)!==false;
  const draft=nativeUI.draft.get(chat.id)||'';
  const sideName=chat.id==='legacy'?'CHARACTER':chat.name;
- const head=`<div class="n-contact">${nAvatar(chat.name,chat.id)}<b>${safe(chat.name)}</b>${chat.id==='bk1'?'<small>알림 꺼짐</small>':''}</div>`;
- const flow=`<div class="n-history" role="log" aria-label="${safe(chat.name)} 대화"><p class="n-meta">iMessage</p>${chat.note?`<p class="n-meta">${safe(chat.sub)} · ${safe(chat.note)}</p>`:''}${smsShow.html(chat)}</div>`;
+ const head=handset.chatHead(chat);
+ const flow=`<div class="n-history" role="log" aria-label="${safe(chat.name)} 대화"><p class="n-meta">iMessage</p>${chat.note?`<p class="n-meta">${safe([chat.sub,chat.note].filter(Boolean).join(' · '))}</p>`:''}${smsShow.html(chat)}</div>`;
  const composer=`<form id="nSend" novalidate class="n-send" data-id="${safe(chat.id)}">
   <div id="nSides" class="n-sides" hidden><button type="button" data-msg-add="chat" class="attach-photo">사진 또는 GIF</button><small>보낸 사람</small>${[[true,chat.id==='legacy'?'PERSONA':'나'],[false,sideName]].map(([mine,label])=>`<button type="button" data-n-side="${mine}" aria-pressed="${side===mine}">${safe(label)}</button>`).join('')}</div>
   <input type="file" accept="image/*,.gif" data-msg-file hidden><div class="msg-preview" hidden></div>
   ${nButton('사진 첨부 및 보낸 사람 선택','data-n="side" aria-controls="nSides" aria-expanded="false"','plus','n-plus')}
   <div class="n-entry"><textarea rows="1" aria-label="메시지 내용" name="text" placeholder="${side?'iMessage':safe(sideName)+'의 답장'}" maxlength="5000">${safe(draft)}</textarea><button type="button" data-send-now class="n-arrow" aria-label="메시지 보내기" ${draft.trim()?'':'disabled'}>${nSvg('send')}</button></div>
  </form>`;
- return nPanel('',flow,{big:false,style:'n-messages n-conversation',back:'data-n="inbox"',top:head,right:(phoneSession.author?nButton('자동 재생','data-sms="edit"','','sms-entry'):'')+nButton('화면 잠그기','data-ios-action="lock"','lock'),bottom:smsShow.controls(chat)+composer});
+ return nPanel('',flow,{big:false,style:'n-messages n-conversation',back:'data-n="inbox"',top:head,right:canWrite()?nButton('자동 재생','data-sms="edit"','','sms-entry')+nButton('대화 편집','data-hs="threadEdit"','write'):nButton('화면 잠그기','data-ios-action="lock"','lock'),bottom:smsShow.controls(chat)+composer});
 }
 function nOpenChat(id){
+ handset.closeEdit();
  if(phoneSession.pick(id))return;
  smsShow.leave();
  bkUI.page='chat';bkUI.kind=id;iphoneRender();
@@ -7163,7 +7280,7 @@ function nSendMessage(form,image){
   if(!nContent('messages',[...content.messages,msg]))return;
  }else phoneSession.guest.messages.push(msg);
  nativeUI.pending=null;nativeUI.draft.delete(t.id);
- $('.n-history').insertAdjacentHTML('beforeend',nRow(msg,t));
+ t.items.push(msg);$('.n-history').insertAdjacentHTML('beforeend',nRow(msg,t));
  $('.n-history').lastElementChild?.classList.add('n-arrive');
  $('#nSides').hidden=true;form.querySelector('[data-n="side"]').setAttribute('aria-expanded','false');
  form.reset();form.elements.text.value='';form.querySelector('.n-arrow').disabled=true;
@@ -7277,23 +7394,7 @@ document.addEventListener('click',e=>{
 },true);
 
 
-function nPhotos(){
- if(compatGalleryViewId||iosUI.photoIndex!==null){
-  const isShared=!!compatGalleryViewId;
-  const name=isShared?compatGalleryItems.find(p=>p.id===compatGalleryViewId)?.title:'사진';
-  return nDetail(name||'사진',`<div class="n-pad">${iosPhotoScreen()}</div>`,isShared?'data-compat-action="gallery-back"':'data-ios-action="photos-back"',nButton('사진 추가','data-compat-action="gallery-upload"','plus'));
- }
- const legacy=[...(artImage?[{id:'portrait',src:artImage,name:'캐릭터 대표 이미지'}]:[]),...iosImages];
- const total=compatGalleryItems.length+legacy.length;
- const gallery=compatGalleryItems.map(p=>`<button type="button" data-compat-action="gallery-view" data-compat-id="${safe(p.id)}" aria-label="${safe(p.title||'사진')} 열기"><img loading="lazy" src="${safe(compatGalleryURLS.get(p.id)||'')}" alt="${safe(p.title)}"></button>`).join('')+
- legacy.map(p=>`<button type="button" data-ios-action="view-photo" data-ios-id="${safe(p.id)}" aria-label="${safe(p.name)} 열기"><img loading="lazy" src="${safe(p.src)}" alt="${safe(p.name)}"></button>`).join('');
- const album=bkUI.tab==='albums';
- const body=album?bkGroup(bkRow('work','1','업무','작전 현장 · 날짜순','▧')+bkRow('vaultgate','1','잠금 앨범 .','사진 2,140장 · 영상 31개','▣')):
- `<div class="ios-compat-photo-grid">${gallery}</div><div class="n-caption">${total?'사진 '+total+'장':'사진 없음'}${compatGalleryError?'<br>'+safe(compatGalleryError):''}</div>
- <div class="n-center">${nButton('전체 갤러리 열기 ↗','data-compat-action="gallery-open-full"')}</div>`;
- return nPanel(album?'앨범':'사진',body,{style:'n-photos',right:(album?'':nButton('새로고침','data-compat-action="gallery-refresh"','refresh'))+nButton('사진 추가','data-compat-action="gallery-upload"','plus'),bottom:nTabs([['recent','보관함'],['albums','앨범']])});
-}
-
+function nPhotos(){return handset.photos()}
 /* Virtual device dates are local calendar dates. Do not convert them to UTC. */
 const phoneCalendar=(()=>{
  const key='system.archive.phone.calendar.v1';
@@ -7448,69 +7549,7 @@ function recentCalls(){
   return row;
  });
 }
-function callDetail(i){
- const c=recentCalls()[i];
- if(!c){bkReset();return nPhone()}
- if(canWrite()&&bkUI.page==='callEditor'){
-  const field=(key,label,max)=>`<label>${label}<input name="${key}" value="${safe(c[key])}" maxlength="${max}" required></label>`;
-  const form=`<form id="editRecent" class="recent-edit">
-   ${field('name','표시 이름',40)}
-   <label>통화 유형<select name="kind">${['발신','수신','부재중'].map(v=>`<option ${c.kind===v?'selected':''}>${v}</option>`).join('')}</select></label>
-   ${field('when','날짜 및 시간',48)}
-   ${field('length','통화 시간 또는 부재중 횟수',40)}
-   <label>메모<textarea rows="5" maxlength="3000" name="memo">${safe(c.memo)}</textarea></label>
-   <small role="status"></small></form>`;
-  return nDetail('통화 기록 편집',form,'data-recent="cancel"','<button type="submit" class="n-btn" form="editRecent">저장</button>');
- }
- const edit=canWrite()?nButton('편집','data-recent="edit"'):'';
- const info=bkHead(c.name,'통화 기록')+bkGroup(bkRow('contact',c.name,c.name,'연락처 보기','☎'))+bkText(c.kind+' · '+c.when+'\\n'+(c.kind==='부재중'?'부재중: ':'통화 시간: ')+c.length+(c.memo?'\\n'+c.memo:''));
- return nDetail('전화',info,'data-bk-back="1"',edit);
-}
-document.addEventListener('click',e=>{
- const b=e.target.closest?.('#iphone17device [data-recent]');
- if(!b||!canWrite())return;
- e.preventDefault();e.stopImmediatePropagation();
- bkUI.page=b.dataset.recent==='edit'?'callEditor':'call';
- iphoneRender();
-},true);
-document.addEventListener('submit',async e=>{
- const form=e.target;
- if(form.id!=='editRecent')return;
- e.preventDefault();e.stopImmediatePropagation();
- if(!canWrite()||bkUI.page!=='callEditor'||!form.isConnected)return;
- const i=bkUI.index,source=bkData.calls[i],data=new FormData(form),row={};
- if(!source)return;
- for(const k of Object.keys(source)){
-  const field=form.elements.namedItem(k);
-  row[k]=String(data.get(k)??'').trim();
-  if((field.required&&!row[k])||(field.maxLength>0&&row[k].length>field.maxLength)){
-   field.focus();nError('통화 기록의 입력 내용을 확인해 주세요.');return;
-  }
- }
- if(!['발신','수신','부재중'].includes(row.kind))return;
- const submit=$('[form="editRecent"]');
- if(submit.disabled)return;
- const changes={...vxGetSaved(recentOverridesKey,{}),[i]:row};
- if(!nStore(recentOverridesKey,changes))return;
- submit.disabled=true;form.inert=true;
- try{
-  await cloud.flush();
-  if(!form.isConnected)return;
-  if(!cloud.synced){
-   form.querySelector('small').textContent='서버 저장을 확인하지 못했어요. 연결을 확인하고 다시 저장해 주세요.';return;
-  }
-  bkUI.page='call';iphoneRender();
- }finally{submit.disabled=false;form.inert=false}
-},true);
 
-function nPhone(){
- if(bkUI.tab==='favorites')return nPanel('즐겨찾기',bkGroup(bkRow('contact','의장','의장','저장된 연락처','★')),{right:nButton('가상 전화 수신','data-ios-action="demo-call"','call'),bottom:nTabs([['favorites','즐겨찾기'],['recent','최근 통화'],['contacts','연락처']])});
- const list=bkUI.tab==='contacts'?['의장','청소부','개','담배'].map(name=>bkRow('contact',name,name,name==='의장'?'즐겨찾기':'저장된 연락처',name[0])).join(''):
-  recentCalls().map((c,i)=>bkRow('call',i,c.name,`${c.kind} · ${c.when} · ${c.length}`,c.kind==='부재중'?'×':'☎')).join('');
- const title=bkUI.tab==='contacts'?'연락처':'최근 통화';
- return nPanel(title,bkGroup(list),
- {right:nButton('가상 전화 수신','data-ios-action="demo-call"','call'),bottom:nTabs([['favorites','즐겨찾기'],['recent','최근 통화'],['contacts','연락처']])});
-}
 function nSettings(details){
  if(iosUI.settingsTab==='wallpaper')return wallStudio.panel();
  const tab=iosUI.settingsTab;
@@ -7545,8 +7584,8 @@ function nSwitchSide(mine){
 }
 document.addEventListener('input',e=>{
  const el=e.target;
- if(el.id==='nFind'){nativeUI.query=el.value;$('#nThreads').innerHTML=nMessageList()}
- if(el.id==='nTo'){nativeUI.target=el.value;$('#nContacts').innerHTML=nContacts()}
+ if(el.id==='nFind'){nativeUI.query=el.value;$('#nThreads').innerHTML=nMessageList();handset.refreshFaces()}
+ if(el.id==='nTo'){nativeUI.target=el.value;$('#nContacts').innerHTML=nContacts();handset.refreshFaces()}
  if(el.matches('#nSend textarea')){
   const form=el.form;nativeUI.draft.set(form.dataset.id,el.value);form.querySelector('.n-arrow').disabled=!!form.dataset.wait||(!el.value.trim()&&!msgMedia.draft(form.dataset.id));nResize(el);
  }
@@ -7697,6 +7736,7 @@ function mountPhonePager(pages){
 }
 let pageWatcher;
 function nMounted(){
+ handset.mount();
  deviceRecords.mount();
  if(nativeUI.origin){
   const panel=$('#iphone17device .n-app');
@@ -7730,15 +7770,7 @@ function bkNativeScreen(app){
  if(app==='photos'&&['vault','picture','vaultchange'].includes(bkUI.page)&&!vault32Unlocked)bkUI.page='vaultgate';
  let title='',body='';
  if(app==='phone'){
-  title='전화';
-  if(bkUI.page==='call'||bkUI.page==='callEditor')return callDetail(bkUI.index);
-  if(bkUI.page==='contact'){
-
-
-   const name=bkUI.kind||'의장';
-   const known=({의장:'저장명: 의장\n별명: 형 (통화 화면에는 표시하지 않음)',개:'저장명: 개\n강아현',담배:'저장명: 담배\n린쉬한',청소부:'저장명: 청소부'})[name]||'상세 연락처 정보 미제공';
-   body=bkBack()+bkHead(name,'연락처')+bkText(known)+(name==='의장'?bkGroup(bkRow('chat',0,'메시지','의장과의 고정 채팅방','▤')):'');
-  }else return nPhone();
+  return handset.dialer();
  }else if(app==='messages'){
   return nMessages();
  }else if(app==='notes'){
@@ -7746,11 +7778,10 @@ function bkNativeScreen(app){
  }else if(app==='photos'){
   title='사진';
   if(bkUI.page==='picture'){
-   const p=bkData.pictures[bkUI.index];
-   body=bkBack()+bkHead(p?.[0]||'사진','잠금 앨범 · 기록 설명')+bkText(p?.[1]||'')+bkUnprovided('이 OOC에 실제 사진 파일은 없고 묘사만 있어. 없는 사진을 임의로 생성하지 않았어.');
+   return handset.vaultView(bkUI.index);
   }else if(bkUI.page==='vault'){
-   body=bkBack()+bkHead('잠금 앨범 .','PRIVATE ALBUM')+`<div class="vault32-actions"><button type="button" data-vault32-action="lock">◈ 앨범 잠그기</button><button type="button" data-vault32-action="change">암호 변경</button></div><div class="bk-archive-count">2,140장 · 동영상 31개</div>`+bkGroup(bkRow('picture',3,'즐겨찾기','1장 · 설명 기록','★')+bkRow('detail','video','동영상','31개 · 원본 영상 미첨부','▶'))+bkTitle('원본 파일이 없는 사진 기록')+`<div class="bk-photo-grid">${bkData.pictures.map(([name],i)=>`<button class="bk-photo" data-bk-kind="picture" data-bk-id="${i}"><span class="bk-placeholder">▧</span><strong>${safe(name)}</strong><small>기록 설명만 있음</small></button>`).join('')}</div>`;
-  }else if(bkUI.page==='work')body=bkBack()+bkHead('업무','작전 현장 사진')+bkText('작전 현장 사진. 파일명이 날짜순으로 정리됨.')+bkUnprovided('개별 사진 파일명 및 원본 이미지 미제공.');
+   body=bkBack()+bkHead('잠금 앨범 .','PRIVATE ALBUM')+`<div class="vault32-actions"><button type="button" data-vault32-action="lock">◈ 앨범 잠그기</button><button type="button" data-vault32-action="change">암호 변경</button></div><div class="bk-archive-count">2,140장 · 동영상 31개</div>`+bkGroup(bkRow('picture',3,'즐겨찾기','1장 · 설명 기록','★')+bkRow('detail','video','동영상','31개 · 원본 영상 미첨부','▶'))+bkTitle('원본 파일이 없는 사진 기록')+`<div class="bk-photo-grid">${bkData.pictures.map((_,i)=>handset.record(i)).map(([name],i)=>`<button class="bk-photo" data-bk-kind="picture" data-bk-id="${i}"><span class="bk-placeholder">▧</span><strong>${safe(name)}</strong><small>기록 설명만 있음</small></button>`).join('')}</div>`;
+  }else if(bkUI.page==='work')return nPhotos();
   else if(bkUI.page==='vaultgate')body=bkBack()+bkHead('잠금 앨범 .','PRIVATE / LOCKED')+vault32Gate();
   else if(bkUI.page==='vaultchange')body=bkBack()+bkHead('비밀번호 변경','PRIVATE / SETTINGS')+vault32Gate('change');
   else return nPhotos();
@@ -7842,7 +7873,7 @@ const bkPreviousInteract=iphoneInteract;
 iphoneInteract=function(action,d){
  if(action==='settings-page'||action==='settings-back')wallStudio.reset();
  if(['home','lock','power','open'].includes(action)){
-  wallStudio.reset();deviceRecords.reset();
+  handset.reset();wallStudio.reset();deviceRecords.reset();
 
   if(action!=='open'||d.iosApp!=='messages')phoneSession.finishPicking();
   smsShow.leave();
@@ -7856,7 +7887,7 @@ iphoneInteract=function(action,d){
 };
 document.addEventListener('click',e=>{
  const tab=e.target.closest?.('[data-bk-tab]');
- if(tab){e.preventDefault();e.stopImmediatePropagation();bkUI.tab=tab.dataset.bkTab;iphoneRender();return;}
+ if(tab){if(['phone','photos'].includes(iphone17.app))handset.reset();e.preventDefault();e.stopImmediatePropagation();bkUI.tab=tab.dataset.bkTab;iphoneRender();return;}
  const back=e.target.closest?.('[data-bk-back]');
  if(back){
   e.preventDefault();e.stopImmediatePropagation();
@@ -9233,6 +9264,418 @@ const deviceRecords=(()=>{
   finally{state.busy=false;if(created)mediaStore.drop(created)}
  },true);
  return {has,view,reset,mount};
+})();
+
+
+
+// Phone records. Keep the supplied OOC and gallery as independent sources.
+// The site stores edits through the existing authenticated revision publisher.
+const handset=(()=>{
+ const key='system.archive.handset.v1';
+ const people=['의장','청소부','개','담배'].map((name,i)=>({id:'p'+i,name,star:i===0,number:'',memo:['별명: 형 (통화 화면에는 표시하지 않음)','','강아현','린쉬한'][i]}));
+ const blank=()=>({threads:[],contacts:people,calls:recentCalls().map((v,i)=>({...v,id:'r'+i})),photos:[],hidden:[],vault:[]});
+ let state,invalid=false,edit=null,detail='',selected='',filter='',query='',urls=new Set(),busy=false,scroll=0;
+ try{
+  const raw=systemStorage.getItem(key);state=raw===null?blank():JSON.parse(raw);
+  for(const k of Object.keys(blank()))if(!Array.isArray(state[k]))throw Error();
+ }catch{state=blank();invalid=true}
+ const icons={
+  star:'<path fill="currentColor" stroke="none" d="m12 1 3.3 7 7.6.9-5.6 5.3 1.5 7.6-6.8-3.7-6.8 3.7 1.5-7.6L1 8.9 8.7 8Z"/>',
+  clock:'<circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2.5"/>',
+  person:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3" fill="currentColor"/><path d="M5 18c1-6 13-6 14 0"/>',
+  info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 10v7m0-10v.1"/>',
+  chat:'<path fill="currentColor" d="M21 11c0 5-5 8-10 8l-6 2 1-4a8 8 0 1 1 15-6Z"/>',
+  out:'<path d="m6 18 12-12M8 6h10v10"/>',
+  heart:'<path d="M12 21 3.5 13C-3 5 7 0 12 7c5-7 15-2 8.5 6Z"/>',
+  photo:'<rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m3 18 5-5 3 3 5-6 6 7"/>',
+  albums:'<rect x="2" y="8" width="20" height="13" rx="3"/><path d="M5 5h14M8 2h8"/>',
+  left:'<path d="m14 5-7 7 7 7"/>',right:'<path d="m10 5 7 7-7 7"/>',
+  trash:'<path d="M3 6h18M9 5V3h6v2M6 6l1 15h10l1-15M10 10v7m4-7v7"/>',
+  forward:'<path d="m11 4 8 8-8 8"/>'
+ };
+ Object.assign(nativeIcons,icons);
+ const btn=(a,id,body,label,cls='')=>`<button type="button" class="hs-btn ${cls}" data-hs="${a}" data-ref="${safe(id)}" aria-label="${safe(label)}">${body}</button>`;
+ const action=(a,txt,icon='',id='')=>btn(a,id,icon?nSvg(icon):safe(txt),txt,'hs-link');
+ const tabbar=rows=>`<div class="hs-tabs">${rows.map(([id,name,icon])=>`<button type="button" data-bk-tab="${id}" aria-pressed="${id===bkUI.tab}">${nSvg(icon)}${name}</button>`).join('')}</div>`;
+ const search=label=>`<label class="n-search">${nSvg('search')}<input type="search" id="hsSearch" placeholder="검색" aria-label="${label}" value="${safe(query)}"></label>`;
+ const stamp=()=>{let d=iosVisualTime();return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)};
+ const empty=t=>`<p class="n-caption">${safe(t)}</p>`;
+ const get=(list,id)=>list.find(x=>x.id===id);
+ const up=(list,obj)=>get(list,obj.id)?list.map(x=>x.id===obj.id?obj:x):[obj,...list];
+ const meta=id=>get(state.threads,id)||{};
+ const person=name=>state.contacts.find(x=>x.name===name);
+ function reset(){edit=null;detail=selected=query=filter='';scroll=0;release()}
+ function release(){const old=urls;urls=new Set();if(old.size)setTimeout(()=>{for(const url of old)URL.revokeObjectURL(url)},1000)}
+ function commit(patch){
+  if(!canWrite()||invalid){nError('저장된 기록을 확인해 주세요.');return false}
+  const next={...state,...patch};if(!nStore(key,next))return false;
+  state=next;return true;
+ }
+ function image(id,alt='',cls=''){return `<img class="${cls}" data-hs-img="${safe(id)}" alt="${safe(alt)}">`}
+ function face(name,id='',custom){
+  const ref=custom??(meta(id).avatar||person(name)?.avatar);
+  return ref?image(ref,name,'n-face hs-face'):nAvatar(name,id||['bk0','bk1','bk2'][['의장','청소부','개'].indexOf(name)]);
+ }
+ function seed(map){
+  for(const r of state.threads){
+   if(r.deleted){map.delete(r.id);continue}
+   if(!map.has(r.id))map.set(r.id,{id:r.id,items:[],name:r.name});
+   if(r.base)map.get(r.id).items=r.base.slice();
+  }
+ }
+ function decorate(map){
+  for(const [id,t] of map){
+   const m=meta(id);
+   if(m.deleted){map.delete(id);continue}
+   t.name=m.name||t.name;t.pinned=m.pinned??(id==='bk0');t.muted=m.muted??(id==='bk1');
+   t.unread=m.unread??(id==='bk2'&&!t.last?87:0);
+   t.preview=m.preview??(id==='bk2'?'강아지 스티커':'');
+   t.note=m.note??t.note;t.sub=t.unread?'안 읽음 '+t.unread:'';
+  }
+ }
+ function inbox(map){
+  const q=nativeUI.query.trim().toLowerCase(),all=[...map.values()].filter(t=>nMatches(t,q)).sort((a,b)=>(b.last?.stamp||0)-(a.last?.stamp||0));
+  const pins=all.filter(t=>t.pinned).map(t=>`<button type="button" data-n-thread="${safe(t.id)}" aria-label="${safe(t.name)} 고정 대화">${face(t.name,t.id)}${nPreview(t)?'<span class="n-pin-preview">'+safe(nPreview(t))+'</span>':''}<b>${safe(t.name)}</b></button>`).join('');
+  const list=all.filter(t=>!t.pinned).map(t=>`<button class="n-thread" type="button" data-n-thread="${safe(t.id)}">
+   <span class="n-flag">${t.unread?'<i></i>':''}</span>${face(t.name,t.id)}
+   <span class="n-preview"><span><b>${safe(t.name)}</b>${t.muted?nSvg('mute'):''}<time>${safe(t.items[t.items.length-1]?.displayTime||t.items[t.items.length-1]?.atLabel||'')}</time><i>›</i></span>
+   <small>${t.unread?'안 읽음 '+safe(t.unread)+' · ':''}${safe(nPreview(t))}</small></span></button>`).join('');
+  return (pins?'<div class="n-pinned">'+pins+'</div>':'')+list||empty(q?'검색 결과 없음':'메시지 없음');
+ }
+ function chatHead(t){
+  const body=face(t.name,t.id)+'<b>'+safe(t.name)+(canWrite()?' ›':'')+'</b>'+(t.muted?'<small>알림 꺼짐</small>':'');
+  return canWrite()?btn('threadEdit','',body,'대화 정보 편집','n-contact'):'<div class="n-contact">'+body+'</div>';
+ }
+ // Common editor, mounted inside the phone so host dialogs keep their focus.
+ const input=(key,label,value='',len=80,required=false,type='text',extra='')=>`<label>${label}<input name="${key}" type="${type}" value="${safe(value)}" maxlength="${len}" ${required?'required':''} ${extra}></label>`;
+ const check=(k,label,v)=>`<label>${label}<input name="${k}" type="checkbox" role="switch" ${v?'checked':''}></label>`;
+ const area=(k,label,text,max=3000)=>`<label class="hs-stack">${label}<textarea name="${k}" rows="4" maxlength="${max}">${safe(text)}</textarea></label>`;
+ const upload=(label,ref,remove=true,source='')=>`<div class="hs-file">${source|| (ref?image(ref):'')}<label>${label}<input type="file" name="file" accept="image/*,.gif" aria-label="${label}"></label>${ref&&remove?check('remove','사진 제거',false):''}</div>`;
+ function form(title,body,del='',foot=''){
+  const out=`<form id="hsForm" class="hs-form"><div>${body}</div>${foot?'<p>'+safe(foot)+'</p>':''}${del?btn('delete','',del,del,'hs-red'):''}</form>`;
+  return nPanel(title,out,{style:'hs-app hs-editor',big:false,back:'data-hs="cancel"',right:'<button class="n-btn" type="submit" form="hsForm">완료</button>'});
+ }
+ function messageForm(t){
+  if(edit.type==='thread'){
+   const m=meta(t.id);
+   return form('대화 편집',upload('대화 사진 변경',m.avatar)+input('name','이름',t.name,60,true)+check('pinned','상단 고정',t.pinned)+check('muted','알림 가리기',t.muted)+input('unread','안 읽은 수',t.unread,4,false,'number','min="0" max="9999"')+(!t.items.length?input('preview','미리보기',t.preview,180):'')+area('note','대화 설명',t.note),nativeUI.pending?.id===t.id?'':'대화 삭제','일반 문자는 말풍선을 눌러 수정해요. 재생 문자는 자동 재생에서 편집해요.');
+  }
+  const m=t.items[edit.index];
+  return form('메시지 편집',check('mine','내가 보낸 메시지',m.mine)+input('who','상대 이름',m.mine?'':m.who||t.name,60)+input('displayTime','표시 시간',m.displayTime,36)+area('text','메시지',m.text,5000)+upload(m.image?'사진 교체':'사진 또는 GIF 추가',m.image?.id),'메시지 삭제');
+ }
+ function begin(type,id='',index=-1){
+  if(!canWrite()||busy)return;
+  smsShow.leave();edit={type,id,index};iphoneRender();
+ }
+ const chat=()=>nThreads().get(bkUI.kind);
+ function editMessage(t,replacement){
+  const item=t.items[edit.index],m=meta(t.id),patch={id:t.id,name:t.name,...m};
+  const st=smsShow.read();
+  if(st.invalid)throw Error('재생 기록을 읽을 수 없어요.');
+  if(item.original){
+   const base=t.items.filter(v=>v.original);
+   patch.base=base.flatMap(v=>v===item?(replacement?[replacement]:[]):[v]);
+  }else if(!nContent('messages',content.messages.flatMap(v=>v===item?(replacement?[replacement]:[]):[v])))return false;
+  if(!commit({threads:up(state.threads,patch)}))return false;
+  if(t.play&&!replacement&&edit.index<t.items.findIndex(v=>v.scripted)){
+   nStore(smsShow.key,st.a.map(x=>x.id===t.id?{...x,anchor:Math.max(0,x.anchor-1)}:x));
+  }
+  if(item.image&&item.image.id!==replacement?.image?.id)mediaStore.drop(item.image.id);
+  return true;
+ }
+
+
+ function callForm(c){
+  const choices=['발신','수신','부재중'];
+  return form(c?'통화 기록 편집':'새 통화 기록',input('name','이름',c?.name,60,true,'text','list="hsNames"')+`<datalist id="hsNames">${state.contacts.map(x=>'<option value="'+safe(x.name)+'"></option>').join('')}</datalist>
+   <label>유형<select name="kind">${choices.map(k=>'<option '+(k===c?.kind?'selected':'')+'>'+k+'</option>').join('')}</select></label>`+
+   input('when','날짜 및 시간',c?.when??stamp().replace('T',' '),48,true)+input('length','통화 시간 / 횟수',c?.length,40,true,'text','placeholder="2분 10초 또는 1회"')+area('memo','메모',c?.memo),c?'통화 기록 삭제':'');
+ }
+ function contactForm(p){
+  return form(p?'연락처 편집':'새로운 연락처',upload('연락처 사진 변경',p?.avatar)+input('name','이름',p?.name,60,true)+input('number','전화번호',p?.number,48)+check('star','즐겨찾기',p?.star??(bkUI.tab==='favorites'))+area('memo','메모',p?.memo),p?'연락처 삭제':'');
+ }
+ const matches=(...values)=>values.join(' ').toLowerCase().includes(query.trim().toLowerCase());
+ function phoneRows(){
+  const calls=bkUI.tab==='recent';
+  const rows=(calls?state.calls.filter(x=>!filter||x.kind===filter):state.contacts.filter(x=>bkUI.tab!=='favorites'||x.star).sort((a,b)=>a.name.localeCompare(b.name,'ko'))).filter(x=>matches(x.name,x.number,x.memo,x.when,x.kind));
+  return rows.map(x=>{
+   const missed=x.kind==='부재중';
+   return btn('show',x.id,face(x.name)+`<span class="hs-row-body"><strong class="${missed?'hs-missed':''}">${safe(x.name)}</strong><small>${x.kind==='발신'?nSvg('out'):''}${safe(calls?x.kind+(missed?' · '+x.length:''):x.number||'')}</small></span>${calls?'<time>'+safe(x.when)+'</time>'+nSvg('info'):x.star?nSvg('star'):''}`,x.name+' 상세 보기','hs-row');
+  }).join('')||empty(query?'검색 결과 없음':calls?'통화 기록 없음':'연락처 없음');
+ }
+ function dialer(){
+  if(edit&&canWrite())return edit.type==='call'?callForm(get(state.calls,edit.id)):contactForm(get(state.contacts,edit.id));
+  const calls=bkUI.tab==='recent',row=get(calls?state.calls:state.contacts,detail);
+  if(row){
+   const p=person(row.name);
+   const summary=(calls?`<b>${safe(row.when)}</b><span>${safe(row.kind)}　${safe(row.length)}</span>`:'')+(p?.number?'<span>'+safe(p.number)+'</span>':'')+(row.memo?'<p>'+safe(row.memo)+'</p>':'');
+   const body=`<div class="hs-who">${face(row.name)}<h2>${safe(row.name)}</h2>
+   <div>${btn('message',row.name,nSvg('chat')+'메시지','메시지')}${btn('ring',row.name,nSvg('call')+'전화','가상 전화 수신')}${calls&&p?btn('contact',p.id,nSvg('person')+'연락처','연락처 보기'):''}</div></div>
+   ${summary?'<div class="hs-info">'+summary+'</div>':''}`;
+   return nPanel(calls?'통화 정보':'연락처',body,{style:'hs-app',back:'data-hs="list"',big:false,right:canWrite()?action('change','편집','',row.id):''});
+  }
+  const title={recent:'최근 통화',favorites:'즐겨찾기',contacts:'연락처'}[bkUI.tab];
+  const segments=calls?'<div class="hs-seg">'+['','부재중'].map(x=>btn('filter',x,x||'전체',x||'전체',filter===x?'on':'')).join('')+'</div>':'';
+  const add=canWrite()?action('add',calls?'통화 기록 추가':'연락처 추가','plus'):'';
+  return nPanel(title,search('전화 검색')+segments+'<div id="hsRows">'+phoneRows()+'</div>',{style:'hs-app n-plain hs-calls',right:action('ring','가상 전화 수신','call')+add,bottom:tabbar([['favorites','즐겨찾기','star'],['recent','최근 통화','clock'],['contacts','연락처','person']])});
+ }
+ // Phone-only uploads and overrides. Never write to shared gallery or character stores.
+ function library(){
+  const list=state.photos.map(p=>p.media||p.gid?p:{...p,src:p.id==='hero'?artImage:iosImages.find(x=>x.id===p.local)?.src}).filter(p=>p.media||p.src||compatGalleryItems.some(x=>x.id===p.gid));
+  const add=p=>{if(!state.hidden.includes(p.id)&&!get(list,p.id))list.push(p)};
+  for(const p of compatGalleryItems)add({id:'g-'+p.id,gid:p.id,title:p.title,linked:true});
+  if(artImage)add({id:'hero',src:artImage,title:'캐릭터 대표 이미지',linked:true});
+  for(const p of iosImages)add({id:'l-'+p.id,src:p.src,title:p.name,local:p.id});
+  return list;
+ }
+ const album=()=>bkUI.page==='work'?'work':bkUI.tab;
+ const filtered=()=>library().filter(p=>(album()!=='work'||p.work)&&(album()!=='favorites'||p.star)&&matches(p.title,p.caption,p.date));
+ const albumName=()=>({recent:'보관함',favorites:'즐겨찾기',albums:'앨범',work:'업무'})[album()];
+ function pic(p,full=false){
+  const cls=full?'hs-full':'hs-thumb',title=safe(p.title||'사진');
+  if(p.media)return image((!full&&p.thumb)||p.media,p.title,cls);
+  const url=p.gid?compatGalleryURLS.get(p.gid):p.src;
+  return `<img class="${cls}" ${p.gid&&(full||!url)?'data-hs-gallery="'+safe(p.gid)+'"':'src="'+safe(url)+'"'} alt="${title}">`;
+ }
+ function grid(){
+  const arr=filtered();
+  return '<div class="hs-grid">'+arr.map(p=>btn('photo',p.id,pic(p)+(p.star?nSvg('heart'):'')+(p.gif?'<small>GIF</small>':''),p.title||'사진 열기')).join('')+'</div>'+
+    (arr.length?empty('사진 '+arr.length+'장'):`<div class="hs-empty">${nSvg(album()==='favorites'?'heart':'photo')}<b>${query?'검색 결과 없음':'사진 없음'}</b>${!query&&canWrite()&&album()!=='favorites'?action('upload','사진 추가'):''}</div>`)+
+    (album()==='work'?bkText('작전 현장 사진. 파일명이 날짜순으로 정리됨.'):'')+(compatGalleryError?empty(compatGalleryError):'');
+ }
+ function photos(){
+  if(edit&&canWrite()){
+   const p=get(library(),edit.id);if(!p){edit=null;return photos()}
+   return form('사진 편집',upload('사진 교체',null,false,pic(p))+input('title','제목',p.title,150)+input('date','촬영 일시',p.date,30,false,'datetime-local')+area('caption','설명',p.caption)+check('star','즐겨찾기',p.star)+check('work','업무 앨범에 표시',p.work),'폰에서 삭제',p.linked?'편집과 삭제는 백건 폰에만 적용돼요. 갤러리와 프로필 원본은 유지돼요.':'');
+  }
+  const arr=filtered(),pos=arr.findIndex(p=>p.id===selected),p=arr[pos];
+  if(p){
+   const nav=(i,ic,label)=>arr[i]?action('step',label,ic,arr[i].id):'<span class="hs-spacer"></span>';
+   const acts=canWrite()?btn('favorite',p.id,nSvg('heart'),p.star?'즐겨찾기 해제':'즐겨찾기에 추가',p.star?'hs-on hs-link':'hs-link')+action('removePhoto','사진 삭제','trash',p.id):p.star?'<span class="hs-on">'+nSvg('heart')+'</span>':'';
+   const bottom=`<div class="hs-photo-actions">${nav(pos-1,'left','이전 사진')}${acts}${nav(pos+1,'right','다음 사진')}</div>`;
+   const strip=arr.slice(Math.max(0,pos-4),pos+5).map(x=>btn('step',x.id,pic(x),x.title||'사진',x===p?'active':'')).join('');
+   return nPanel((pos+1)+' / '+arr.length,`<div class="hs-shot">${btn('zoom','',pic(p,true),'사진 확대','hs-hero')}<div class="hs-caption"><strong>${safe(p.title)}</strong><small>${safe(p.date?.replace('T',' '))}</small>${safe(p.caption)}</div><div class="hs-strip">${strip}</div></div>`,{style:'hs-app n-plain hs-viewer',big:false,back:'data-hs="grid"',right:canWrite()?action('photoEdit','편집','',p.id):'',bottom});
+  }
+  selected='';
+  const picker=canWrite()?'<input hidden multiple type="file" id="hsPicker" accept="image/*,.gif">':'';
+  const tabs=tabbar([['recent','보관함','photo'],['favorites','즐겨찾기','heart'],['albums','앨범','albums']]);
+  const albums=album()==='albums';
+  const body=albums?`<div class="hs-albums">${btn('work','',nSvg('albums')+'업무<span>'+library().filter(p=>p.work).length+'　›</span>','업무 앨범')}
+   <button type="button" data-bk-kind="vaultgate" data-bk-id="1">${nSvg('lock')}잠금 앨범<span>2,140장 · 영상 31개　›</span></button>
+   <button type="button" data-compat-action="gallery-open-full">${nSvg('photo')}전체 갤러리 열기<span>↗</span></button></div>`:
+   search('사진 검색')+'<div id="hsRows">'+grid()+'</div>';
+  return nPanel(albumName(),picker+body,{style:'hs-app n-plain hs-photos',back:album()==='work'?'data-hs="albums"':'',right:nButton('새로고침','data-compat-action="gallery-refresh"','refresh')+(canWrite()?action('upload','사진 추가','plus'):''),bottom:album()==='work'?'':tabs});
+ }
+
+
+ async function storeFile(file,thumb,added){
+  const {blob,info}=await msgMedia.prepare(file);
+  if(!canWrite())throw Error('권한을 다시 확인해 주세요.');
+  const id='handset-'+nId();
+  await mediaStore.put(id,blob);added.push(id);
+  if(!thumb)return {...info,id};
+  const mini=await sanitizeSiteImage(blob,420,.87);
+  await mediaStore.put(id+'-mini',mini);added.push(id+'-mini');
+  return {media:id,thumb:id+'-mini',gif:info.gif};
+ }
+ function discard(p){for(const id of [p?.media,p?.thumb,p?.avatar])if(id)mediaStore.drop(id)}
+ function photoOverride(p,patch){
+  const {src,...base}=p;
+  return {...base,...patch};
+ }
+ function updatePhoto(p,patch){return commit({photos:up(state.photos,photoOverride(p,patch))})}
+ function done(){
+  edit=null;
+  if(iphone17.app==='photos'&&selected&&!filtered().some(p=>p.id===selected))selected='';
+  iphoneRender();cloud.flush();
+ }
+ async function save(f){
+  if(!edit||!canWrite()||busy||invalid||!f.isConnected)return;
+  const job=edit,{type,id,index}=job,values=new FormData(f),v=k=>String(values.get(k)??'').trim(),on=k=>values.has(k);
+  const name=v('name'),file=values.get('file'),added=[];
+  if(file?.size&&on('remove'))return nError('새 사진을 사용하려면 사진 제거를 해제해 주세요.');
+  if([...f.elements].some(el=>el.required&&!el.value.trim()))return nError('필수 항목을 입력해 주세요.');
+  if(type==='person'&&state.contacts.some(x=>x.name===name&&x.id!==id))return nError('같은 이름이 있어요.');
+  if(type==='thread'&&[...nThreads().values()].some(t=>t.id!==id&&t.name===name))return nError('같은 이름의 대화가 있어요.');
+  busy=true;f.inert=true;const saveBtn=$('[form="hsForm"]');saveBtn.disabled=true;
+  try{
+   const pic=file?.size?await storeFile(file,type==='photo',added):null;
+   if(edit!==job||!f.isConnected||!canWrite())return;
+   const avatar=p=>pic?.id||(on('remove')?'':p?.avatar||'');
+   if(type==='thread'){
+    const t=chat(),old=meta(t.id),r={...old,id:t.id,name,avatar:avatar(old),note:v('note'),muted:on('muted'),pinned:on('pinned'),unread:Number(v('unread')),preview:on('preview')?v('preview'):t.preview};
+    if(!commit({threads:up(state.threads,r)}))return;
+    if(old.avatar!==r.avatar)discard(old);nativeUI.pending=null;
+   }else if(type==='line'){
+    const t=chat(),old=t.items[index],image=pic||(on('remove')?null:old.image);
+    if(!v('text')&&!image)return nError('메시지 또는 사진을 입력해 주세요.');
+    if(!editMessage(t,{...old,text:v('text'),mine:on('mine'),who:on('mine')?'백건':v('who')||t.name,displayTime:v('displayTime'),image}))return;
+   }else if(type==='person'){
+    const old=get(state.contacts,id),r={id:id||nId(),name,memo:v('memo'),number:v('number'),star:on('star'),avatar:avatar(old)};
+    if(!commit({contacts:up(state.contacts,r)}))return;
+    if(old?.avatar!==r.avatar)discard(old);
+    detail=r.id;if(!r.star)bkUI.tab='contacts';
+   }else if(type==='call'){
+    const r={id:id||nId(),name,kind:v('kind'),when:v('when'),length:v('length'),memo:v('memo')};
+    if(!commit({calls:up(state.calls,r)}))return;
+    detail=r.id;filter='';
+   }else if(type==='photo'){
+    const p=get(library(),id);
+    if(!p||!updatePhoto(p,{title:v('title'),date:v('date'),caption:v('caption'),star:on('star'),work:on('work'),...pic}))return;
+    if(pic)discard(p);query='';
+   }else if(type==='vault'&&vault32Unlocked){
+    if(!commit({vault:up(state.vault,{id,title:v('title'),caption:v('caption')})}))return;
+   }else return;
+   added.length=0;done();
+  }catch(e){nError(e.message||'저장하지 못했어요. 사진 형식을 확인해 주세요.')}
+  finally{added.forEach(mediaStore.drop);f.inert=false;busy=false;saveBtn.disabled=false}
+ }
+ function removePhoto(id){
+  const p=get(library(),id);if(!p)return;
+  const ok=commit({photos:state.photos.filter(x=>x.id!==id),hidden:p.linked?[...new Set([...state.hidden,id])]:state.hidden});
+  if(!ok)return;
+  if(p.local!=null){
+   const list=iosImages.filter(x=>x.id!==p.local);
+   if(nStore('system.archive.phone.photos.v6',list))iosImages=list;
+  }
+  discard(p);selected='';done();
+ }
+ function del(){
+  if(!edit||!canWrite()||busy||invalid)return;
+  const job=edit,{type,id}=job;
+  const ask={thread:'자동 재생과 첨부 사진을 포함해 이 대화를 삭제할까요?',line:'이 메시지를 삭제할까요?',call:'이 통화 기록을 삭제할까요?',person:'연락처를 삭제할까요? 문자와 통화 기록은 남아요.',photo:'폰에서 사진을 삭제할까요? 홈페이지 갤러리 원본은 유지돼요.'};
+  archiveConfirm(ask[type],()=>{
+   if(job!==edit||!canWrite()||busy)return;
+   if(type==='photo')return removePhoto(id);
+   if(type==='thread'){
+    const t=chat(),old=meta(t.id),st=smsShow.read();if(st.invalid)return nError('재생 기록을 확인해 주세요.');
+    if(!commit({threads:up(state.threads,{id:t.id,deleted:true})}))return;
+    nContent('messages',content.messages.filter(x=>String(x.thread||'legacy')!==t.id));
+    nStore(smsShow.key,st.a.filter(x=>x.id!==t.id));
+    for(const x of t.items)if(x.image?.id)mediaStore.drop(x.image.id);
+    discard(old);nativeUI.draft.delete(t.id);nativeUI.pending=null;bkReset();
+   }else if(type==='line'){
+    if(!editMessage(chat(),null))return;
+   }else{
+    const k=type==='call'?'calls':'contacts',old=get(state[k],id);
+    if(!commit({[k]:state[k].filter(r=>r.id!==id)}))return;
+    discard(old);detail='';
+   }
+   done();
+  });
+ }
+ document.addEventListener('submit',e=>{
+  if(e.target.id!=='hsForm')return;
+  e.preventDefault();e.stopImmediatePropagation();save(e.target);
+ },true);
+ document.addEventListener('input',e=>{
+  if(e.target.id!=='hsSearch')return;
+  query=e.target.value;
+  $('#hsRows').innerHTML=iphone17.app==='photos'?grid():phoneRows();hydrate();
+ },true);
+ document.addEventListener('change',async e=>{
+  const el=e.target;
+  if(!canWrite()||el.type!=='file'||!el.files?.length)return;
+  if(el.closest('#hsForm')){
+   const url=URL.createObjectURL(el.files[0]);urls.add(url);
+   const box=el.closest('.hs-file'),img=new Image();img.alt='선택 사진';img.src=url;
+   box.querySelector('img')?.remove();box.prepend(img);
+   if(el.form.elements.remove)el.form.elements.remove.checked=false;
+   return;
+  }
+  if(el.id!=='hsPicker'||busy||invalid)return;
+  const files=Array.from(el.files);el.value='';
+  const added=[],rows=[],work=album()==='work',star=album()==='favorites';
+  busy=true;const panel=el.closest('.n-app');panel.inert=true;
+  try{
+   for(const [i,file] of files.entries()){
+    if(!el.isConnected||!canWrite())return;
+    $('h2',panel).textContent='추가 중 '+(i+1)+' / '+files.length;
+    const item=await storeFile(file,true,added);
+    rows.push({id:'ph-'+nId(),title:'',date:stamp(),caption:'',work,star,...item});
+   }
+   if(!el.isConnected||!canWrite()||!commit({photos:[...rows,...state.photos]}))return;
+   added.length=0;query='';scroll=0;bkUI.tab=star?'favorites':'recent';done();
+  }catch(e){nError(e.message||'사진을 추가하지 못했어요.')}
+  finally{if(el.isConnected)$('h2',panel).textContent=albumName();busy=false;panel.inert=false;added.forEach(mediaStore.drop)}
+ },true);
+ function press(a,id){
+  if(busy)return;
+  switch(a){
+   case 'list':detail='';break;
+   case 'show':detail=id;break;
+   case 'contact':detail=id;bkUI.tab='contacts';query='';break;
+   case 'ring':return iphoneInteract('demo-call',{caller:id||state.contacts.find(x=>x.star)?.name||''});
+   case 'message':reset();bkReset();iphone17.app='messages';return nRecipient(id);
+   case 'filter':filter=id;break;
+   case 'work':bkUI.page='work';query='';break;
+   case 'albums':bkUI.page='';bkUI.tab='albums';query='';break;
+   case 'photo':scroll=$('.hs-photos .n-scroll').scrollTop;selected=id;break;
+   case 'step':selected=id;break;
+   case 'grid':selected='';break;
+   case 'zoom':{
+    const img=$('.hs-full');if(!img?.naturalWidth)return;
+    const d=document.createElement('dialog');d.className='msg-zoom';d.innerHTML='<button type="button" aria-label="닫기">×</button>';
+    const show=new Image();show.alt=img.alt;show.src=img.src;d.appendChild(show);document.body.appendChild(d);
+    d.onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal();return;
+   }
+   default:{
+    if(!canWrite()||invalid)return;
+    if(a==='cancel'){edit=null;break}
+    if(a==='add'||a==='change')return begin(bkUI.tab==='recent'?'call':'person',id);
+    if(a==='delete')return del();
+    if(a==='threadEdit')return begin('thread',bkUI.kind);
+    if(a==='upload')return $('#hsPicker')?.click();
+    if(a==='photoEdit')return begin('photo',id);
+    if(a==='vaultEdit'&&vault32Unlocked)return begin('vault',id);
+    if(a==='removePhoto')return archiveConfirm('폰에서 사진을 삭제할까요? 홈페이지 갤러리 원본은 유지돼요.',()=>{if(canWrite()&&selected===id)removePhoto(id)});
+    if(a==='favorite'){const p=get(library(),id);if(p&&updatePhoto(p,{star:!p.star}))done();return}
+    return;
+   }
+  }
+  iphoneRender();
+ }
+ document.addEventListener('click',e=>{
+  const el=e.target.closest?.('#iphone17device [data-hs],#iphone17device [data-hs-line]');
+  if(!el||e.target.closest('[data-msg-zoom]'))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(el.hasAttribute('data-hs-line')){
+   const i=Number(el.dataset.hsLine),t=chat();if(!canWrite()||!t?.items[i])return;
+   return t.items[i].scripted?smsShow.edit(t):begin('line',t.id,i);
+  }
+  press(el.dataset.hs,el.dataset.ref||'');
+ },true);
+ document.addEventListener('keydown',e=>{
+  if(e.target.matches?.('[data-hs-line]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.click()}
+ });
+ function hydrate(){
+  for(const img of $$('#iphone17device img[data-hs-img],#iphone17device img[data-hs-gallery]')){
+   if(img.dataset.bound)continue;img.dataset.bound='1';
+   const loaded=img.dataset.hsGallery?galleryRead('full','get',img.dataset.hsGallery).then(r=>r.blob):mediaStore.get(img.dataset.hsImg);
+   loaded.then(blob=>{if(!img.isConnected)return;const url=URL.createObjectURL(blob);urls.add(url);img.src=url}).catch(()=>{img.alt='사진 로드 실패'});
+  }
+ }
+ function mount(){
+  release();hydrate();
+  const status=$('#iphone17device .ios-status');if(status&&$('.hs-app,.n-messages'))status.style.color=$('#iphone17device').dataset.appearance==='dark'?'white':'#11172c';
+  if(invalid&&canWrite())nError('폰 편집 기록을 읽을 수 없어요. 원본을 보존했어요.');
+  const panel=$('.hs-photos .n-scroll');if(panel&&scroll){panel.scrollTop=scroll;scroll=0}
+  const hero=$('.hs-hero');if(hero){
+   let x;
+   hero.onpointerdown=e=>{x=e.clientX};
+   hero.onpointerup=e=>{if(x==null||Math.abs(e.clientX-x)<40)return;const to=filtered()[filtered().findIndex(p=>p.id===selected)+(e.clientX>x?-1:1)];if(to)press('step',to.id)};
+  }
+ }
+ function record(i){
+  const x=get(state.vault,String(i));return x?[x.title,x.caption]:bkData.pictures[i];
+ }
+ function vaultView(i){
+  const p=record(i);
+  if(canWrite()&&edit?.type==='vault')return form('기록 편집',input('title','제목',p[0],120,true)+area('caption','설명',p[1]));
+  return nDetail(p[0],bkText(p[1])+bkUnprovided('원본 이미지 없이 설명만 남은 기록이에요.'),'data-bk-back="1"',canWrite()?action('vaultEdit','편집','',String(i)):'');
+ }
+ $('#appDialog').addEventListener('close',()=>{release();edit=null});
+ return {refreshFaces:hydrate,inbox,face,seed,decorate,chatHead,names:()=>state.contacts.map(x=>x.name),messageForm,dialer,photos,mount,reset,record,vaultView,inEditor:()=>!!edit,closeEdit:()=>edit=null};
 })();
 
 
