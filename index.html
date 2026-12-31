@@ -2299,6 +2299,31 @@ body:not(.server-admin) :is(#editPanel,#editToggle,#galleryQuick,#visitorMode,#c
   height:auto;aspect-ratio:var(--art-ratio,auto);
  }
 }
+/* Poster geometry only. Keep the original type, palette, motion and app controls. */
+@media(min-width:761px){
+ #poster[data-object-grid] #layer-dot{left:66%!important;top:var(--sign-y)!important;width:var(--sign-w)!important;height:var(--sign-h)!important}
+ #poster[data-object-grid] #layer-orbit{left:5%!important;top:var(--orbit-y)!important;width:var(--orbit-w)!important;height:var(--orbit-h)!important}
+ #poster[data-object-grid] #layer-wave{top:84.2%!important;width:22.35%!important;height:7.45%!important}
+ #poster[data-object-grid] #layer-barcode{left:45.125%!important;top:82.6%!important;width:24.75%!important;height:9%!important}
+ #poster[data-object-grid] .main-tip{left:31.5%;top:64%;max-width:10%;overflow-wrap:anywhere}
+ #poster[data-object-grid] .mini-digits{left:31.5%;top:59%;transform-origin:top left;scale:.72}
+}
+@media(min-width:761px) and (max-width:1080px){
+ #poster[data-object-grid] #layer-portrait{height:50%!important}
+ #poster[data-object-grid] #layer-wave{top:79.7%!important}
+ #poster[data-object-grid] #layer-barcode{top:77.6%!important}
+ #poster[data-object-grid] .mini-digits{scale:.45}
+ #poster[data-object-grid] .poster-index,#poster[data-object-grid] .poster-bottomright{bottom:calc(var(--ticker-height) + 3px)}
+ #poster[data-object-grid] .main-tip{transform-origin:left top;scale:.8;max-width:12%}
+}
+@media(max-width:760px){
+ #poster[data-object-grid] .layer>canvas{bottom:24px}
+ #poster[data-object-grid] .poster-index,#poster[data-object-grid] .poster-bottomright{bottom:calc(var(--ticker-height) + 12px)}
+}
+@media(max-width:520px){
+ #poster[data-object-grid] .poster-index{bottom:calc(var(--ticker-height) + 30px)}
+ #poster[data-object-grid] .poster-bottomright{left:5%;right:auto}
+}
 </style>
 </head>
 <body>
@@ -2867,6 +2892,64 @@ function fontFamily(name){
  return `'${v}', ${fallback},sans-serif`;
 }
 function titleStyle(el,typ){if(!el||!typ)return;el.style.fontFamily=fontFamily(typ.font);el.style.fontSize=Math.max(1,Number(typ.size)||9)+'cqw';el.style.fontWeight=typ.weight||600;el.style.letterSpacing=(Number(typ.spacing)||0)+'em';el.style.lineHeight=Number(typ.line)||1;el.style.transform=`scaleX(${Number(typ.scaleX)||1})`;el.style.color=typ.color||cfg.accent}
+// Review layout, applied only to the stock positions. Never rewrite the saved theme.
+function placeArchiveObjects(){
+ const poster=$('#poster'),w=poster.clientWidth;
+ const mobile=matchMedia('(max-width:760px)').matches;
+ const matches=(a,b,props)=>props.every(p=>a?.[p]===b[p]);
+ const standard=!editing&&!cfg.extras.length&&Object.keys(DEFAULT.layers).every(k=>
+   matches(cfg.layers[k],DEFAULT.layers[k],['x','y','w','h','rotation','visible'])&&
+   (!mobile||matches(cfg.mobileLayers[k],DEFAULT.mobileLayers[k],['x','y','w','h'])));
+ poster.toggleAttribute('data-object-grid',standard);
+ poster.style.removeProperty('height');
+ for(const key of Object.keys(DEFAULT.mobileLayers)){
+  for(const dim of ['x','y','w','h'])poster.style.removeProperty('--mobile-'+key+'-'+dim);
+  const art=$('#layer-'+key+' canvas');
+  if(art)art.style.setProperty('--mobile-fit-width',cfg.mobileLayers[key].h*parseFloat(art.style.getPropertyValue('--art-ratio'))+'px');
+ }
+ if(!standard||!w)return;
+ const title=$('#heroGroup'),end=title.offsetTop+title.offsetHeight;
+ if(!mobile){
+  // Fit the sign and orbit between the existing menu, title and adjacent graphics.
+  const nav=$('.poster-nav'),unit=poster.clientHeight/100;
+  const signY=Math.max(9.6,(nav.offsetTop+nav.offsetHeight+3)/unit);
+  const orbitY=Math.max(53,(end+5)/unit);
+  const signH=Math.max(1,22.8-signY),orbitH=Math.max(1,(innerWidth<=1080?79.4:83.84)-orbitY);
+  for(const [key,y,width,height] of [['sign',signY,signH*33/16,signH],['orbit',orbitY,orbitH*37/45,orbitH]]){
+   for(const [k,v] of [['y',y],['w',width],['h',height]])poster.style.setProperty('--'+key+'-'+k,v+'%');
+  }
+  return;
+ }
+ function set(key,x,top,width,height){
+  const prefix='--mobile-'+key+'-';
+  for(const [name,value] of Object.entries({x:x+'%',y:top+'px',w:width+'%',h:height+'px'}))poster.style.setProperty(prefix+name,value);
+  const c=$('#layer-'+key+' canvas');
+  if(c)c.style.setProperty('--mobile-fit-width',((height-24)*parseFloat(c.style.getPropertyValue('--art-ratio')))+'px');
+ }
+ const gap=Math.max(18,w*.045),y=end+gap,h=.69*w+52;
+ set('portrait',5,y,51,h);
+ set('poly',59,y,37,(h-gap)/2);
+ set('circuit',59,y+(h+gap)/2,37,(h-gap)/2);
+ const r=y+h+gap,sz=.37*w+24;
+ set('orbit',4,r,45,sz);
+ set('dot',51,r,45,sz*.5);
+ set('wave',51,r+sz*.52,45,sz*.48);
+ const bottom=r+sz+gap,bar=.18*w+24;
+ set('barcode',9,bottom,82,bar);
+ poster.style.height=(bottom+bar+Number(cfg.ticker.height)+65)+'px';
+}
+let placementFrame;
+function queuePlacement(){
+ cancelAnimationFrame(placementFrame);
+ placementFrame=requestAnimationFrame(placeArchiveObjects);
+}
+window.addEventListener('resize',queuePlacement);
+document.fonts?.ready.then(queuePlacement);
+document.fonts?.addEventListener?.('loadingdone',queuePlacement);
+if(window.ResizeObserver){
+ const sizes=new ResizeObserver(queuePlacement);
+ sizes.observe($('#heroGroup'));sizes.observe($('.poster-nav'));
+}
 function applyConfig(){
  const root=document.documentElement,back=cfg.backdrop||DEFAULT.backdrop,tk=cfg.ticker||DEFAULT.ticker,deco=cfg.decor||DEFAULT.decor,pr=cfg.portraitStyle||DEFAULT.portrait;
  root.style.setProperty('--accent',cfg.accent);
@@ -2915,6 +2998,7 @@ function applyConfig(){
  pic.style.clipPath=idCardImage?'none':(pr.shape==='cut'?'polygon(0 0,96% 0,100% 5%,100% 95%,92% 100%,0 100%)':pr.shape==='circle'?'ellipse(50% 50% at 50% 50%)':'none');
  pic.style.borderRadius=pr.shape==='round'?'22px':'0';pic.style.borderColor=pr.borderColor;
  $$('.portrait .top-tag, .portrait .bottom-tag, .portrait .xmark').forEach(el=>el.style.display=pr.showLabels?'':'none');
+ queuePlacement();
  renderFreeObjects();
 }
 function hexToRgba(s,a){const h=/^#[0-9a-f]{6}$/i.test(s)?s:'#b6f343';return `rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`}
@@ -2926,6 +3010,7 @@ function setEditing(value){
   if(!phoneSession.author)phoneSession.switchView(true);
   $('#editPanel').scrollTop=0;
  }
+ queuePlacement();
  editing=value;$('#editPanel').inert=!editing;document.body.classList.toggle('editing',editing);$('#editToggle').textContent=editing?'✓ 편집 종료':'✎ 디자인 편집';if(editing){renderLayerList();renderInspector()}else{$$('.layer.selected').forEach(el=>el.classList.remove('selected'))}}
 $('#editToggle').addEventListener('click',()=>setEditing(!editing));$('#closeEditor').addEventListener('click',()=>setEditing(false));
 $('#menuToggle').addEventListener('click',()=>{const l=$('#navLinks');const open=l.classList.toggle('open');$('#menuToggle').setAttribute('aria-expanded',String(open))});
