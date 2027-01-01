@@ -2740,7 +2740,20 @@ body:not(.server-admin) :is(#editPanel,#editToggle,#galleryQuick,#visitorMode,#c
  #appDialog.bx-open #bxCode{min-height:132px;max-height:180px}
 }
 </style>
-</head>
+<style>
+#copyControls summary{cursor:pointer;color:var(--accent);font:700 13px/1.6 system-ui;padding:12px 0}
+#copyControls details+details{border-top:1px solid #40503b}
+#introSample{padding:16px 14px;background:#0b100c;border:1px solid #364432;max-height:310px;overflow:auto;margin-bottom:12px;text-align:left}
+.copyIntro{overflow-wrap:anywhere;white-space:pre-line}
+.copyIntro h2{font-size:calc(clamp(46px,6vw,73px) * var(--intro-scale));white-space:normal}
+#introSample h2{font-size:calc(36px * var(--intro-scale));margin:12px 0}
+#introSample .ios-mini-list{display:grid;gap:6px;margin:12px 0}
+#introSample .ios-legend{display:block;margin-top:10px}
+.system-card-caption>span{min-width:0;white-space:pre-line;overflow-wrap:anywhere}
+.system-card-caption>span:last-child{text-align:right;margin-left:auto}
+.nav-prefix{max-width:24%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+@media(max-width:760px){.nav-prefix{max-width:65%}}
+</style></head>
 <body>
 <noscript><div class="safari-noscript"><div><strong>SYSTEM ARCHIVE</strong><p>이 화면에서는 HTML 스크립트 실행이 차단되어 있어요.</p><p>아이폰의 파일 미리보기 대신 Safari에서 실제 웹사이트 주소(https://)로 열면 정상 작동합니다.</p></div></div></noscript>
 <div id="cloudCover" role="status"><strong>✳ SYSTEM<span>.ARCHIVE</span></strong><p id="bootStatus">기록 불러오는 중…</p><button id="bootRetry" class="small-btn" type="button" hidden>다시 시도</button></div>
@@ -2781,7 +2794,7 @@ body:not(.server-admin) :is(#editPanel,#editToggle,#galleryQuick,#visitorMode,#c
   <div class="poster-index">A SYSTEM FOR EVERY STORY <span style="color:#f4f8ee">/</span> EXPERIMENT 001</div><div class="poster-bottomright">8 VISUAL MODULES / BUILD 01</div>
   <div class="poster-ticker" id="editableTicker" aria-hidden="true"><div class="ticker-strip"><span></span><span></span></div></div>
 </section><div id="friendBand" aria-label="지인 홈페이지" hidden></div></div>
-<div class="system-card-caption"><span><strong>DESIGN SYSTEM / v0.4 · FONT STUDIO</strong> — 합격한 오브젝트 5종 + 오디오 파형 + 실험용 타이포그래피</span><span>라임 네온 발광 없음 · 개별 애니메이션 · 관리자 편집 · 서버 저장</span></div>
+<div class="system-card-caption"><span><strong></strong><span></span></span><span></span></div>
 </main>
 <aside class="edit-panel" inert id="editPanel" aria-label="사이트 디자인 편집기">
   <div class="panel-head"><div><h2>EDITOR / 001</h2><div class="panel-sub">SELECT · DRAG · MODIFY · SAVE</div></div><button class="ui-btn" id="closeEditor">✕ 닫기</button></div>
@@ -2805,6 +2818,7 @@ body:not(.server-admin) :is(#editPanel,#editToggle,#galleryQuick,#visitorMode,#c
     <div class="btn-row"><button class="ui-btn" id="uploadPhotoBtn">＋ OC 사원증/학생증 등록</button><button class="ui-btn" id="removePhotoBtn">증명 카드 이미지 삭제</button></div>
     <p class="panel-note">업로드한 이미지는 이 브라우저에만 저장돼. 공개 서버나 다른 사람에게 자동 업로드되지 않아.</p>
   </div>
+  <div class="panel-section" id="copyControls"></div>
   <div class="panel-section"><h3>✎ MAIN TITLE / FONT STUDIO</h3><p class="section-hint">글씨가 너무 두꺼우면 글꼴과 굵기를 줄여봐. DREAM과 ARCHIVE를 각각 따로 수정할 수 있어.</p><div class="button-grid"><button class="ui-btn" id="selectTitleA">DREAM 글꼴</button><button class="ui-btn" id="selectTitleB">ARCHIVE 글꼴</button></div><p class="typography-note">온라인에서는 추가 폰트를 사용하고, 오프라인에서는 비슷한 대체 글꼴이 표시돼. 직접 만든 폰트 파일도 등록할 수 있어.</p><button class="ui-btn" id="uploadFontBtn" style="width:100%">＋ 나만의 폰트 업로드 (.woff / .woff2 / .ttf / .otf)</button><p class="fine-note" id="customFontStatus">기본 글꼴을 사용 중이야.</p></div>
   <div class="panel-section"><h3>▤ BACKGROUND & GRAPHICS</h3><div id="globalInspector"></div></div>
   <div class="panel-section"><h3>✳ FREE OBJECTS</h3><p class="section-hint">글자, 장식 기호, 이미지를 얹어봐. 화면에서 드래그하고 크기·회전·투명도를 개별 조절할 수 있어.</p><div class="extra-tools"><button class="ui-btn" id="addTextObj">＋ 글자</button><button class="ui-btn" id="addStickerObj">＋ 기호</button><button class="ui-btn" id="addImageObj">＋ 이미지</button></div></div>
@@ -3136,7 +3150,8 @@ const DEFAULT={
  backdrop:{bg:'#0b0e0b',border:'#242b23',gridColor:'#b6f343',gridSize:35,gridOpacity:.67,noise:.05},
  ticker:{words:'PERSONAL DATABASE /// DREAM ARCHIVE /// ACCESS GRANTED /// MUSIC IN MOTION /// CHARACTER SYSTEM ///',font:'Courier New',weight:900,size:13,spacing:1.1,height:39,speed:22,bg:'#b6f343',color:'#10180c',z:20,visible:true},
  navLabels:{characters:'01 / CHARACTER',relationships:'02 / PAIRS',gallery:'03 / GALLERY',phone:'04 / PHONE',diary:'05 / DIARY',music:'06 / MUSIC',ooc:'07 / OOC LOG',chatlogs:'08 / CHAT LOG',blackjack:'09 / CARD GAME'},
- decor:{eyebrow:'YOUR PERSONAL STORY UNIVERSE',vertical:'DATA.SYSTEM /// INDEPENDENT MOTION',scene:'001',tip:'MOVE EACH OBJECT IN DESIGN MODE ↗\nCLICK A MENU TO EXPLORE',index:'A SYSTEM FOR EVERY STORY / EXPERIMENT 001',bottom:'8 VISUAL MODULES / BUILD 01',navPrefix:'S/A ①',showVertical:true,showScene:true,showTip:true,showIndex:true,showBottom:true,showDigits:true,showLines:true},
+ phoneIntro:{"label": "SYSTEM / INTERACTIVE DEVICE 01", "heading": "YOUR\nVIRTUAL", "accent": "PHONE.", "description": "잠금 해제하고 앱을 열어봐. 오른쪽 전원 버튼과 왼쪽 음량 버튼도 실제로 작동해.", "items": "전원 ON/OFF · 잠금 화면 복귀\n홈 화면 전환 · 양옆 버튼, 마우스 드래그, 휠\n다이내믹 아일랜드 · 음악 · 전화 · 알림\n메시지 · 메모 · 사진 · 음성 메모", "note": "PHONE CONTROL / 전원 버튼을 누르면 화면이 꺼지고 다시 누르면 잠금 화면으로 복귀해. 음악·전화가 잠깐 펼쳐졌다 줄어들며, 캡슐을 누르면 재생·통화 컨트롤이 다시 열려.", "titleFont": "", "bodyFont": "", "size": 100, "weight": 900},
+ decor:{footerTag:"DESIGN SYSTEM / v0.4 · FONT STUDIO",footerLeft:"합격한 오브젝트 5종 + 오디오 파형 + 실험용 타이포그래피",footerRight:"라임 네온 발광 없음 · 개별 애니메이션 · 관리자 편집 · 서버 저장",eyebrow:'YOUR PERSONAL STORY UNIVERSE',vertical:'DATA.SYSTEM /// INDEPENDENT MOTION',scene:'001',tip:'MOVE EACH OBJECT IN DESIGN MODE ↗\nCLICK A MENU TO EXPLORE',index:'A SYSTEM FOR EVERY STORY / EXPERIMENT 001',bottom:'8 VISUAL MODULES / BUILD 01',navPrefix:'S/A ①',showVertical:true,showScene:true,showTip:true,showIndex:true,showBottom:true,showDigits:true,showLines:true},
  portraitStyle:{fit:'contain',shape:'rect',zoom:1,positionX:50,positionY:50,brightness:1,saturation:1,contrast:1,borderColor:'#57723f',showLabels:true},
  mobileLayers:{dot:{x:5,y:310,w:90,h:145},portrait:{x:13,y:460,w:74,h:430},orbit:{x:1,y:884,w:52,h:295},poly:{x:51,y:891,w:47,h:278},circuit:{x:1,y:1192,w:61,h:218},barcode:{x:5,y:1405,w:90,h:118},wave:{x:63,y:1220,w:35,h:135},kinetic:{x:5,y:300,w:90,h:160}},
  dot:{words:'SYSTEM\nARCHIVE\nACCESS GRANTED\nNOW PLAYING',speed:1,style:'sign'},
@@ -3401,7 +3416,7 @@ function applyConfig(){
  setText('.side-vertical',deco.vertical,deco.showVertical);setText('.scene-no',deco.scene,deco.showScene);
  setText('.main-tip',deco.tip,deco.showTip);$('.main-tip').style.whiteSpace='pre-line';
  setText('.poster-index',deco.index,deco.showIndex);setText('.poster-bottomright',deco.bottom,deco.showBottom);
- setText('.nav-prefix',deco.navPrefix,true);$$('.poster-nav .nav-links [data-app]').forEach(btn=>{btn.textContent=cfg.navLabels[btn.dataset.app]||btn.textContent});
+ setText('.nav-prefix',deco.navPrefix,true);paintCopy();$$('.poster-nav .nav-links [data-app]').forEach(btn=>{btn.textContent=cfg.navLabels[btn.dataset.app]||btn.textContent});
  $('.mini-digits').style.display=deco.showDigits?'':'none';$('.scene-lines').style.display=deco.showLines?'':'none';
  $('#editableTicker').style.display=tk.visible?'':'none';$('#editableTicker').style.zIndex=tk.z??20;$$('.ticker-strip span').forEach(el=>el.textContent=tk.words+'    ///    ');
  Object.entries(cfg.layers).forEach(([key,p])=>{
@@ -3452,7 +3467,7 @@ function setEditing(value){
   $('#editPanel').scrollTop=0;
  }
  queuePlacement();
- editing=value;$('#editPanel').inert=!editing;document.body.classList.toggle('editing',editing);$('#editToggle').textContent=editing?'✓ 편집 종료':'✎ 디자인 편집';if(editing){renderLayerList();renderInspector()}else{$$('.layer.selected').forEach(el=>el.classList.remove('selected'))}}
+ editing=value;$('#editPanel').inert=!editing;document.body.classList.toggle('editing',editing);$('#editToggle').textContent=editing?'✓ 편집 종료':'✎ 디자인 편집';if(editing){renderCopyControls();renderLayerList();renderInspector()}else{$$('.layer.selected').forEach(el=>el.classList.remove('selected'))}}
 $('#editToggle').addEventListener('click',()=>setEditing(!editing));$('#closeEditor').addEventListener('click',()=>setEditing(false));
 $('#menuToggle').addEventListener('click',()=>{const l=$('#navLinks');const open=l.classList.toggle('open');$('#menuToggle').setAttribute('aria-expanded',String(open))});
 $('#galleryQuick').addEventListener('click',()=>$('#idCardFile').click());$('#uploadPhotoBtn').addEventListener('click',()=>$('#idCardFile').click());
@@ -3780,14 +3795,61 @@ function fontControls(label,prefix,id){return `<div class="subsection-title" id=
  range('크기',prefix+'.size',2,15,.1,'cqw')+range('자간',prefix+'.spacing',-.16,.2,.005,'em')+
  range('줄 간격',prefix+'.line',.55,1.75,.025,'×')+range('가로 압축 비율',prefix+'.scaleX',.6,1.3,.025,'×')+
  colorField('글자 색',prefix+'.color')}
+// The preview and phone share markup. Only allow known font families in styles.
+function introMarkup(){
+ const p=cfg.phoneIntro;
+ function face(v){
+  if(v==='serif')return '"Nanum Myeongjo","Batang","AppleMyungjo",serif';
+  if(v==='system')return 'system-ui,sans-serif';
+  return FONT_CHOICES.some(([key])=>key===v)?fontFamily(v):'';
+ }
+ const family=face(p.titleFont),body=face(p.bodyFont);
+ const weight=Math.max(100,Math.min(900,Number(p.weight)||900));
+ const size=Math.max(50,Math.min(120,Number(p.size)||100))/100;
+ const head=safe(p.heading).replace(/\n/g,'<br>');
+ const list=String(p.items).split(/\r?\n/).filter(s=>s.trim()).map(s=>'<span>'+safe(s)+'</span>').join('');
+ const style=body?' style="font-family:'+safe(body)+'"':'';
+ return '<div class="ios-info copyIntro" style="--intro-scale:'+size+'">'+
+ (p.label?'<div class="ios-eyebrow"'+style+'>'+safe(p.label)+'</div>':'')+
+ (head||p.accent?'<h2 style="font-weight:'+weight+';'+(family?'font-family:'+safe(family)+';line-height:1.08;letter-spacing:-.015em':'')+'">'+head+(head&&p.accent?'<br>':'')+(p.accent?'<span>'+safe(p.accent)+'</span>':'')+'</h2>':'')+
+ (p.description?'<p'+style+'>'+safe(p.description)+'</p>':'')+
+ (list?'<div class="ios-mini-list"'+style+'>'+list+'</div>':'')+
+ (p.note?'<div class="ios-legend"'+style+'>'+safe(p.note)+'</div>':'')+'</div>';
+}
+function paintCopy(){
+ const d=cfg.decor,bar=$('.system-card-caption');
+ bar.children[0].firstElementChild.textContent=d.footerTag;
+ bar.children[0].lastElementChild.textContent=(d.footerTag&&d.footerLeft?' — ':'')+d.footerLeft;
+ bar.children[1].textContent=d.footerRight;
+ bar.hidden=!(d.footerTag||d.footerLeft||d.footerRight);
+ const prefix=$('.nav-prefix');
+ prefix.title=d.navPrefix;
+ prefix.hidden=!d.navPrefix;
+ if($('#introSample'))$('#introSample').innerHTML=introMarkup();
+}
+function renderCopyControls(){
+ const host=$('#copyControls');
+ if(!cloud.admin){host.replaceChildren();return}
+ if(!host.children.length)host.innerHTML='<details><summary>스마트폰 소개 · 글꼴</summary><div id="introSample"></div><div id="introFields"></div></details><details><summary>상단 로고 · 하단 문구</summary><div id="frameFields"></div></details>';
+ const choices=[['','기존 글꼴'],['system','시스템 고딕'],['serif','명조 / 세리프'],...FONT_CHOICES];
+ const p='phoneIntro.';
+ $('#introFields').innerHTML=selectField('제목 글꼴',p+'titleFont',choices)+range('제목 굵기',p+'weight',100,900,100)+range('제목 크기',p+'size',50,120,1,'%')+
+ selectField('본문 · 안내 글꼴',p+'bodyFont',choices)+'<p class="section-hint">직접 만든 글꼴은 아래 FONT STUDIO에서 등록해 줘. 비워 둔 문구는 표시되지 않아.</p>'+
+ textField('상단 작은 문구',p+'label',110)+textareaField('제목 · 줄바꿈 가능',p+'heading')+textField('포인트 색상 제목',p+'accent',80)+textareaField('소개글',p+'description')+textareaField('기능 목록 · 한 줄에 하나씩',p+'items')+textareaField('하단 안내',p+'note');
+ $('#frameFields').innerHTML=textField('상단 메뉴 로고 · S/A ①','decor.navPrefix',30)+textField('하단 왼쪽 강조 문구','decor.footerTag',120)+textareaField('하단 왼쪽 설명','decor.footerLeft')+textareaField('하단 오른쪽 문구','decor.footerRight');
+ paintCopy();
+}
+$('#copyControls').addEventListener('input',e=>{if(cloud.admin)editInputHandler(e)});
+
 function renderGlobalInspector(){
+ renderCopyControls();
  let h='<div class="subsection-title">배경 / 격자</div>';
  h+=colorField('바탕 색상','backdrop.bg')+colorField('포스터 테두리','backdrop.border')+colorField('격자 색상','backdrop.gridColor');
  h+=range('격자 간격','backdrop.gridSize',10,90,1,'px')+range('격자 선명도','backdrop.gridOpacity',0,1,.05,'')+range('종이 질감 / 노이즈','backdrop.noise',0,.25,.01,'');
  h+='<div class="subsection-title">고정 장식 문구</div>';
  h+=textField('제목 위쪽 작은 문구','decor.eyebrow',100)+textField('세로 장식 문구','decor.vertical',120);
  h+=textField('희미한 큰 번호','decor.scene',20)+textareaField('왼쪽 하단 안내 문구','decor.tip');
- h+=textField('하단 왼쪽 문구','decor.index',180)+textField('하단 오른쪽 문구','decor.bottom',100)+textField('상단 메뉴 로고','decor.navPrefix',30);
+ h+=textField('하단 왼쪽 문구','decor.index',180)+textField('하단 오른쪽 문구','decor.bottom',100);
  h+='<div class="subsection-title">상단 메뉴 이름 (연결되는 앱은 유지)</div>';for(const [app,display] of [['characters','캐릭터'],['relationships','관계'],['gallery','갤러리'],['phone','스마트폰'],['diary','일기'],['music','음악'],['ooc','OOC'],['chatlogs','CHAT LOG'],['blackjack','카드게임']])h+=textField(display+' 메뉴','navLabels.'+app,50);
  h+='<div class="subsection-title">장식 표시 선택</div>';
  for(const [lab,key] of [['세로 문구','showVertical'],['큰 번호','showScene'],['안내 문구','showTip'],['하단 왼쪽 문구','showIndex'],['하단 오른쪽 문구','showBottom'],['작은 데이터 막대','showDigits'],['설계선 배경','showLines']])h+=check(lab,'decor.'+key);
@@ -6163,7 +6225,7 @@ switch(app){case 'messages':return nMessages();case 'notes':return nNotes();case
 function phoneHTML(){
  const screen=iphone17.screen==='off'?'':iphone17.screen==='lock'?iosLock():iphone17.screen==='home'?iosHome():iosAppPanel();
  const mode=iosIslandMode();
- return `<div class="ios-showroom"><div class="ios-info"><div class="ios-eyebrow">SYSTEM / INTERACTIVE DEVICE 01</div><h2>YOUR<br>VIRTUAL<br><span>PHONE.</span></h2><p>잠금 해제하고 앱을 열어봐. 오른쪽 전원 버튼과 왼쪽 음량 버튼도 실제로 작동해.</p><div class="ios-mini-list"><span>전원 ON/OFF · 잠금 화면 복귀</span><span>홈 화면 전환 · 양옆 버튼, 마우스 드래그, 휠</span><span>다이내믹 아일랜드 · 음악 · 전화 · 알림</span><span>메시지 · 메모 · 사진 · 음성 메모</span></div><div class="ios-legend">PHONE CONTROL / 전원 버튼을 누르면 화면이 꺼지고 다시 누르면 잠금 화면으로 복귀해. 음악·전화가 잠깐 펼쳐졌다 줄어들며, 캡슐을 누르면 재생·통화 컨트롤이 다시 열려.</div></div><div class="ios-housing"><div class="ios-device" id="iphone17device" data-wall="${safe(iphone17.wall)}"><button type="button" class="ios-hardware ios-power-button" data-ios-action="power" aria-label="전원 버튼: 화면 켜기 또는 끄기" title="전원 · 화면 켜기/끄기"></button><button type="button" class="ios-hardware ios-vol-up" data-ios-action="volume-up" aria-label="음량 올리기" title="음량 올리기"></button><button type="button" class="ios-hardware ios-vol-down" data-ios-action="volume-down" aria-label="음량 내리기" title="음량 내리기"></button><div class="ios-viewport"><div class="ios-wall"></div>${iosStatus()}<div class="ios-island ${iphone17.expanded?'is-open':''} is-${mode}" id="iphone17island" data-ios-action="expand-island" role="button" tabindex="0" aria-expanded="${iphone17.expanded}" aria-label="다이내믹 아일랜드 자세히 보기">${iosIslandInner()}</div>${screen}<button class="ios-home-bar" type="button" data-ios-action="home" aria-label="홈 화면으로 이동"></button><div class="ios-volume-hud" id="iphone17volume" aria-hidden="true"><span class="ios-hud-icon">${iosSvg('volume')}</span><span class="ios-hud-rail"><span class="ios-hud-fill" id="iphone17volumeFill"></span></span></div>${iphone17.screen==='off'?'<div class="ios-screen-off" aria-label="화면 꺼짐"></div>':''}</div></div></div><div class="ios-demo-controls"><div class="ios-demo-intro">DYNAMIC ISLAND / INTERACTION LAB</div><button type="button" data-ios-action="demo-music">♫ 음악 테스트</button><button type="button" data-ios-action="demo-call">☎ 전화 수신</button><button type="button" data-ios-action="demo-notification">▤ 알림</button><button type="button" data-ios-action="demo-timer">◷ 타이머</button><details><summary>다이내믹 크기 · 애니메이션 조절</summary><div class="ios-di-options"><label>기본 캡슐 <input type="range" min="104" max="138" step="2" data-di-setting="compact" value="${iphone17.diCompact}"><output data-di-output="compact">${iphone17.diCompact}px</output></label><label>확장 폭 <input type="range" min="256" max="308" step="2" data-di-setting="expanded" value="${iphone17.diExpanded}"><output data-di-output="expanded">${iphone17.diExpanded}px</output></label><label>변형 속도 <input type="range" min="240" max="850" step="10" data-di-setting="motion" value="${iphone17.diMotion}"><output data-di-output="motion">${iphone17.diMotion}ms</output></label></div></details></div></div>`;
+ return `<div class="ios-showroom">${introMarkup()}<div class="ios-housing"><div class="ios-device" id="iphone17device" data-wall="${safe(iphone17.wall)}"><button type="button" class="ios-hardware ios-power-button" data-ios-action="power" aria-label="전원 버튼: 화면 켜기 또는 끄기" title="전원 · 화면 켜기/끄기"></button><button type="button" class="ios-hardware ios-vol-up" data-ios-action="volume-up" aria-label="음량 올리기" title="음량 올리기"></button><button type="button" class="ios-hardware ios-vol-down" data-ios-action="volume-down" aria-label="음량 내리기" title="음량 내리기"></button><div class="ios-viewport"><div class="ios-wall"></div>${iosStatus()}<div class="ios-island ${iphone17.expanded?'is-open':''} is-${mode}" id="iphone17island" data-ios-action="expand-island" role="button" tabindex="0" aria-expanded="${iphone17.expanded}" aria-label="다이내믹 아일랜드 자세히 보기">${iosIslandInner()}</div>${screen}<button class="ios-home-bar" type="button" data-ios-action="home" aria-label="홈 화면으로 이동"></button><div class="ios-volume-hud" id="iphone17volume" aria-hidden="true"><span class="ios-hud-icon">${iosSvg('volume')}</span><span class="ios-hud-rail"><span class="ios-hud-fill" id="iphone17volumeFill"></span></span></div>${iphone17.screen==='off'?'<div class="ios-screen-off" aria-label="화면 꺼짐"></div>':''}</div></div></div><div class="ios-demo-controls"><div class="ios-demo-intro">DYNAMIC ISLAND / INTERACTION LAB</div><button type="button" data-ios-action="demo-music">♫ 음악 테스트</button><button type="button" data-ios-action="demo-call">☎ 전화 수신</button><button type="button" data-ios-action="demo-notification">▤ 알림</button><button type="button" data-ios-action="demo-timer">◷ 타이머</button><details><summary>다이내믹 크기 · 애니메이션 조절</summary><div class="ios-di-options"><label>기본 캡슐 <input type="range" min="104" max="138" step="2" data-di-setting="compact" value="${iphone17.diCompact}"><output data-di-output="compact">${iphone17.diCompact}px</output></label><label>확장 폭 <input type="range" min="256" max="308" step="2" data-di-setting="expanded" value="${iphone17.diExpanded}"><output data-di-output="expanded">${iphone17.diExpanded}px</output></label><label>변형 속도 <input type="range" min="240" max="850" step="10" data-di-setting="motion" value="${iphone17.diMotion}"><output data-di-output="motion">${iphone17.diMotion}ms</output></label></div></details></div></div>`;
 }
 function iphoneRender(){if(activeApp==='phone'){renderApp();iosApplyIslandOptions()}}
 function iphoneRefreshIsland(){const island=$('#iphone17island');if(!island)return;const mode=iosIslandMode();const open=iphone17.expanded&&mode!=='idle';const next='ios-island '+(open?'is-open ':'')+'is-'+mode;island.className=next;island.setAttribute('aria-expanded',String(open));island.setAttribute('aria-label',mode==='idle'?'다이내믹 아일랜드':mode==='music'?'음악 재생 정보':mode==='call'?'통화 정보':mode==='timer'?'타이머':'다이내믹 아일랜드 정보');iosApplyIslandOptions(island);island.innerHTML=iosIslandInner()}
