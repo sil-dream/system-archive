@@ -4968,6 +4968,50 @@ const exchange=(()=>{
  const mine=()=>data.own[size]||defaults[size];
  const art=()=>data.own[size]?source(mine().image):embedded[size];
  const plainCard=name=>'<span class="bx-word"><b>'+safe(name)+'</b><i aria-hidden="true">↗</i></span>';
+ // 오출 극장표. 원본 1200 × 400의 제목, 전광판, 안내, 도장, 필름을 5:1 칸에 배치한다.
+ // 해당 업로드에만 적용하며 관리자 교체 이미지와 서버 원본은 그대로 둔다.
+ function ticketLayout(img){
+  const canvas=document.createElement('canvas');
+  canvas.width=2000;canvas.height=400;
+  const c=canvas.getContext('2d');
+  c.imageSmoothingEnabled=true;
+  c.imageSmoothingQuality='high';
+  function place(x,y,w,h,left,top,width=w,height=width*h/w){
+   c.drawImage(img,x,y,w,h,left,top,width,height);
+  }
+  // 금색 테두리와 오른쪽 TV
+  place(0,0,34,400,0,0);
+  place(34,0,810,31,34,0,1610,31);
+  place(34,366,500,34,34,366,1610,34);
+  place(844,0,356,400,1644,0);
+  c.fillStyle='#121212';c.fillRect(34,31,1610,335);
+  // 상단 전광판, 주소
+  place(33,33,804,79,42,29,1060);
+  place(44,336,169,32,1195,45,370);
+  // 제목, 입장 도장, 하단 안내문
+  place(40,139,419,93,50,135,852);
+  c.save();c.beginPath();
+  c.moveTo(1036,193);c.lineTo(1500,123);c.lineTo(1520,255);c.lineTo(1052,323);
+  c.closePath();c.clip();place(552,285,278,115,1020,123,490);c.restore();
+  place(43,238,545,31,43,323,862);
+  place(43,273,427,30,958,323,640);
+  return canvas;
+ }
+ // Banner layout is a view only, keyed to the exact original upload. Retain the normal image if rendering fails.
+ const ticketCache=new Map();
+ function fitTicket(event){
+  const img=event.target;
+  if(img.tagName!=='IMG'||!img.matches('.bx-frame img,#bxPreview img')||img.naturalWidth!==1200||img.naturalHeight!==400)return;
+  const src=img.getAttribute('src')||'';
+  if(!(src.length===137103&&src.endsWith('wkqUpylPm5uX7PL8Is3zWeYThOceVx933T//2Q=='))&&
+     !(src.length===76391&&src.endsWith('7U7F2yb6jHp+4+WNe6Qa1Un2S4pARSQe67BagAAA')))return;
+  try{
+   if(!ticketCache.has(src))ticketCache.set(src,ticketLayout(img).toDataURL('image/png'));
+   img.src=ticketCache.get(src);
+  }catch{ /* keep the uploaded banner */ }
+ }
+ bar.addEventListener('load',fitTicket,true);
+ area.addEventListener('load',fitTicket,true);
  const linkCard=(b,small=false)=>`<a href="${safe(link(b.url))}" ${attrs} aria-label="${safe(b.name)} 홈페이지 새 탭으로 열기" title="${safe(b.name)} ↗" draggable="false"><span class="bx-frame">${b.image?picture(source(b.image),b.name):plainCard(b.name)}</span>${small||!b.image?'':'<span class="bx-name">'+safe(b.name)+' <span aria-hidden="true">↗</span></span>'}</a>`;
  function strip(){
   bar.hidden=!data.friends.length;
