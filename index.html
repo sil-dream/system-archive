@@ -1872,14 +1872,23 @@ html:has(#oocResult[open]){overflow:hidden}
 
 /* Keep send within the phone bounds, even with an image and a long caption. */
 #iphone17device .n-conversation #nSend:not([hidden]){
- display:grid;grid-template-columns:35px minmax(0,1fr);width:100%;min-width:0;
+ display:grid;grid-template-columns:34px 32px minmax(0,1fr);width:100%;min-width:0;
  align-items:end;gap:7px;padding:5px 12px 6px 10px;box-sizing:border-box
 }
-#iphone17device #nSend .msg-preview{grid-column:2;grid-row:1;min-width:0;padding:0;justify-self:start}
+#iphone17device #nSend .msg-preview{grid-column:2/-1;grid-row:1;min-width:0;padding:0;justify-self:start}
 #iphone17device #nSend .msg-preview img{display:block;max-width:100%;max-height:76px;height:auto;width:auto}
 #iphone17device #nSend .msg-preview button{left:-9px;top:-6px}
 #iphone17device #nSend .n-plus{grid-row:2;grid-column:1}
-#iphone17device #nSend .n-entry{grid-column:2;grid-row:2;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 30px;align-items:end;padding:0 3px 0 10px}
+#iphone17device #nClockToggle{display:flex;align-items:center;justify-content:center;grid-column:2;grid-row:2;min-width:0;width:32px;height:34px;min-height:0;border:0;padding:0;margin:0 0 1px;color:var(--muted);background:transparent;border-radius:18px}
+#iphone17device #nClockToggle[aria-expanded=true]{background:var(--tint);color:white}
+#iphone17device .msg-clock{display:flex;grid-column:1/-1;grid-row:3;align-items:center;justify-content:space-between;gap:4px;padding:3px 8px;background:var(--fill);border-radius:13px;min-width:0}
+#iphone17device .n-app .msg-clock input[type=time]{min-width:0;width:115px;max-width:48%;color:var(--ink);font:500 15px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:0;text-align:center;min-height:32px;flex:0 1 auto;border:0;background:var(--surface);padding:2px 4px;margin:0;border-radius:8px;box-sizing:border-box}
+#iphone17device[data-appearance=dark] .msg-clock input{color-scheme:dark}
+#iphone17device .msg-clock button,#iphone17device .msg-clock label{display:block;min-width:0;width:auto;white-space:nowrap;border:0;letter-spacing:-.3px;background:none;margin:0;padding:2px;font:500 12px/1.3 system-ui;color:var(--ink)}
+#iphone17device .msg-clock button{color:var(--tint);min-height:34px;font-weight:650;cursor:pointer}
+#iphone17device #nClockAuto{min-width:42px}
+#iphone17device .n-history .hs-stamp{font:500 11px/1.45 system-ui;margin:8px 0 1px;overflow-wrap:anywhere}
+#iphone17device #nSend .n-entry{grid-column:3;grid-row:2;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 30px;align-items:end;padding:0 3px 0 10px}
 #iphone17device #nSend .n-entry textarea{width:100%;min-width:0;box-sizing:border-box}
 #iphone17device #nSend .n-arrow{height:30px;width:30px;touch-action:manipulation;margin:3px 0;position:relative;z-index:1}
 #iphone17device #nSend .n-arrow svg{pointer-events:none}
@@ -7283,6 +7292,30 @@ const msgMedia=(()=>{
   cursor=el;
   if(type==='input'){fitPiece(el);readTimeline(el.form)}
  },true);
+ // Insert a label before the selected line, or after a completed line.
+ document.addEventListener('click',e=>{
+  const btn=e.target.closest?.('#smsScript [data-add-time]');if(!btn)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const f=btn.form,at=f.querySelector('#smsAt');
+  if(!phoneSession.author||f.dataset.wait||!at.reportValidity())return;
+  const boxes=[...f.querySelectorAll('.sms-chunk')];
+  const box=boxes.includes(cursor)?cursor:boxes[boxes.length-1];
+  const text=box.value,tag='시간: '+at.value;
+  let pos=cursor===box?box.selectionStart:text.length;
+  const end=text.search(/^[ \t]*\**<<\s*끝\s*>>/m);
+  if(end>=0)pos=Math.min(pos,end);
+  const start=text.lastIndexOf('\n',pos-1)+1;
+  let stop=text.indexOf('\n',pos);if(stop<0)stop=text.length;
+  const replace=/^\s*시간\s*[:：]/.test(text.slice(start,stop));
+  if(replace||pos<stop)pos=start;
+  const prefix=(pos&&text[pos-1]!=='\n'?'\n':'')+tag;
+  const suffix=replace?stop:pos;
+  const next=prefix+(text[suffix]==='\n'?'':'\n');
+  box.setRangeText(next,pos,suffix,'end');
+  box.focus();fitPiece(box);readTimeline(f);
+  const tail=pos+prefix.length+1;box.setSelectionRange(tail,tail);
+  box.scrollIntoView({block:'nearest'});
+ },true);
  function place(form,item,side){
   const boxes=[...form.querySelectorAll('.sms-chunk')];
   const box=boxes.includes(cursor)?cursor:boxes[boxes.length-1];
@@ -7357,7 +7390,7 @@ const msgMedia=(()=>{
   if(form.dataset.wait||!form.isConnected)return;
   const id=form.dataset.id,persistent=phoneSession.author,info=item.info;
   const field=form.elements.text;
-  form.dataset.wait='1';field.readOnly=true;
+  form.dataset.wait='1';field.readOnly=true;form.elements.shownTime.readOnly=true;
   form.querySelector('.n-arrow').disabled=true;
   let written=false,posted=false;
   try{
@@ -7379,7 +7412,7 @@ const msgMedia=(()=>{
     if(written)await mediaStore.drop(info.id);
     if(!persistent)phoneSession.guest.images.delete(info.id);
    }
-   delete form.dataset.wait;field.readOnly=false;
+   delete form.dataset.wait;field.readOnly=false;form.elements.shownTime.readOnly=false;
    if(form.isConnected){showDraft(form);nScrollChat()}
   }
  }
@@ -7461,14 +7494,101 @@ const smsShow=(()=>{
    return {a,raw};
   }catch(_){return {a:[],raw,invalid:true}}
  }
+ // Additional conversations. Merge on read, and let saved edits or deletions take priority.
+ const vestal=[
+  {code:'binder',name:'담배',aliases:['린쉬한','바인더'],text:`시간: 3월 24일 월요일 14:02
+C: 이클립스
+C: 두 시까지라던 배정표 아직이다
+U: 알아
+시간: 14:12
+C: 왔다
+C: 팀장 전결로 넘긴 거 맞냐
+U: ㅇㅇ
+시간: 3월 26일 수요일 07:51
+U: 모레 몇 시
+C: 아홉 시
+U: 손목 말고 소매 위로 해
+C: 알아`},
+  {code:'gooddog',name:'개',aliases:['강아현','굿독'],text:`시간: 3월 19일 수요일 08:46
+C: 건이 형아
+C: 나 지금 찾아봤는데
+C: 딸기우유도 단 거 맞음
+C: 형아 그거 한 번에 다 마셨잖임
+시간: 08:49
+C: 아
+C: 초코가 싫은 거임??
+시간: 08:50
+C: 읽었음!!
+C: 그럼 딸기는 되는 거임?
+시간: 12:23
+C: 형아 아까 우유 팩 던져서 넣은 거
+C: 나도 해봤는데
+C: 안 들어감
+C: 주웠음
+시간: 17:46
+C: 매점 이모가 내일 아침에 딸기 들어온댔음
+C: 형아 거 하나 사놓을 거임
+시간: 17:48
+C: 형아 안 마시면 내가 마시면 됨
+C: 그러면 내 것도 있어야 되니까 두 개 살 거임`},
+  {code:'mountain',name:'김대철',aliases:['마운틴'],text:`시간: 3월 19일 수요일 08:47
+C: 이클립스 님. 마운틴입니다.
+C: 초콜릿 가공유는 지급 품목에서 제외했습니다.
+C: 딸기 가공유도 제외합니까?
+시간: 08:51
+U: 너네 그거 사비라며
+C: 예. 금일 구입 비용은 토오루 대원이 부담했습니다.
+U: 그럼 지급이 아니잖아
+시간: 08:52
+C: 정정합니다. 개인 선물입니다.
+C: 딸기 가공유도 제외합니까?
+U: 둘 다 사 오지 말라고
+C: 확인했습니다. 굿독 대원에게 전달하겠습니다.`},
+  {code:'tooru',name:'토오루',aliases:['아이 토오루','아이토오루'],text:`시간: 3월 19일 수요일 08:54
+U: 얼마
+C: 네?
+U: 초코우유
+C: 아~ 그거 천오백 원이요♪
+C: 잠깐만요 설마 보내시려고요?
+U: 계좌
+시간: 08:56
+C: 이클립스 님 저 천오백 원 받자고 아침부터 뛰어갔다 온 거 아닌데요~
+U: 누가 뛰어가래
+C: 그러게요♪
+시간: 08:57
+C: 다음엔 아현 씨가 직접 뛰어가시게 할게요^^`}
+ ];
+ function combined(threads,state){
+  const entries=state.a.slice();
+  if(state.invalid)return entries;
+  for(const v of vestal){
+   const key='vestal-'+v.code;
+   if(entries.some(x=>x.vestal===v.code)||handset.dismissed(v.code))continue;
+   const match=name=>name===v.name||v.aliases.includes(name);
+   const existing=threads.get(handset.bound(v.code))||threads.get(key)||[...threads.values()].find(t=>match(t.name));
+   const old=entries.find(e=>e.id===existing?.id||e.id===key)||entries.find(e=>!e.vestal&&match(e.name));
+   const id=old?.id||existing?.id||key;
+   let text=v.text;
+   if(old){
+    // Preserve imported headers, photo indices and closing tags.
+    const end=old.text.search(/^[ \t]*\**<<\s*끝\s*>>/m);
+    const pos=end<0?old.text.length:end;
+    text=old.text.slice(0,pos)+'\n'+text+'\n'+old.text.slice(pos);
+   }
+   const item={id,name:existing?.name||old?.name||v.name,anchor:0,stamp:0,...old,vestal:v.code,text:text.trim()};
+   if(old)entries[entries.indexOf(old)]=item;else entries.push(item);
+  }
+  return entries;
+ }
  function merge(threads){
-  for(const s of read().a){
+  for(const s of combined(threads,read())){
    const rows=msgMedia.link(parse(s.text,s.name),s.images);
    if(!rows.length)continue;
    if(!threads.has(s.id))threads.set(s.id,{id:s.id,name:s.name,items:[]});
    const t=threads.get(s.id);
    t.items.splice(Math.min(s.anchor,t.items.length),0,...rows);
    t.play=s;
+   if(s.vestal==='gooddog'&&t.note===bkData.chats[2].note)t.note='';
    if(t.items[t.items.length-1]?.scripted)t.last={stamp:s.stamp};
   }
  }
@@ -7478,7 +7598,8 @@ const smsShow=(()=>{
    <strong>${safe(t.name)}</strong>
    <div class="sms-legend"><span>C · 상대방</span><span>U · 나</span></div>
    <input type="hidden" name="lines" value="${safe(saved?.text)}">
-   <small>한 줄에 말풍선 하나씩 입력하세요. 사진은 커서 위치에 들어가요.</small>
+   <small>한 줄에 말풍선 하나씩 입력하세요. 시간과 사진은 커서 위치에 들어가요.</small>
+   <div class="msg-clock"><label for="smsAt">표시 시간</label><input id="smsAt" type="time" value="${nClockValue()}" required><button type="button" data-add-time>＋ 시간 넣기</button></div>
    <div class="msg-tools"><button type="button" data-msg-add="C">＋ 상대방 사진</button><button type="button" data-msg-add="U">＋ 내 사진</button></div>
    <input type="file" accept="image/*,.gif" data-msg-file hidden>
    <div class="sms-flow">${msgMedia.timeline(saved?.text||'')}</div>
@@ -7497,7 +7618,7 @@ const smsShow=(()=>{
   if(!t.play)return '';
   return `<div class="sms-ctl"><button type="button" data-sms="restart">${nSvg('refresh')}처음부터</button><button type="button" data-sms="toggle">일시정지</button><button type="button" data-sms="end">전체 보기</button></div>`;
  }
- function line(m,t){return (m.atLabel?`<p class="n-meta">${safe(m.atLabel)}</p>`:'')+nRow(m,t)}
+ function line(m,t){return nRow(m,t)}
  function stop(){if(job)clearTimeout(job.timer);job=null}
  function leave(){stop();editing='';revision=null;msgMedia.clearScript()}
  function mount(){
@@ -7575,7 +7696,9 @@ const smsShow=(()=>{
    const missing=Array.from(text.matchAll(/\[사진 \d+\]/g),m=>m[0]).some(token=>!shown.has(token)&&!rows.some(row=>row.text.includes(token)));
    if(missing)return nError('사진을 대화 시작과 끝 사이에 넣어 주세요.');
    if(!rows.length||rows.some(m=>m.text.length>5000)||text.length>80000){nError('한 줄에 5,000자 이내로 대화를 입력해 주세요.');return}
-   entries.push({id:t.id,name:t.name,anchor:t.play?.anchor??t.items.length,stamp:Date.now(),text});
+   entries.push({id:t.id,name:t.name,anchor:t.play?.anchor??t.items.length,stamp:Date.now(),text,vestal:t.play?.vestal||state.a.find(e=>e.id===t.id)?.vestal});
+  }else if(t.play?.vestal){
+   entries.push({id:t.id,name:t.name,anchor:0,stamp:0,text:'',vestal:t.play.vestal});
   }
   const commit=images=>{
    if(!phoneSession.author)return false;
@@ -7632,7 +7755,7 @@ const smsShow=(()=>{
   }
  },true);
  $('#appDialog').addEventListener('close',leave);
- return {merge,edit,editor,html,controls,leave,mount,parse,read,key,editing:id=>editing===id};
+ return {aliases:t=>vestal.find(v=>v.code===t.play?.vestal)?.aliases||[],merge,edit,editor,html,controls,leave,mount,parse,read,key,editing:id=>editing===id};
 })();
 
 function nThreads(){
@@ -7657,7 +7780,7 @@ function nPreview(thread){
  return last?String(last.text||(last.image?.gif?'GIF':last.image?'사진':'')):thread.preview||'';
 }
 function nMatches(t,q){
- return !q||[t.name,t.sub,t.note,...t.items.map(m=>m.text)].some(v=>v&&String(v).toLocaleLowerCase().includes(q));
+ return !q||[t.name,t.sub,t.note,...smsShow.aliases(t),...t.items.map(m=>m.text)].some(v=>v&&String(v).toLocaleLowerCase().includes(q));
 }
 function nMessageList(){return handset.inbox(nThreads())}
 function nMessages(){
@@ -7678,11 +7801,24 @@ function nContacts(){
  for(const name of handset.names())if(!people.some(t=>t.name===name))people.push({name,id:''});
  return people.filter(t=>t.name.toLocaleLowerCase().includes(q)).map(t=>`<button class="n-person" type="button" data-n-recipient="${safe(t.name)}">${handset.face(t.name,t.id)}<span>${safe(t.name)}</span></button>`).join('');
 }
+// Display labels only. Preserve the real write timestamp and the playback sequence.
+function nClockValue(){
+ const now=iosVisualTime();
+ return [now.getHours(),now.getMinutes()].map(v=>String(v).padStart(2,'0')).join(':');
+}
+function nLabelFor(m){return m?.scripted?m.atLabel:m?.displayTime}
+function nStampRow(msg,chat,i){
+ const label=nLabelFor(msg);
+ if(!label)return '';
+ const prev=chat.items[i-1];
+ if(label===nLabelFor(prev)&&(!msg.date||!prev?.date||String(msg.date).split(/오전|오후/)[0]===String(prev.date).split(/오전|오후/)[0]))return '';
+ return '<small class="hs-stamp">'+safe(label)+'</small>';
+}
 function nRow(msg,chat){
  const index=chat.items.indexOf(msg),edit=canWrite()&&index>=0;
  const who=msg.who||(msg.mine?'나':chat.name);
- return `${msg.displayTime&&!msg.scripted?'<small class="hs-stamp">'+safe(msg.displayTime)+'</small>':''}<div class="n-line ${msg.mine?'n-mine':''}" ${edit?'tabindex="0" data-hs-line="'+index+'"':''}>${(!msg.mine&&(chat.id==='bk1'||(msg.who&&!msg.original&&msg.who!==chat.name)))||chat.id==='legacy'?`<small>${safe(chat.id==='legacy'?(msg.mine?'PERSONA':'CHARACTER'):who)}</small>`:''}
- ${msgMedia.tile(msg.image)}${edit&&msg.image?'<button type="button" class="hs-attachment-edit">사진 메시지 편집</button>':''}${msg.image&&!msg.text?'':`<div class="n-bubble" ${msg.date?`title="${safe(msg.date)}"`:''}>${safe(msg.text)}${msg.original&&String(msg.text).includes('🤍')?'<span class="n-heart" aria-label="하트 공감">♥</span>':''}</div>`}</div>`;
+ return `${nStampRow(msg,chat,index)}<div class="n-line ${msg.mine?'n-mine':''}" ${edit?'tabindex="0" data-hs-line="'+index+'"':''}>${(!msg.mine&&(chat.id==='bk1'||(msg.who&&!msg.original&&msg.who!==chat.name)))||chat.id==='legacy'?`<small>${safe(chat.id==='legacy'?(msg.mine?'PERSONA':'CHARACTER'):who)}</small>`:''}
+ ${msgMedia.tile(msg.image)}${edit&&msg.image?'<button type="button" class="hs-attachment-edit">사진 메시지 편집</button>':''}${msg.image&&!msg.text?'':`<div class="n-bubble" ${msg.displayTime||msg.date?`title="${safe(msg.displayTime||msg.date)}"`:''}>${safe(msg.text)}${msg.original&&String(msg.text).includes('🤍')?'<span class="n-heart" aria-label="하트 공감">♥</span>':''}</div>`}</div>`;
 }
 function nChat(chat){
  const side=nativeUI.side.get(chat.id)!==false;
@@ -7694,6 +7830,8 @@ function nChat(chat){
   <div id="nSides" class="n-sides" hidden><button type="button" data-msg-add="chat" class="attach-photo">사진 또는 GIF</button><small>보낸 사람</small>${[[true,chat.id==='legacy'?'PERSONA':'나'],[false,sideName]].map(([mine,label])=>`<button type="button" data-n-side="${mine}" aria-pressed="${side===mine}">${safe(label)}</button>`).join('')}</div>
   <input type="file" accept="image/*,.gif" data-msg-file hidden><div class="msg-preview" hidden></div>
   ${nButton('사진 첨부 및 보낸 사람 선택','data-n="side" aria-controls="nSides" aria-expanded="false"','plus','n-plus')}
+  <button type="button" id="nClockToggle" aria-label="표시 시간 지정" title="표시 시간 지정" aria-expanded="false" aria-controls="nClockRow"><svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.4"/><path d="M12 6.5V12l3.7 2.3"/></svg></button>
+  <div id="nClockRow" class="msg-clock" hidden><label for="nAt">표시 시간</label><input type="time" id="nAt" name="shownTime" required><button type="button" id="nClockAuto">자동</button></div>
   <div class="n-entry"><textarea rows="1" aria-label="메시지 내용" name="text" placeholder="${side?'iMessage':safe(sideName)+'의 답장'}" maxlength="5000">${safe(draft)}</textarea><button type="button" data-send-now class="n-arrow" aria-label="메시지 보내기" ${draft.trim()?'':'disabled'}>${nSvg('send')}</button></div>
  </form>`;
  return nPanel('',flow,{big:false,style:'n-messages n-conversation',back:'data-n="inbox"',top:head,right:canWrite()?nButton('자동 재생','data-sms="edit"','','sms-entry')+nButton('대화 편집','data-hs="threadEdit"','write'):nButton('화면 잠그기','data-ios-action="lock"','lock'),bottom:smsShow.controls(chat)+composer});
@@ -7725,13 +7863,29 @@ document.addEventListener('click',e=>{
  e.preventDefault();e.stopImmediatePropagation();
  if(!arrow.disabled)nSendMessage(arrow.form);
 },true);
+// Keep a pinned clock while switching speakers or sending attachments.
+document.addEventListener('click',e=>{
+ const b=e.target.closest?.('#nClockToggle,#nClockAuto');if(!b)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ const f=b.form;if(!f||f.dataset.wait)return;
+ const row=f.querySelector('#nClockRow'),field=f.elements.shownTime;
+ const open=b.id==='nClockToggle'&&row.hidden;
+ f.querySelector('#nClockToggle').setAttribute('aria-expanded',String(open));
+ f.querySelector('#nSides').hidden=true;f.querySelector('[data-n="side"]').setAttribute('aria-expanded','false');
+ row.hidden=!open;field.value=open?nClockValue():'';
+ if(open)field.focus({preventScroll:true});
+ nScrollChat();
+},true);
 function nSendMessage(form,image){
  if(!form||form.hidden||(!image&&form.dataset.wait))return;
+ const field=form.elements.shownTime,manual=!form.querySelector('#nClockRow').hidden;
+ if(manual&&!field.validity.valid){field.reportValidity();return false}
+ const time=manual?field.value:nClockValue();
  const draft=msgMedia.draft(form.dataset.id);
  if(!image&&draft)return msgMedia.send(form,draft);
  const t=nThreads().get(form.dataset.id),text=form.elements.text.value.trim().slice(0,5000);
  if(!t||(!text&&!image))return;
- const msg={id:nId(),...(image?{image}:{}),mine:nativeUI.side.get(t.id)!==false,text,date:iosVisualTime().toLocaleString('ko-KR'),stamp:Date.now(),displayTime:iosClock(),thread:t.id,recipient:t.name};
+ const msg={id:nId(),...(image?{image}:{}),mine:nativeUI.side.get(t.id)!==false,text,date:iosVisualTime().toLocaleString('ko-KR'),stamp:Date.now(),displayTime:time,thread:t.id,recipient:t.name};
  if(phoneSession.author){
   if(!nContent('messages',[...content.messages,msg]))return;
  }else phoneSession.guest.messages.push(msg);
@@ -7739,7 +7893,7 @@ function nSendMessage(form,image){
  t.items.push(msg);$('.n-history').insertAdjacentHTML('beforeend',nRow(msg,t));
  $('.n-history').lastElementChild?.classList.add('n-arrive');
  $('#nSides').hidden=true;form.querySelector('[data-n="side"]').setAttribute('aria-expanded','false');
- form.reset();form.elements.text.value='';form.querySelector('.n-arrow').disabled=true;
+ form.reset();if(manual)field.value=time;form.elements.text.value='';form.querySelector('.n-arrow').disabled=true;
  nResize(form.elements.text);if(!image&&!matchMedia('(pointer:coarse)').matches)form.elements.text.focus({preventScroll:true});
  nScrollChat();return true;
 }
@@ -9794,7 +9948,7 @@ const handset=(()=>{
   const pins=all.filter(t=>t.pinned).map(t=>`<button type="button" data-n-thread="${safe(t.id)}" aria-label="${safe(t.name)} 고정 대화">${face(t.name,t.id)}${nPreview(t)?'<span class="n-pin-preview">'+safe(nPreview(t))+'</span>':''}<b>${safe(t.name)}</b></button>`).join('');
   const list=all.filter(t=>!t.pinned).map(t=>`<button class="n-thread" type="button" data-n-thread="${safe(t.id)}">
    <span class="n-flag">${t.unread?'<i></i>':''}</span>${face(t.name,t.id)}
-   <span class="n-preview"><span><b>${safe(t.name)}</b>${t.muted?nSvg('mute'):''}<time>${safe(t.items[t.items.length-1]?.displayTime||t.items[t.items.length-1]?.atLabel||'')}</time><i>›</i></span>
+   <span class="n-preview"><span><b>${safe(t.name)}</b>${t.muted?nSvg('mute'):''}<time>${safe(t.items[t.items.length-1]?.displayTime||t.items[t.items.length-1]?.atLabel||(t.items[t.items.length-1]?.scripted?t.items.slice().reverse().find(m=>m.atLabel)?.atLabel?.match(/\d{1,2}:\d{2}$/)?.[0]:'')||'')}</time><i>›</i></span>
    <small>${t.unread?'안 읽음 '+safe(t.unread)+' · ':''}${safe(nPreview(t))}</small></span></button>`).join('');
   return (pins?'<div class="n-pinned">'+pins+'</div>':'')+list||empty(q?'검색 결과 없음':'메시지 없음');
  }
@@ -9959,7 +10113,7 @@ const handset=(()=>{
    if(edit!==job||!f.isConnected||!canWrite())return;
    const avatar=p=>pic?.id||(on('remove')?'':p?.avatar||'');
    if(type==='thread'){
-    const t=chat(),old=meta(t.id),r={...old,id:t.id,name,avatar:avatar(old),note:v('note'),muted:on('muted'),pinned:on('pinned'),unread:Number(v('unread')),preview:on('preview')?v('preview'):t.preview};
+    const t=chat(),old=meta(t.id),r={...old,id:t.id,name,vestal:t.play?.vestal||old.vestal,avatar:avatar(old),note:v('note'),muted:on('muted'),pinned:on('pinned'),unread:Number(v('unread')),preview:on('preview')?v('preview'):t.preview};
     if(!commit({threads:up(state.threads,r)}))return;
     if(old.avatar!==r.avatar)discard(old);nativeUI.pending=null;
    }else if(type==='line'){
@@ -10005,7 +10159,7 @@ const handset=(()=>{
    if(type==='photo')return removePhoto(id);
    if(type==='thread'){
     const t=chat(),old=meta(t.id),st=smsShow.read();if(st.invalid)return nError('재생 기록을 확인해 주세요.');
-    if(!commit({threads:up(state.threads,{id:t.id,deleted:true})}))return;
+    if(!commit({threads:up(state.threads,{id:t.id,deleted:true,vestal:t.play?.vestal||st.a.find(x=>x.id===t.id)?.vestal})}))return;
     nContent('messages',content.messages.filter(x=>String(x.thread||'legacy')!==t.id));
     nStore(smsShow.key,st.a.filter(x=>x.id!==t.id));
     for(const x of t.items)if(x.image?.id)mediaStore.drop(x.image.id);
@@ -10131,7 +10285,7 @@ const handset=(()=>{
   return nDetail(p[0],bkText(p[1])+bkUnprovided('원본 이미지 없이 설명만 남은 기록이에요.'),'data-bk-back="1"',canWrite()?action('vaultEdit','편집','',String(i)):'');
  }
  $('#appDialog').addEventListener('close',()=>{release();edit=null});
- return {refreshFaces:hydrate,inbox,face,seed,decorate,chatHead,names:()=>state.contacts.map(x=>x.name),messageForm,dialer,photos,mount,reset,record,vaultView,inEditor:()=>!!edit,closeEdit:()=>edit=null};
+ return {bound:code=>state.threads.find(r=>r.vestal===code)?.id,dismissed:code=>state.threads.some(r=>r.deleted&&r.vestal===code),refreshFaces:hydrate,inbox,face,seed,decorate,chatHead,names:()=>state.contacts.map(x=>x.name),messageForm,dialer,photos,mount,reset,record,vaultView,inEditor:()=>!!edit,closeEdit:()=>edit=null};
 })();
 
 
