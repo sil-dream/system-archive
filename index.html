@@ -5041,8 +5041,19 @@ const exchange=(()=>{
     el.insertAdjacentHTML('beforeend','<a href="'+safe(link(src||art()))+'" '+attrs+'>원본 열어 저장하기 ↗</a>');return;
    }
   }
-  const a=document.createElement('a');a.href=src;a.download='dream-archive-'+w+'x'+h+'.'+src.slice(11,src.indexOf(';')).replace('jpeg','jpg');
-  box.append(a);a.click();a.remove();
+  // Use a temporary binary URL so the browser can save even embedded PNGs and GIFs.
+  let url;
+  try{
+   const mime=src.slice(5,src.indexOf(';'));
+   const binary=atob(src.slice(src.indexOf(',')+1));
+   const bytes=new Uint8Array(binary.length);
+   for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+   url=URL.createObjectURL(new Blob([bytes],{type:mime}));
+   const a=document.createElement('a');
+   a.href=url;a.download='dream-archive-'+w+'x'+h+'.'+mime.split('/')[1].replace('jpeg','jpg');
+   box.append(a);a.click();a.remove();
+  }catch{note('이미지를 저장할 수 없어요. 이미지를 길게 누르거나 우클릭해서 저장해 주세요.',true)}
+  finally{if(url)setTimeout(()=>URL.revokeObjectURL(url),60000)}
  }
  function move(i,j){
   if(i===j||!data.friends[i]||!data.friends[j])return;
