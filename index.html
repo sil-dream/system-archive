@@ -2156,6 +2156,9 @@ body:not(.server-admin) :is(#editPanel,#editToggle,#galleryQuick,#visitorMode,#c
 #loginMessage{color:#ffb7a4;margin:12px 0;font-size:13px;min-height:20px}
 #signIn{width:100%;background:var(--accent);color:#0c1008;border:0;padding:13px;font-weight:bold}
 #signIn:disabled{opacity:.6}
+#authMethod{margin:12px 0 0;border:0;background:none;color:var(--accent);padding:6px 0;font:600 13px system-ui;cursor:pointer}
+#authMethod:disabled{opacity:.6}
+#cloudLogin [hidden]{display:none!important}
 .server-admin .page-top,.server-admin .top-actions{flex-wrap:wrap}
 .server-admin .top-actions{justify-content:flex-end;max-width:100%;gap:6px}
 #cloudStatus,#cloudInside{font:600 11px/1.3 system-ui;max-width:180px;background:#16210f;border:1px solid #455f2b;color:#c6ed93;padding:7px;white-space:normal;overflow-wrap:anywhere}
@@ -2684,6 +2687,9 @@ body:not(.server-admin) :is(#editPanel,#editToggle,#galleryQuick,#visitorMode,#c
 .bx-frame,.bx-slot>*{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:5/1;background:#101610}
 .bx-slot>span,.bx-slot>button{color:#8d9d84;border:1px dashed #405238;letter-spacing:.06em;background:radial-gradient(#b5f44518 .8px,transparent 1px) left top/5px 5px,#0f140e;font:700 11px var(--mono);min-height:0;padding:0}
 .bx-slot>button:hover,.bx-friend a:hover .bx-frame,#friendBand a:hover .bx-frame{outline:1px solid var(--accent);outline-offset:2px}
+.bx-word{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;width:100%;height:100%;min-height:31px;padding:0 12px;background:#151e15;border:1px solid #435340;color:#eef5e8;font:14px/1.3 system-ui;box-sizing:border-box}
+.bx-word b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.bx-word i{color:var(--accent);font:18px var(--mono)}
 .bx-name{display:flex;justify-content:center;gap:6px;font-size:13px;line-height:1.4;text-align:center;margin-top:8px;overflow-wrap:anywhere}
 .bx-name span,.bx-friend a:hover,.bx-notice a{color:var(--accent)}
 .bx-options{justify-content:center;margin-top:10px;gap:4px;flex-wrap:wrap}
@@ -2772,6 +2778,7 @@ body:not(.server-admin) :is(#editPanel,#editToggle,#galleryQuick,#visitorMode,#c
   <div class="cloud-body"><h2 id="loginTitle">관리자 로그인</h2>
    <label>이메일<input id="ownerEmail" type="email" autocomplete="username" inputmode="email" required maxlength="254"></label>
    <label id="ownerPassBox" hidden>비밀번호<input id="ownerPass" type="password" disabled autocomplete="current-password"></label>
+   <button type="button" id="authMethod" hidden></button>
    <p id="loginMessage" role="alert"></p><button id="signIn" type="submit">로그인 ↗</button>
   </div>
  </form>
@@ -2855,10 +2862,20 @@ async function connectArchive(api){
  const by=id=>document.getElementById(id);
  const status=by('cloudStatus'),auth=by('cloudLogin'),form=by('cloudForm');
  const localLogin=location.protocol==='file:';
- by('ownerPassBox').hidden=!localLogin;
- by('ownerPass').disabled=!localLogin;
- by('ownerPass').required=localLogin;
- by('signIn').textContent=localLogin?'로그인 ↗':'이메일로 로그인 링크 받기 ↗';
+ // Both methods use Supabase Auth and the same server-side owner check.
+ const method=by('authMethod');
+ let usePassword=localLogin;
+ function selectMethod(password){
+  usePassword=password;
+  by('ownerPassBox').hidden=!password;
+  by('ownerPass').value='';by('ownerPass').disabled=!password;by('ownerPass').required=password;
+  by('loginMessage').textContent='';
+  by('signIn').textContent=password?'로그인 ↗':'이메일로 로그인 링크 받기 ↗';
+  method.hidden=location.protocol!=='https:';
+  method.textContent=password?'이메일 링크로 로그인':'비밀번호로 로그인';
+ }
+ selectMethod(localLogin);
+ method.onclick=()=>{selectMethod(!usePassword);if(usePassword)by('ownerPass').focus()};
  const vaultKey='system.archive.iphone.privateAlbum.pin.v32';
  const storage=api.storage.from('system-archive');
  let admin=false,author=false,ready=false,change=0,sent=0,busy=false,timer,controller,failed=false;
@@ -3065,13 +3082,15 @@ async function connectArchive(api){
    e.preventDefault();
    const out=by('loginMessage'),submit=by('signIn');
    if(submit.disabled)return;
-   submit.disabled=true;out.textContent='확인 중…';
+   method.disabled=submit.disabled=true;out.textContent='확인 중…';
    try{
     const email=by('ownerEmail').value.trim();
-    if(!localLogin){
+    if(!usePassword){
      const emailRedirectTo=location.origin+location.pathname;
      const {error}=await api.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo}});
-     out.textContent=error?'메일 요청 실패 · 등록된 계정과 발송 제한을 확인해 주세요.':'등록된 주소로 발송된 메일에서 로그인 링크를 열어 주세요.';
+     if(!error)out.textContent='메일에서 로그인 링크를 열어 주세요. 스팸함도 확인해 주세요.';
+     else if(error.code==='over_email_send_rate_limit'||error.status===429)out.textContent='메일 요청 한도에 도달했어요. 위의 비밀번호로 로그인을 선택하거나 잠시 후 다시 시도해 주세요.';
+     else out.textContent='메일을 요청하지 못했어요. 주소와 연결을 확인하거나 비밀번호로 로그인해 주세요.';
      return;
     }
     const {error}=await api.auth.signInWithPassword({email,password:by('ownerPass').value});
@@ -3080,7 +3099,7 @@ async function connectArchive(api){
     if(live.rev!==result.rev){out.textContent='새 기록이 있어요. 새로고침하고 다시 로그인해 주세요.';return}
     await readPrivate();admin=true;controller(true);auth.close();tell('관리자 · 연결됨');
    }catch{out.textContent='로그인할 수 없어요. 관리자 계정과 비밀번호를 확인해 주세요.'}
-   finally{by('ownerPass').value='';submit.disabled=false}
+   finally{by('ownerPass').value='';method.disabled=submit.disabled=false}
  };
  auth.addEventListener('close',()=>form.reset());
  status.onclick=flush;by('cloudInside').onclick=flush;
@@ -3838,7 +3857,7 @@ function paintCopy(){
 }
 function renderCopyControls(){
  const host=$('#copyControls');
- if(!cloud.admin){host.replaceChildren();return}
+ if(!cloud.admin){host.textContent='';return}
  if(!host.children.length)host.innerHTML='<details><summary>스마트폰 소개 · 글꼴</summary><div id="introSample"></div><div id="introFields"></div></details><details><summary>상단 로고 · 하단 문구</summary><div id="frameFields"></div></details>';
  const choices=[['','기존 글꼴'],['system','시스템 고딕'],['serif','명조 / 세리프'],...FONT_CHOICES];
  const p='phoneIntro.';
@@ -4920,13 +4939,19 @@ const exchange=(()=>{
  function source(v){
   return link(v)||(typeof v==='string'&&v.length<=2800000&&/^data:image\/(?:gif|png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(v)?v:'');
  }
- const valid=b=>b&&typeof b.name==='string'&&b.name.trim()&&b.name.length<=70&&link(b.url)&&source(b.image);
+ const valid=(b,plain=false)=>b&&typeof b.name==='string'&&b.name.trim()&&b.name.length<=70&&link(b.url)&&(source(b.image)||(plain&&b.image===''));
+ // Bootstrap one link without replacing saved banners. Keep a marker even when it is removed.
+ const firstLink={name:'먐미',url:'https://myammi.luv3r.me/',image:''};
  try{
   const raw=systemStorage.getItem(key);
   if(raw!==null){
    const next=JSON.parse(raw);
-   if(!Array.isArray(next.own)||next.own.length!==2||!next.own.every(b=>b===null||valid(b))||!Array.isArray(next.friends)||!next.friends.every(valid))throw Error();
+   if(!Array.isArray(next.own)||next.own.length!==2||!next.own.every(b=>b===null||valid(b))||!Array.isArray(next.friends)||!next.friends.every(b=>valid(b,true)))throw Error();
    data=next;
+  }
+  if(!data.myammiLinkV1){
+   if(!data.friends.some(b=>new URL(b.url).hostname===new URL(firstLink.url).hostname))data.friends.push({...firstLink});
+   data.myammiLinkV1=true;
   }
  }catch{invalid=true}
  const control=(action,label,attrs='')=>`<button type="button" data-bx="${action}" ${attrs}>${label}</button>`;
@@ -4942,7 +4967,8 @@ const exchange=(()=>{
  const picture=(src,name)=>`<img src="${safe(src)}" alt="${safe(name)}" decoding="async" referrerpolicy="no-referrer" draggable="false">`;
  const mine=()=>data.own[size]||defaults[size];
  const art=()=>data.own[size]?source(mine().image):embedded[size];
- const linkCard=(b,small=false)=>`<a href="${safe(link(b.url))}" ${attrs} aria-label="${safe(b.name)} 홈페이지 새 탭으로 열기" title="${safe(b.name)} ↗" draggable="false"><span class="bx-frame">${picture(source(b.image),b.name)}</span>${small?'':'<span class="bx-name">'+safe(b.name)+' <span aria-hidden="true">↗</span></span>'}</a>`;
+ const plainCard=name=>'<span class="bx-word"><b>'+safe(name)+'</b><i aria-hidden="true">↗</i></span>';
+ const linkCard=(b,small=false)=>`<a href="${safe(link(b.url))}" ${attrs} aria-label="${safe(b.name)} 홈페이지 새 탭으로 열기" title="${safe(b.name)} ↗" draggable="false"><span class="bx-frame">${b.image?picture(source(b.image),b.name):plainCard(b.name)}</span>${small||!b.image?'':'<span class="bx-name">'+safe(b.name)+' <span aria-hidden="true">↗</span></span>'}</a>`;
  function strip(){
   bar.hidden=!data.friends.length;
   bar.innerHTML=bar.hidden?'':'<button type="button" data-app="banners" aria-label="배너 교환소 열기">＋ BANNER</button><div>'+data.friends.map(b=>linkCard(b,true)).join('')+'</div>';
@@ -4983,9 +5009,9 @@ const exchange=(()=>{
   return `<form id="bxForm" novalidate>
    <div class="bx-section"><h3>${own?'내 배너 수정 · '+dim:added?'지인 배너 등록':'지인 배너 수정'}</h3><i></i></div>
    ${own?'':`<label>받은 배너 태그 <small>선택</small></label><div class="bx-inline"><textarea aria-label="받은 배너 태그" name="snippet" rows="2" spellcheck="false" placeholder="&lt;a href=…&gt;&lt;img src=…&gt;&lt;/a&gt;"></textarea>${control('parse','태그 적용')}</div>`}
-   <div class="bx-fields"><label>홈페이지 이름<input name="siteName" maxlength="70" required value="${safe(value.name)}"></label>
+   <div class="bx-fields"><label>홈페이지 이름${own?'':' <small>선택</small>'}<input name="siteName" maxlength="70" ${own?'required':'placeholder="비우면 도메인 표시"'} value="${safe(value.name)}"></label>
    <label>홈페이지 주소<input type="url" name="siteUrl" required placeholder="https://" value="${safe(value.url)}"></label></div>
-   <label>배너 이미지 주소<input name="imgUrl" type="url" placeholder="${uploaded?'등록된 이미지 유지':'https://…/banner.gif'}" value="${uploaded?'':safe(value.image)}"></label>
+   <label>배너 이미지 주소${own?'':' <small>선택 · 주소만 저장하면 이름으로 표시돼요.</small>'}<input name="imgUrl" type="url" placeholder="${uploaded?'등록된 이미지 유지':'https://…/banner.gif'}" value="${uploaded?'':safe(value.image)}"></label>
    <div class="bx-uploads"><div><label>또는 이미지 파일<input type="file" name="attachment" accept="image/gif,image/png,image/jpeg,image/webp"></label><small>GIF · PNG · JPG · WebP　최대 2 MB${own?'　권장 '+dim:''}</small></div><div id="bxPreview">${value.image?picture(own&&!data.own[size]?embedded[size]:value.image,value.name):'미리보기'}</div></div>
    <div class="bx-actions">${own&&data.own[size]?control('reset','기본 배너 복원'):''}${control('cancel','취소')}<button type="submit" class="bx-hot">저장</button></div>
   </form>`;
@@ -5003,7 +5029,7 @@ const exchange=(()=>{
  function edit(own,index){
   const value=own?mine():(data.friends[index]||{name:'',url:'',image:''});
   editor={own,index,value,local:value.image.startsWith('data:')?value.image:''};
-  paint();$('#bxForm input[name=siteName]')?.focus({preventScroll:true});
+  paint();preview($('#bxForm'));$('#bxForm input[name=siteName]')?.focus({preventScroll:true});
  }
  async function commit(next){
   if(saving||!canWrite()||invalid)return;
@@ -5032,7 +5058,9 @@ const exchange=(()=>{
  });
  function preview(form){
   const src=editor.local||link(form.elements.imgUrl.value);
-  $('#bxPreview').innerHTML=src?picture(editor.own&&src===defaults[size].image?embedded[size]:src,'미리보기'):'미리보기';
+  const url=link(form.elements.siteUrl.value);
+  const name=form.elements.siteName.value.trim()||(url?new URL(url).hostname:'');
+  $('#bxPreview').innerHTML=src?picture(editor.own&&src===defaults[size].image?embedded[size]:src,'미리보기'):!editor.own&&name?plainCard(name):'미리보기';
  }
  // Only extract plain attributes. Never attach supplied HTML or event handlers to the page.
  function parse(form){
@@ -5050,7 +5078,9 @@ const exchange=(()=>{
   preview(form);note('이름과 주소를 확인하고 저장해 주세요.');
  }
  area.addEventListener('input',e=>{
-  if(!editor||!canWrite()||e.target.name!=='imgUrl')return;
+  if(!editor||!canWrite()||e.target.form?.id!=='bxForm')return;
+  if(['siteName','siteUrl'].includes(e.target.name)){if(!editor.local&&!e.target.form.elements.imgUrl.value)preview(e.target.form);return}
+  if(e.target.name!=='imgUrl')return;
   editor.local='';e.target.form.elements.attachment.value='';
  });
  area.addEventListener('change',async e=>{
@@ -5077,15 +5107,18 @@ const exchange=(()=>{
   if(editor.reading)return note('파일을 읽고 있어요. 잠시 뒤 저장해 주세요.',true);
   const els=form.elements,job=editor;
   if(!els.siteUrl.value&&els.snippet?.value)parse(form);
-  const b={name:els.siteName.value.trim(),url:link(els.siteUrl.value),image:source(job.local||els.imgUrl.value.trim())};
-  if(!valid(b))return note('이름과 HTTPS 홈페이지 주소, 배너 이미지 주소 또는 파일을 확인해 주세요.',true);
+  const url=link(els.siteUrl.value),rawImage=job.local||els.imgUrl.value.trim();
+  if(!url)return note('https://로 시작하는 홈페이지 주소를 입력해 주세요.',true);
+  if(rawImage&&!source(rawImage))return note('이미지 주소를 확인하거나 비워 주세요.',true);
+  const b={name:els.siteName.value.trim()||(job.own?'':new URL(url).hostname.slice(0,70)),url,image:source(rawImage)||''};
+  if(!valid(b,!job.own))return note('이름과 HTTPS 홈페이지 주소, 배너 이미지 주소 또는 파일을 확인해 주세요.',true);
   const next=clone(data);
   if(job.own)next.own[size]=b;
   else if(job.index<0)next.friends.push(b);
   else next.friends[job.index]=b;
-  form.inert=true;note('이미지 확인 중…');
+  form.inert=true;if(b.image)note('이미지 확인 중…');
   try{
-   await testImage(job.own&&b.image===defaults[size].image?embedded[size]:b.image);
+   if(b.image)await testImage(job.own&&b.image===defaults[size].image?embedded[size]:b.image);
    if(job===editor&&form.isConnected&&canWrite())await commit(next);
   }catch(err){note(err.message,true)}finally{form.inert=false}
  },true);
