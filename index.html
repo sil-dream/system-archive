@@ -805,8 +805,8 @@ body:not(.editing) #layer-dot:hover,body:not(.editing) #layer-poly:hover{filter:
 
 /* v18 — Two independent raw text archives, same SYSTEM theme */
 body:not(.editing) #layer-dot,body:not(.editing) #layer-poly{cursor:pointer}
-body:not(.editing) #layer-barcode[data-app="blackjack"]{touch-action:manipulation}
-body:not(.editing) #layer-barcode[data-app="blackjack"]:is(:hover,:focus-visible)::after,
+body:not(.editing) #layer-barcode:is([data-app="arcade"],[data-app="blackjack"]){touch-action:manipulation}
+body:not(.editing) #layer-barcode:is([data-app="arcade"],[data-app="blackjack"]):is(:hover,:focus-visible)::after,
 body:not(.editing) #layer-dot:hover::after,body:not(.editing) #layer-poly:hover::after,
 body:not(.editing) #layer-dot:focus-visible::after,body:not(.editing) #layer-poly:focus-visible::after{
  content:attr(data-open-label);position:absolute;bottom:3px;right:4px;padding:5px 8px;
@@ -2967,7 +2967,7 @@ body:not(.server-admin) :is(#editPanel,#editToggle,#galleryQuick,#visitorMode,#c
   <div class="layer" id="layer-portrait" data-key="portrait" data-app="characters"><span class="layer-tag">OC / CHARACTER PROFILE</span><div class="portrait" id="portrait"><img id="portraitImage" alt="등록한 OC 사원증 또는 학생증 이미지"><div class="portrait-fallback"><div class="pf-diamond"></div><span class="pf-outline">✳</span><span class="pf-label">UPLOAD YOUR<br>OC ID CARD</span></div><div class="top-tag">NO. 001 / OC CARD</div><div class="bottom-tag">OPEN PROFILE ↗</div><span class="xmark">✳</span></div></div>
   <div class="layer" id="layer-poly" data-key="poly" data-app="chatlogs" data-open-label="CHAT LOGS ↗" title="기존 채팅 로그 열기" role="button" tabindex="0" aria-label="기존 채팅 로그 폴더 열기"><span class="layer-tag">04 / WIREFRAME ENGINE</span><canvas id="polyCanvas" width="440" height="405" aria-label="독립 X Y Z 회전 와이어프레임"></canvas></div>
   <div class="layer" id="layer-circuit" data-key="circuit" data-app="phone"><span class="layer-tag">02 / CIRCUIT MATRIX</span><canvas id="circuitCanvas" width="510" height="390" aria-label="신호가 흐르는 회로도"></canvas></div>
-  <div class="layer" id="layer-barcode" data-key="barcode" data-app="blackjack" role="button" tabindex="0" title="블랙잭 열기" aria-label="바코드로 블랙잭 열기" aria-haspopup="dialog" data-open-label="BLACKJACK ↗"><span class="layer-tag">06 / CODE128 BARCODE</span><canvas id="barcodeCanvas" width="690" height="178" aria-label="실제 Code 128 형식 바코드"></canvas></div>
+  <div class="layer" id="layer-barcode" data-key="barcode" data-app="arcade" role="button" tabindex="0" title="게임 선택" aria-label="바코드로 게임 선택 열기" aria-haspopup="dialog" data-open-label="ARCADE ↗"><span class="layer-tag">06 / CODE128 BARCODE</span><canvas id="barcodeCanvas" width="690" height="178" aria-label="실제 Code 128 형식 바코드"></canvas></div>
   <div class="layer" id="layer-wave" data-key="wave" data-app="music"><span class="layer-tag">AUDIO / REALTIME</span><canvas id="waveCanvas" width="420" height="140" aria-label="음악 재생에 반응하는 오디오 파형"></canvas></div>
   <div class="layer" id="layer-kinetic" data-key="kinetic" data-app="diary"><span class="layer-tag">07 / KINETIC TYPE (EXPERIMENT)</span><canvas id="kineticCanvas" width="700" height="185" aria-label="실험적인 움직이는 타이포그래피"></canvas></div>
   <div id="freeObjects"></div>
@@ -3358,12 +3358,12 @@ const DEFAULT={
    portrait:{x:43,y:27,w:29,h:55,visible:true},
    poly:{x:72,y:23,w:24,h:27,visible:true,app:'chatlogs'},
    circuit:{x:73,y:53,w:24,h:29,visible:true},
-   barcode:{x:39,y:82,w:33,h:12,visible:true,routeVersion:1},
+   barcode:{x:39,y:82,w:33,h:12,visible:true,routeVersion:2},
    wave:{x:5,y:85,w:30,h:10,visible:true},
    kinetic:{x:27,y:51,w:45,h:18,visible:false}
  }
 };
-for(const [key,p] of Object.entries(DEFAULT.layers)){p.rotation=0;p.opacity=1;p.z=({dot:6,orbit:7,portrait:9,poly:7,circuit:6,barcode:11,wave:8,kinetic:8})[key]||7;p.color=DEFAULT.accent;p.app=({dot:'banners',orbit:'relationships',portrait:'characters',poly:'chatlogs',circuit:'phone',barcode:'blackjack',wave:'music',kinetic:'diary'})[key]}
+for(const [key,p] of Object.entries(DEFAULT.layers)){p.rotation=0;p.opacity=1;p.z=({dot:6,orbit:7,portrait:9,poly:7,circuit:6,barcode:11,wave:8,kinetic:8})[key]||7;p.color=DEFAULT.accent;p.app=({dot:'banners',orbit:'relationships',portrait:'characters',poly:'chatlogs',circuit:'phone',barcode:'arcade',wave:'music',kinetic:'diary'})[key]}
 
 const layerNames={hero:'TITLE / DREAM ARCHIVE',ticker:'BOTTOM / TICKER',dot:'03 / DOT MATRIX → BANNER',orbit:'01 / ORBITAL SYSTEM',portrait:'00 / OC ID CARD',poly:'04 / WIREFRAME → CHAT LOGS',circuit:'02 / CIRCUIT MATRIX',barcode:'06 / CODE 128 BARCODE',wave:'AUDIO / WAVEFORM',kinetic:'07 / KINETIC TYPE [실험용]'};
 function deepMerge(base,incoming){if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))return base;const out=clone(base);for(const key of Object.keys(base)){if(incoming[key]===undefined)continue;if(base[key]&&typeof base[key]==='object'&&!Array.isArray(base[key]))out[key]=deepMerge(base[key],incoming[key]);else if(Array.isArray(base[key])){if(Array.isArray(incoming[key]))out[key]=incoming[key].slice(0,base[key].length||1000).map((v,i)=>base[key][i]&&typeof v==='object'?deepMerge(base[key][i],v):v)}else out[key]=incoming[key]}return out}
@@ -3376,7 +3376,10 @@ function loadDesignSettings(saved){
  if(saved?.layers?.dot?.bannerRoute!==1){
   layout.layers.dot.app='banners';layout.layers.dot.bannerRoute=1;
  }
- if(saved?.layers?.barcode?.routeVersion!==1)layout.layers.barcode.app='blackjack';
+ // Migrate the old direct blackjack shortcut once. Respect other chosen destinations.
+ const barcode=layout.layers.barcode;
+ if(saved?.layers?.barcode?.routeVersion!==2&&(!saved?.layers?.barcode?.routeVersion||barcode.app==='blackjack'))barcode.app='arcade';
+ barcode.routeVersion=2;
  return layout;
 }
 let cfg=clone(DEFAULT);try{cfg=loadDesignSettings(JSON.parse(systemStorage.getItem('system.archive.config')||'{}'))}catch(e){};
@@ -3634,11 +3637,12 @@ function applyConfig(){
    if(el.dataset.app)el.setAttribute('aria-haspopup','dialog');else el.removeAttribute('aria-haspopup');
   }
   if(key==='barcode'){
-   const game=el.dataset.app==='blackjack';
+   const game=el.dataset.app==='arcade'?'게임 선택':el.dataset.app==='blackjack'?'블랙잭':'';
+   el.dataset.openLabel=el.dataset.app==='arcade'?'ARCADE ↗':game?'BLACKJACK ↗':'';
    el.tabIndex=el.dataset.app?0:-1;
    el.setAttribute('role',el.dataset.app?'button':'img');
-   el.setAttribute('aria-label',game?'바코드로 블랙잭 열기':el.dataset.app?'바코드 연결 앱 열기':'바코드');
-   el.title=game?'블랙잭 열기':'';
+   el.setAttribute('aria-label',game?'바코드로 '+game+' 열기':el.dataset.app?'바코드 연결 앱 열기':'바코드');
+   el.title=game?game+' 열기':'';
    if(el.dataset.app)el.setAttribute('aria-haspopup','dialog');else el.removeAttribute('aria-haspopup');
   }
  });
